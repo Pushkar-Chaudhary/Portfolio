@@ -89,7 +89,7 @@ const projects = [
     id: "sajilo-pasal",
     title: "Sajilo Pasal",
     category: "E-Commerce",
-    demo: "https://sajilo-pasal-tau.vercel.app/",
+    demo: "https://sajilo-pasal.vercel.app/",
     preview: sajiloPasalPreview,
     icon: "shoppingCart",
     description:

@@ -5,19 +5,15 @@ import {
   FaExternalLinkAlt,
   FaSearch,
   FaTimes,
-  FaThLarge,
-  FaListUl,
   FaCheck,
   FaCopy,
   FaArrowLeft,
   FaArrowRight,
   FaCode,
-  FaMagic,
   FaStickyNote,
   FaGift,
   FaShoppingCart,
 } from "react-icons/fa";
-import TiltCard from "../components/TiltCard.jsx";
 import imageSource from "../lib/imageSource.js";
 import projectsData from "../data/projects.js";
 import "./Projects.css";
@@ -39,7 +35,6 @@ function renderProjectIcon(iconName) {
 function Projects() {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
-  const [viewMode, setViewMode] = useState("grid");
   const [activeModalProject, setActiveModalProject] = useState(null);
   const [copiedLink, setCopiedLink] = useState(false);
   const reducedMotion = useReducedMotion();
@@ -60,6 +55,15 @@ function Projects() {
       return matchesCategory && matchesSearch;
     });
   }, [selectedCategory, query]);
+  const projectsByYear = useMemo(() => {
+    return [...filteredProjects]
+      .sort((a, b) => Number(b.year) - Number(a.year) || a.title.localeCompare(b.title))
+      .reduce((groups, project) => {
+        groups[project.year] ||= [];
+        groups[project.year].push(project);
+        return groups;
+      }, {});
+  }, [filteredProjects]);
 
   useEffect(() => {
     if (!activeModalProject) return undefined;
@@ -95,11 +99,11 @@ function Projects() {
   };
 
   return (
-    <div className="page-shell page-shell--narrow">
+    <div className="page-shell page-shell--narrow projects-page-shell">
       <main className="page-stack">
         <header className="projects-header">
-          <p className="eyebrow">My projects</p>
-          <h1 className="section-title">Things I&apos;ve built.</h1>
+          <p className="eyebrow">Selected work · {projectsData.length} projects</p>
+          <h1 className="section-title">A few things I&apos;ve made.</h1>
           <p className="lead">
             A few things I’ve built while learning, solving everyday problems, and trying out new ideas.
           </p>
@@ -162,26 +166,6 @@ function Projects() {
                   )}
                 </div>
 
-                <div className="view-mode-toggle" role="group" aria-label="Choose layout view">
-                  <button
-                    type="button"
-                    className={`view-btn${viewMode === "grid" ? " is-active" : ""}`}
-                    onClick={() => setViewMode("grid")}
-                    title="Grid view"
-                    aria-label="Grid view"
-                  >
-                    <FaThLarge aria-hidden="true" />
-                  </button>
-                  <button
-                    type="button"
-                    className={`view-btn${viewMode === "list" ? " is-active" : ""}`}
-                    onClick={() => setViewMode("list")}
-                    title="List view"
-                    aria-label="List view"
-                  >
-                    <FaListUl aria-hidden="true" />
-                  </button>
-                </div>
               </div>
             </div>
 
@@ -225,207 +209,53 @@ function Projects() {
             </div>
           )}
 
-          {viewMode === "grid" && filteredProjects.length > 0 && (
-            <motion.div
-              layout
-              className="interactive-projects-grid"
-              transition={{ duration: 0.35, ease: "easeOut" }}
-            >
-              <AnimatePresence>
-                {filteredProjects.map((project, index) => {
-                  const revealProps = reducedMotion
-                    ? { initial: false, animate: { opacity: 1 } }
-                    : {
-                        initial: { opacity: 0, y: 16 },
-                        animate: { opacity: 1, y: 0 },
-                        exit: { opacity: 0, scale: 0.95 },
-                        transition: { duration: 0.35, delay: index * 0.05 },
-                      };
-
-                  return (
-                    <TiltCard
-                      key={project.id}
-                      as={motion.article}
-                      layout
-                      className={`interactive-card${project.hero ? " interactive-card--hero" : ""}`}
-                      {...revealProps}
-                    >
-                      <div
-                        className="card-preview-stage"
-                        onClick={() => setActiveModalProject(project)}
-                        role="button"
-                        tabIndex={0}
-                        onKeyDown={(event) => {
-                          if (event.key === "Enter" || event.key === " ") {
-                            setActiveModalProject(project);
-                          }
-                        }}
-                        aria-label={`View details for ${project.title}`}
-                      >
-                        {project.preview ? (
-                          <img
-                            src={imageSource(project.preview)}
-                            alt={`${project.title} screenshot`}
-                            className="card-preview-img"
-                            loading="lazy"
-                            decoding="async"
-                          />
-                        ) : (
-                          <div className="card-preview-generative">
-                            <div className="generative-dots">
-                              <span />
-                              <span />
-                              <span />
-                            </div>
-                            <div className="generative-center">
-                              <span className="generative-icon">{renderProjectIcon(project.icon)}</span>
-                              <span className="generative-title">{project.title}</span>
-                            </div>
-                            <div className="generative-footer">
-                              <span>{project.category}</span>
-                              <span>{project.year}</span>
-                            </div>
-                          </div>
-                        )}
-
-                        <div className="card-preview-overlay">
-                          <span className="preview-overlay-btn">
-                            <FaMagic aria-hidden="true" /> Take a closer look
-                          </span>
-                        </div>
-                      </div>
-
-                      <div className="card-content-body">
-                        <div className="card-header-bar">
-                          <div className="card-title-group">
-                            <span className="card-category-tag">{project.category}</span>
-                            <h2 className="card-title">{project.title}</h2>
-                          </div>
-                          <span className="card-status-badge">{project.status}</span>
-                        </div>
-
-                        <p className="card-description">{project.description}</p>
-
-                        <div className="card-tech-wrap" aria-label="Technologies used">
-                          {project.tech.map((technology) => (
-                            <span key={`${project.id}-${technology}`} className="card-tech-chip">
-                              {technology}
-                            </span>
-                          ))}
-                        </div>
-
-                        <div className="card-bottom-actions">
-                          <div className="card-left-links">
-                            <a
-                              href={project.demo}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="action-launch-link"
-                            >
-                              Visit site <FaExternalLinkAlt aria-hidden="true" />
-                            </a>
-
-                            {project.github && (
-                              <a
-                                href={project.github}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="action-github-link"
-                                aria-label={`View ${project.title} on GitHub`}
-                              >
-                                <FaGithub aria-hidden="true" /> Source
-                              </a>
-                            )}
-                          </div>
-
-                          <button
-                            type="button"
-                            className="action-inspect-btn"
-                            onClick={() => setActiveModalProject(project)}
-                          >
-                            Details →
+          {filteredProjects.length > 0 && (
+            <div className="project-archive" aria-live="polite">
+              {Object.entries(projectsByYear).map(([year, yearProjects]) => (
+                <section className="project-year-group" key={year} aria-labelledby={`projects-${year}`}>
+                  <header className="project-year-heading">
+                    <h2 id={`projects-${year}`}>{year}</h2>
+                    <span>{String(yearProjects.length).padStart(2, "0")} projects</span>
+                  </header>
+                  <div className="project-archive-list">
+                    <AnimatePresence initial={false}>
+                      {yearProjects.map((project) => (
+                        <motion.article
+                          layout
+                          key={project.id}
+                          className="project-archive-row"
+                          initial={reducedMotion ? false : { opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -8 }}
+                          transition={{ duration: reducedMotion ? 0 : 0.22 }}
+                        >
+                          <button type="button" className="project-archive-preview" onClick={() => setActiveModalProject(project)} aria-label={`View details for ${project.title}`}>
+                            {project.preview ? (
+                              <img src={imageSource(project.preview)} alt={`${project.title} preview`} loading="lazy" decoding="async" />
+                            ) : <span className="archive-fallback-icon">{renderProjectIcon(project.icon)}</span>}
+                            <span className="archive-preview-cta">View project <FaArrowRight aria-hidden="true" /></span>
                           </button>
-                        </div>
-                      </div>
-                    </TiltCard>
-                  );
-                })}
-              </AnimatePresence>
-            </motion.div>
-          )}
-
-          {viewMode === "list" && filteredProjects.length > 0 && (
-            <motion.div
-              layout
-              className="projects-list-table"
-              transition={{ duration: 0.3 }}
-            >
-              <AnimatePresence>
-                {filteredProjects.map((project) => (
-                  <motion.div
-                    key={project.id}
-                    layout
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    className="list-row"
-                  >
-                    <div className="list-project-name">
-                      {project.preview ? (
-                        <img
-                          src={imageSource(project.preview)}
-                          alt=""
-                          className="list-thumb"
-                          loading="lazy"
-                          decoding="async"
-                        />
-                      ) : (
-                        <div className="list-thumb" style={{ display: "grid", placeItems: "center" }}>
-                          {renderProjectIcon(project.icon)}
-                        </div>
-                      )}
-                      <div className="list-title-box">
-                        <h3>{project.title}</h3>
-                        <p>{project.description}</p>
-                      </div>
-                    </div>
-
-                    <span className="list-category">{project.category}</span>
-
-                    <div className="list-tech-wrap">
-                      {project.tech.slice(0, 3).map((technology) => (
-                        <span key={technology} className="card-tech-chip">
-                          {technology}
-                        </span>
+                          <div className="project-archive-copy">
+                            <div className="project-archive-meta"><span>{project.category}</span><span>{project.status}</span></div>
+                            <button type="button" className="project-archive-title" onClick={() => setActiveModalProject(project)}>
+                              {project.title}<FaArrowRight aria-hidden="true" />
+                            </button>
+                            <p>{project.description}</p>
+                            <div className="project-archive-tech" aria-label="Technologies used">
+                              {project.tech.map((technology) => <span key={`${project.id}-${technology}`}>{technology}</span>)}
+                            </div>
+                          </div>
+                          <a className="project-archive-open" href={project.demo} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${project.title}`}>
+                            <FaExternalLinkAlt aria-hidden="true" />
+                          </a>
+                        </motion.article>
                       ))}
-                      {project.tech.length > 3 && (
-                        <span className="card-tech-chip">+{project.tech.length - 3}</span>
-                      )}
-                    </div>
-
-                    <div className="list-actions">
-                      <button
-                        type="button"
-                        className="action-inspect-btn"
-                        onClick={() => setActiveModalProject(project)}
-                      >
-                        Details
-                      </button>
-                      <a
-                        href={project.demo}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="action-launch-link"
-                      >
-                        Visit site <FaExternalLinkAlt aria-hidden="true" />
-                      </a>
-                    </div>
-                  </motion.div>
-                ))}
-              </AnimatePresence>
-            </motion.div>
-          )}
-        </section>
+                    </AnimatePresence>
+                  </div>
+                </section>
+              ))}
+            </div>
+          )}        </section>
       </main>
 
       <AnimatePresence>
