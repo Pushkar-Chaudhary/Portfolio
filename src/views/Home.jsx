@@ -1,28 +1,64 @@
-import { motion } from "framer-motion";
-import { FaGithub, FaLinkedin, FaArrowRight } from "react-icons/fa";
+import { useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { FaGithub, FaLinkedin, FaArrowRight, FaCheck, FaCopy } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import TypingText from "../components/TypingText.jsx";
 import Animated3DImages from "../components/Animated3DImages.jsx";
 import ProjectShowcase from "../components/ProjectShowcase.jsx";
 import NepalClock from "../components/NepalClock.jsx";
 import ToolsTrain from "../components/ToolsTrain.jsx";
+import PixelGarden from "../components/PixelGarden.jsx";
+
+const DIRECT_EMAIL = "pushkarchaudhary256@gmail.com";
+
+const principles = [
+  {
+    index: "01",
+    title: "Clarity before decoration",
+    text: "Start with typography, hierarchy, and whitespace so the product speaks without noise.",
+  },
+  {
+    index: "02",
+    title: "Details users can feel",
+    text: "Keyboard focus, reduced-motion respect, responsive layouts, and clean transitions.",
+  },
+  {
+    index: "03",
+    title: "End-to-end ownership",
+    text: "Building React interfaces backed by Node.js, Express, and MongoDB APIs.",
+  },
+];
 
 const Home = () => {
-  const revealProps = {
-    initial: false,
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.5, ease: "easeOut" },
+  const [copiedEmail, setCopiedEmail] = useState(false);
+  const reducedMotion = useReducedMotion();
+
+  const revealProps = reducedMotion
+    ? { initial: false, animate: { opacity: 1 } }
+    : {
+        initial: false,
+        animate: { opacity: 1, y: 0 },
+        transition: { duration: 0.45, ease: "easeOut" },
+      };
+
+  const handleCopyEmail = () => {
+    navigator.clipboard?.writeText(DIRECT_EMAIL);
+    setCopiedEmail(true);
+    setTimeout(() => setCopiedEmail(false), 2000);
   };
 
   return (
-    <div className="page-shell page-shell--narrow page-shell--home">
+    <div className="page-shell page-shell--home">
       <main className="page-stack">
         <section className="hero-panel" aria-label="Introduction">
-          <div className="hero-visual">
-            <Animated3DImages />
-          </div>
-
           <motion.div className="hero-copy" {...revealProps}>
+            <div className="hero-eyebrow">
+              <span className="hero-status-dot" aria-hidden="true" />
+              <span>Itahari, Nepal</span>
+              <span aria-hidden="true">·</span>
+              <span>Available for collaborations</span>
+            </div>
+
             <h1 className="hero-title">
               <span
                 className="hero-name-swap"
@@ -51,15 +87,15 @@ const Home = () => {
             </h2>
 
             <p className="hero-lead">
-              I’m a BCA student and developer from Itahari, Nepal. I enjoy building useful websites with React and Node.js, and paying attention to the small details that make them feel good to use.
+              I&apos;m a frontend developer, aspiring software engineer, and BCA student from Nepal. I build web applications with React, Node.js, and MongoDB—caring closely about typography, speed, and the small details that make software pleasant to use.
             </p>
 
             <div className="hero-actions">
               <a href="/projects" className="btn-primary">
-                View my work <FaArrowRight aria-hidden="true" />
+                Explore Projects <FaArrowRight aria-hidden="true" />
               </a>
               <a href="/contact" className="btn-secondary">
-                Let&apos;s Connect
+                Get in Touch
               </a>
             </div>
 
@@ -74,7 +110,7 @@ const Home = () => {
                 <FaGithub aria-hidden="true" />
                 <span>GitHub</span>
               </a>
-              <span className="hero-social-sep">·</span>
+              <span className="hero-social-sep" aria-hidden="true">·</span>
               <a
                 href="https://www.linkedin.com/in/pushkar-chy/"
                 target="_blank"
@@ -85,7 +121,7 @@ const Home = () => {
                 <FaLinkedin aria-hidden="true" />
                 <span>LinkedIn</span>
               </a>
-              <span className="hero-social-sep">·</span>
+              <span className="hero-social-sep" aria-hidden="true">·</span>
               <a
                 href="https://x.com/pushkar_chau07"
                 target="_blank"
@@ -96,25 +132,98 @@ const Home = () => {
                 <FaXTwitter aria-hidden="true" />
                 <span>X</span>
               </a>
-              <span className="hero-social-sep">·</span>
+              <span className="hero-social-sep" aria-hidden="true">·</span>
               <NepalClock compact={true} showLocation={true} />
             </div>
           </motion.div>
+
+          <div className="hero-visual">
+            <Animated3DImages />
+          </div>
         </section>
 
-        <ToolsTrain />
+        <section className="home-approach" aria-labelledby="approach-heading">
+          <div className="home-approach-intro">
+            <span className="section-kicker">Approach</span>
+            <h2 id="approach-heading" className="section-headline">
+              Thoughtful interfaces backed by practical engineering.
+            </h2>
+            <p className="about-intro">
+              I like software that respects people&apos;s attention—clear layouts, fast responses, and honest craftsmanship from markup to backend APIs. Currently deepening my fundamentals across TypeScript, Python, and AI integrations.
+            </p>
+            <a href="/about" className="approach-more-link">
+              Read more about me <FaArrowRight aria-hidden="true" />
+            </a>
+          </div>
+
+          <ol className="principles-list">
+            {principles.map((item) => (
+              <li key={item.index} className="principle-row">
+                <span className="principle-index">{item.index}</span>
+                <div className="principle-body">
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
 
         <ProjectShowcase />
 
-        <section className="connect-cta-panel">
+        <ToolsTrain />
+
+        <section className="home-exploring" aria-labelledby="home-garden-heading">
+          <div className="home-exploring-copy">
+            <span className="section-kicker">A Quiet Corner</span>
+            <h2 id="home-garden-heading" className="section-subtitle">
+              A seasonal garden in pixels.
+            </h2>
+            <p className="home-exploring-text">
+              I enjoy crafting calm interactive details alongside full-stack products—like this tiny pixel garden with a swinging tree swing that shifts through spring, summer, autumn, and winter.
+            </p>
+            <div className="home-exploring-tags" aria-label="Current learning focus">
+              <span>React &amp; Canvas</span>
+              <span>Python (Learning)</span>
+              <span>Gemini API</span>
+            </div>
+          </div>
+          <div className="home-exploring-visual">
+            <PixelGarden />
+          </div>
+        </section>
+
+        <section className="connect-cta-panel" aria-labelledby="home-contact-heading">
           <div className="connect-cta-content">
             <span className="section-kicker">Get in touch</span>
-            <h2 className="connect-cta-title">What are you working on?</h2>
+            <h2 id="home-contact-heading" className="connect-cta-title">
+              Have a project, role, or idea to talk through?
+            </h2>
             <p className="connect-cta-desc">
-              I’d love to hear about it.
+              Reach out directly at{" "}
+              <a href={`mailto:${DIRECT_EMAIL}`} className="connect-inline-email">
+                {DIRECT_EMAIL}
+              </a>{" "}
+              or send a message through the contact form.
             </p>
           </div>
           <div className="connect-cta-actions">
+            <button
+              type="button"
+              className="btn-secondary"
+              onClick={handleCopyEmail}
+              aria-label="Copy email address"
+            >
+              {copiedEmail ? (
+                <>
+                  <FaCheck aria-hidden="true" /> Copied email
+                </>
+              ) : (
+                <>
+                  <FaCopy aria-hidden="true" /> Copy email
+                </>
+              )}
+            </button>
             <a href="/contact" className="btn-primary">
               Send a Message <FaArrowRight aria-hidden="true" />
             </a>

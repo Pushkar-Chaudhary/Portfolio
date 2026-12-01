@@ -36,7 +36,11 @@
 .page-plane-control:hover {
   transform: translateY(81px);
   background: var(--accent);
-  color: var(--surface-strong);
+  color: var(--accent-ink);
+}
+
+.about-hero-section .section-title {
+  max-width: calc(100% - 92px);
 }
 
 .page-plane-control:focus-visible {

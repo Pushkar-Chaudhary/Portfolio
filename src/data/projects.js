@@ -1,10 +1,10 @@
-import aafnoKuraPreview from "../assets/projects/aafno-kura-live.png";
-import careerSathiPreview from "../assets/projects/career-sathi-live.png";
+import aafnoKuraPreview from "../assets/projects/aafno-kura-live-fresh.png";
+import careerSathiPreview from "../assets/projects/career-sathi-live-fresh.png";
 import sajiloBlogPreview from "../assets/projects/sajilo-blog-live.png";
 import sajiloPasalPreview from "../assets/projects/sajilo-pasal.png";
-import wishlyPreview from "../assets/projects/wishly.png";
-import portfolioPreview from "../assets/projects/portfolio-website.png";
-import notesPreview from "../assets/projects/notes-app.png";
+import wishlyPreview from "../assets/projects/wishly-fresh.png";
+import portfolioPreview from "../assets/projects/portfolio-website-fresh.png";
+import notesPreview from "../assets/projects/notes-app-fresh.png";
 
 const projects = [
   {

@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { FaExternalLinkAlt } from "react-icons/fa";
+import { FaArrowRight, FaExternalLinkAlt, FaGithub } from "react-icons/fa";
 import imageSource from "../lib/imageSource.js";
 import projectsData from "../data/projects.js";
+import MacBookFrame from "./MacBookFrame.jsx";
 import "./ProjectShowcase.css";
 
 const featuredProjects = projectsData.filter((project) => project.showcase);
@@ -13,39 +14,67 @@ function ProjectShowcase() {
   return (
     <section className="project-showcase" aria-labelledby="project-showcase-title">
       <header className="project-showcase-header">
-        <h2 id="project-showcase-title">A few things I&apos;ve made</h2>
-        <span className="showcase-count">Choose one to take a closer look</span>
+        <div>
+          <span className="section-kicker">Selected Work</span>
+          <h2 id="project-showcase-title">Projects built from scratch</h2>
+        </div>
+        <a href="/projects" className="showcase-all-link">
+          All {projectsData.length} projects <FaArrowRight aria-hidden="true" />
+        </a>
       </header>
 
       <div className="project-showcase-display" aria-live="polite">
-        <div className="project-showcase-art">
-          <img
+        <a
+          className="project-showcase-art"
+          href={activeProject.demo}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Open live preview of ${activeProject.title}`}
+        >
+          <MacBookFrame
             key={activeProject.id}
             src={imageSource(activeProject.preview)}
             alt={`${activeProject.title} website preview`}
-            style={{ animation: "fadeIn 0.35s ease" }}
-            loading="eager"
-            decoding="async"
+            imgProps={{
+              style: { animation: "fadeIn 0.35s ease" },
+              loading: "eager",
+              decoding: "async",
+            }}
           />
-        </div>
+        </a>
 
         <div className="project-showcase-copy" key={`copy-${activeProject.id}`}>
-          <p className="showcase-category">{activeProject.showcase.category}</p>
-          <h2>{activeProject.title}</h2>
+          <div className="showcase-meta-row">
+            <span className="showcase-category">{activeProject.showcase.category}</span>
+            <span className="showcase-year">{activeProject.year}</span>
+          </div>
+          <h3>{activeProject.title}</h3>
           <p className="showcase-description">{activeProject.showcase.description}</p>
           <div className="showcase-stack" aria-label="Technologies">
             {activeProject.showcase.tech.map((technology) => (
               <span key={technology}>{technology}</span>
             ))}
           </div>
-          <a
-            className="showcase-project-link"
-            href={activeProject.demo}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Visit the site <FaExternalLinkAlt aria-hidden="true" />
-          </a>
+          <div className="showcase-links-row">
+            <a
+              className="showcase-project-link"
+              href={activeProject.demo}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Visit live site <FaExternalLinkAlt aria-hidden="true" />
+            </a>
+            {activeProject.github && (
+              <a
+                className="showcase-source-link"
+                href={activeProject.github}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <FaGithub aria-hidden="true" /> Source
+              </a>
+            )}
+          </div>
         </div>
       </div>
 
@@ -59,7 +88,8 @@ function ProjectShowcase() {
             aria-pressed={activeIndex === index}
           >
             <img src={imageSource(project.preview)} alt="" />
-            {project.title}
+            <span className="showcase-option-index">0{index + 1}</span>
+            <span className="showcase-option-title">{project.title}</span>
             <span className="showcase-option-arrow" aria-hidden="true">↗</span>
           </button>
         ))}

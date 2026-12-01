@@ -13,7 +13,7 @@ const Footer = ({ isHome = false }) => {
               <span className="footer-dot" />
             </a>
             <p className="footer-tagline">
-              I’m a developer in Itahari, Nepal, building things for the web and learning as I go.
+              Frontend developer and BCA student in Itahari, Nepal, building thoughtful software for the web.
             </p>
           </div>
 
@@ -24,6 +24,7 @@ const Footer = ({ isHome = false }) => {
               <a href="/about" className="footer-link">About</a>
               <a href="/projects" className="footer-link">Projects</a>
               <a href="/dashboard" className="footer-link">Dashboard</a>
+              <a href="/guestbook" className="footer-link">Guestbook</a>
               <a href="/contact" className="footer-link">Contact</a>
               <a
                 href="https://feedback.fish/265a18dcee38b3"

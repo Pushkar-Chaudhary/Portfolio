@@ -1,6 +1,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import PagePlaneAccent from "../components/PagePlaneAccent.jsx";
 import NepalClock from "../components/NepalClock.jsx";
+import PixelGarden from "../components/PixelGarden.jsx";
 import education from "../data/education.js";
 import imageSource from "../lib/imageSource.js";
 import {
@@ -36,14 +37,14 @@ const skillCategories = [
   {
     category: "Frontend",
     skills: [
-      { name: "Astro", icon: <SiAstro /> },
       { name: "React 19", icon: <SiReact /> },
       { name: "Vite", icon: <SiVite /> },
       { name: "Tailwind CSS 4", icon: <SiTailwindcss /> },
+      { name: "Astro", icon: <SiAstro /> },
     ],
   },
   {
-    category: "Backend",
+    category: "Backend & Data",
     skills: [
       { name: "Node.js", icon: <SiNodedotjs /> },
       { name: "Express.js", icon: <SiExpress /> },
@@ -57,7 +58,7 @@ const skillCategories = [
     ],
   },
   {
-    category: "Tools I use",
+    category: "Tools & Workflow",
     skills: [
       { name: "VS Code", icon: <VscVscode /> },
       { name: "Cursor", icon: <SiCursor /> },
@@ -71,18 +72,18 @@ const skillCategories = [
 const timelineEntries = [
   {
     year: "2026",
-    title: "Building full-stack apps",
-    text: "These days I’m building with React, Express, and MongoDB, and adding Gemini features to Career Sathi.",
+    title: "Full-stack depth & visual craft",
+    text: "Refining UI precision alongside React, Express, and MongoDB, while expanding AI features in Career Sathi.",
   },
   {
     year: "2025",
-    title: "Getting comfortable with React",
-    text: "I learned to build responsive pages and add the small interactions that make them easier to use.",
+    title: "Building with React & the MERN stack",
+    text: "Shipped multi-page web apps, responsive layouts, REST APIs, and interactive user flows from concept to deployment.",
   },
   {
     year: "2024",
-    title: "Learning web basics",
-    text: "Started with HTML, CSS, and JavaScript, then began making small web pages.",
+    title: "Foundations in web engineering",
+    text: "Started with semantic HTML, modern CSS, and core JavaScript, building small utilities and web experiments.",
   },
 ];
 
@@ -99,14 +100,14 @@ function About() {
       };
 
   return (
-    <div className="page-shell page-shell--narrow">
+    <div className="page-shell">
       <main className="page-stack">
         <motion.section className="about-hero-section" {...revealProps}>
           <PagePlaneAccent />
           <span className="section-kicker">About</span>
-          <h1 className="section-title">A little about me.</h1>
+          <h1 className="section-title">Pushkar Chaudhary</h1>
           <p className="lead">
-            I’m Pushkar, a BCA student and developer from Itahari, Nepal. I build web apps with React, TypeScript, and Node.js, and I’m always learning how to make them simpler and more useful.
+            I&apos;m a frontend developer, aspiring software engineer, and BCA student from Itahari, Nepal. I build web applications with React, Node.js, and MongoDB, focusing on clean interfaces, readable code, and details that make everyday software feel calm and reliable.
           </p>
           <div className="about-bio-meta">
             <div className="bio-stat">
@@ -117,23 +118,23 @@ function About() {
             </div>
             <div className="bio-stat-sep" />
             <div className="bio-stat">
-              <span className="bio-stat-label">What I build with</span>
+              <span className="bio-stat-label">Core stack</span>
               <span className="bio-stat-val">React · Node.js · MongoDB</span>
             </div>
             <div className="bio-stat-sep" />
             <div className="bio-stat">
-              <span className="bio-stat-label">Right now</span>
-              <span className="bio-stat-val">Studying BCA</span>
+              <span className="bio-stat-label">Studying</span>
+              <span className="bio-stat-val">BCA</span>
             </div>
           </div>
         </motion.section>
 
         <motion.section className="about-content-section" {...revealProps}>
           <div className="section-header">
-            <span className="section-kicker">Things I use</span>
-            <h2 className="section-subtitle">My tools</h2>
+            <span className="section-kicker">Capabilities</span>
+            <h2 className="section-subtitle">Technologies &amp; tools I work with</h2>
             <p className="section-subtext">
-              A few tools I&apos;ve used across my projects.
+              The languages, frameworks, and tools I actively use across my projects.
             </p>
           </div>
 
@@ -165,7 +166,13 @@ function About() {
           <div className="academic-list">
             {education.map((item) => (
               <div className="academic-row" key={item.name}>
-                <img src={imageSource(item.image)} alt={item.alt} className="academic-logo" loading="lazy" decoding="async" />
+                <img
+                  src={imageSource(item.image)}
+                  alt={item.alt}
+                  className="academic-logo"
+                  loading="lazy"
+                  decoding="async"
+                />
                 <div className="academic-info">
                   <h3 className="academic-name">{item.name}</h3>
                   <span className="academic-stage">{item.stage}</span>
@@ -177,8 +184,8 @@ function About() {
 
         <motion.section className="about-content-section" {...revealProps}>
           <div className="section-header">
-            <span className="section-kicker">Timeline</span>
-            <h2 className="section-subtitle">What I’ve been learning</h2>
+            <span className="section-kicker">Journey</span>
+            <h2 className="section-subtitle">How I got here</h2>
           </div>
 
           <ol className="clean-timeline">
@@ -199,30 +206,38 @@ function About() {
             <span className="section-kicker">Currently exploring</span>
             <h2 className="section-subtitle">What I&apos;m learning next</h2>
             <p className="section-subtext">
-              Things I&apos;m actively picking up — not yet proficient, but genuinely interested in.
+              Areas I&apos;m actively studying and experimenting with right now.
             </p>
           </div>
 
           <div className="exploring-list">
             <div className="exploring-item">
               <span className="exploring-item-label">Python</span>
-              <span className="exploring-item-desc">Getting comfortable with the language and its ecosystem for scripting and data work.</span>
+              <span className="exploring-item-desc">
+                Building comfort with Python fundamentals, scripting, and backend workflows.
+              </span>
             </div>
             <div className="exploring-item">
               <span className="exploring-item-label">AI &amp; LLM development</span>
-              <span className="exploring-item-desc">Building AI-powered features with the Gemini API — currently applied in Career Sathi.</span>
+              <span className="exploring-item-desc">
+                Integrating structured Gemini API capabilities into web apps like Career Sathi.
+              </span>
             </div>
             <div className="exploring-item">
               <span className="exploring-item-label">TypeScript</span>
-              <span className="exploring-item-desc">Moving toward typed JavaScript for more reliable projects.</span>
+              <span className="exploring-item-desc">
+                Adopting stronger static typing to make growing codebases safer to maintain.
+              </span>
             </div>
           </div>
+
+          <PixelGarden />
         </motion.section>
 
         <motion.section className="about-content-section" {...revealProps}>
           <section className="music-panel" aria-labelledby="favorite-music-title">
             <div className="section-header">
-              <span className="section-kicker">An old favorite</span>
+              <span className="section-kicker">Off the clock</span>
               <h2 id="favorite-music-title" className="section-subtitle">
                 Favorite music
               </h2>

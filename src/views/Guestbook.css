@@ -1,5 +1,5 @@
 .guestbook-page {
-  padding-top: 124px;
+  padding-top: 72px;
 }
 
 .guestbook-flow {
@@ -218,7 +218,7 @@
 .guestbook-retry { margin-top: 12px; }
 
 @media (max-width: 768px) {
-  .guestbook-page { padding-top: 100px; }
+  .guestbook-page { padding-top: 88px; }
   .guestbook-compose,
   .guestbook-setup-note { padding: 16px; }
   .guestbook-auth-actions { flex-direction: column; }

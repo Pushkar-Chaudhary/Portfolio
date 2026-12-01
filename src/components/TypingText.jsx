@@ -7,17 +7,18 @@ export default function TypingText() {
   const reducedMotion = useReducedMotion();
 
   useEffect(() => {
-    if (reducedMotion) return undefined;
+    if (reducedMotion || !el.current) return undefined;
+
     const typed = new Typed(el.current, {
       strings: [
-        "Software developer",
-        "Frontend & UI designer",
-        "BCA student",
+        "Frontend Developer & Aspiring Software Engineer",
+        "MERN Stack Builder",
+        "BCA Student in Nepal",
       ],
-      typeSpeed: 50,
-      backSpeed: 30,
-      backDelay: 2000,
-      startDelay: 400,
+      typeSpeed: 42,
+      backSpeed: 24,
+      backDelay: 2200,
+      startDelay: 350,
       loop: true,
       showCursor: false,
       smartBackspace: true,
@@ -28,7 +29,7 @@ export default function TypingText() {
 
   return (
     <span className="typing-role" ref={el}>
-      {reducedMotion ? "Web developer" : null}
+      {reducedMotion ? "Frontend Developer & Aspiring Software Engineer" : null}
     </span>
   );
 }

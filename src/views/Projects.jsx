@@ -16,6 +16,7 @@ import {
 } from "react-icons/fa";
 import imageSource from "../lib/imageSource.js";
 import projectsData from "../data/projects.js";
+import MacBookFrame from "../components/MacBookFrame.jsx";
 import "./Projects.css";
 
 const projectIcons = {
@@ -231,7 +232,12 @@ function Projects() {
                         >
                           <button type="button" className="project-archive-preview" onClick={() => setActiveModalProject(project)} aria-label={`View details for ${project.title}`}>
                             {project.preview ? (
-                              <img src={imageSource(project.preview)} alt={`${project.title} preview`} loading="lazy" decoding="async" />
+                              <MacBookFrame
+                                compact
+                                src={imageSource(project.preview)}
+                                alt={`${project.title} preview`}
+                                imgProps={{ loading: "lazy", decoding: "async" }}
+                              />
                             ) : <span className="archive-fallback-icon">{renderProjectIcon(project.icon)}</span>}
                             <span className="archive-preview-cta">View project <FaArrowRight aria-hidden="true" /></span>
                           </button>
@@ -245,9 +251,16 @@ function Projects() {
                               {project.tech.map((technology) => <span key={`${project.id}-${technology}`}>{technology}</span>)}
                             </div>
                           </div>
-                          <a className="project-archive-open" href={project.demo} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${project.title}`}>
-                            <FaExternalLinkAlt aria-hidden="true" />
-                          </a>
+                          <div className="project-archive-links">
+                            {project.github && (
+                              <a className="project-archive-open" href={project.github} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} GitHub repository`}>
+                                <FaGithub aria-hidden="true" />
+                              </a>
+                            )}
+                            <a className="project-archive-open" href={project.demo} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${project.title}`}>
+                              <FaExternalLinkAlt aria-hidden="true" />
+                            </a>
+                          </div>
                         </motion.article>
                       ))}
                     </AnimatePresence>
@@ -289,11 +302,10 @@ function Projects() {
 
               <div className="modal-hero-stage">
                 {activeModalProject.preview ? (
-                  <img
+                  <MacBookFrame
                     src={imageSource(activeModalProject.preview)}
                     alt={`${activeModalProject.title} preview`}
-                    className="modal-hero-img"
-                    decoding="async"
+                    imgProps={{ decoding: "async" }}
                   />
                 ) : (
                   <div className="card-preview-generative" style={{ height: "100%" }}>
