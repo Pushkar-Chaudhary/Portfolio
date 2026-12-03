@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { FaInstagram, FaXTwitter } from "react-icons/fa6";
 import ThemeToggle from "./Theme.jsx";
+import NepalClock from "./NepalClock.jsx";
 
 const sections = [
   {
@@ -101,6 +104,7 @@ function Navbar({ activePath }) {
       <header className="top-nav-shell">
         <div className="top-nav-inner">
           <div className="mobile-header-actions">
+            <a className="mobile-brand-mark" href="/" aria-label="Pushkar Chaudhary home">Pushkar Chaudhary</a>
             <div className="mobile-action-cluster">
               <ThemeToggle checked={darkMode} onChange={toggleTheme} />
               <button
@@ -142,13 +146,24 @@ function Navbar({ activePath }) {
       </header>
 
       <aside className="desktop-sidebar">
-        <a href="/" className="sidebar-brand" aria-label="Pushkar Chaudhary Home">
-          <span className="sidebar-brand-name">Pushkar Chaudhary</span>
-          <span className="sidebar-brand-role">@zorocodes</span>
-        </a>
+        <div className="sidebar-profile">
+          <a href="/" className="sidebar-brand" aria-label="Pushkar Chaudhary Home">
+            <span className="sidebar-brand-name">Pushkar Chaudhary</span>
+            <span className="sidebar-brand-role">Software Developer / Full-Stack Developer</span>
+          </a>
+          <p className="sidebar-intro">I build web applications with React, Node.js, and MongoDB, with care for clear interfaces and useful details.</p>
+          <span className="sidebar-location">Itahari, Nepal · <NepalClock compact showLocation={false} /></span>
+        </div>
         <nav className="sidebar-navigation" aria-label="Primary navigation">
           {renderSections()}
         </nav>
+        <div className="sidebar-socials" aria-label="Social profiles">
+          <a href="https://github.com/Pushkar-Chaudhary" target="_blank" rel="noreferrer" aria-label="GitHub"><FaGithub /></a>
+          <a href="https://www.linkedin.com/in/pushkar-chy/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><FaLinkedin /></a>
+          <a href="https://x.com/pushkar_chau07" target="_blank" rel="noreferrer" aria-label="X"><FaXTwitter /></a>
+          <a href="https://www.instagram.com/pushkar.chau/" target="_blank" rel="noreferrer" aria-label="Instagram"><FaInstagram /></a>
+        </div>
+        <p className="sidebar-availability"><span aria-hidden="true" /> Available for collaborations</p>
       </aside>
 
       <div className="theme-control">
