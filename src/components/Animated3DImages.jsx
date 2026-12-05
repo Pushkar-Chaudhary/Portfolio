@@ -91,7 +91,7 @@ function Animated3DImages() {
           <img
             className={`avatar-img avatar-standing ${isWaving ? "is-faded" : "is-active"}`}
             src={imageSource(standingImage)}
-            alt="Pushkar Chaudhary (@zorocodes)"
+            alt="Pushkar Chaudhary (@chaucodes)"
             draggable="false"
             fetchPriority="high"
             decoding="async"

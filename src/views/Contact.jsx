@@ -8,6 +8,7 @@ import {
   FaCheck,
   FaCopy,
   FaPaperPlane,
+  FaNewspaper,
 } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 
@@ -35,6 +36,12 @@ const socialChannels = [
     handle: "@pushkar.chau",
     url: "https://www.instagram.com/pushkar.chau/",
     icon: <FaInstagram />,
+  },
+  {
+    name: "daily.dev",
+    handle: "Daily.dev profile",
+    url: "https://dly.to/OBuZ1OoFnvu",
+    icon: <FaNewspaper />,
   },
 ];
 

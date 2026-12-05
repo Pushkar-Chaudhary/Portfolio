@@ -1,5 +1,4 @@
 import aafnoKuraPreview from "../assets/projects/aafno-kura-live-fresh.png";
-import careerSathiPreview from "../assets/projects/career-sathi-live-fresh.png";
 import sajiloBlogPreview from "../assets/projects/sajilo-blog-live.png";
 import sajiloPasalPreview from "../assets/projects/sajilo-pasal.png";
 import wishlyPreview from "../assets/projects/wishly-fresh.png";
@@ -39,7 +38,7 @@ const projects = [
     category: "AI & Gemini",
     demo: "https://career-sathii.vercel.app/",
     github: "https://github.com/Pushkar-Chaudhary/career-sathi",
-    preview: careerSathiPreview,
+    preview: "/careerisathi.png",
     description:
       "A career planning app that helps turn your next goal into a practical plan.",
     hero: false,

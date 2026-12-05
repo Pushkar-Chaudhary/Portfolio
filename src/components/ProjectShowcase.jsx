@@ -5,7 +5,11 @@ import projectsData from "../data/projects.js";
 import MacBookFrame from "./MacBookFrame.jsx";
 import "./ProjectShowcase.css";
 
-const featuredProjects = projectsData.filter((project) => project.showcase);
+const showcaseData = projectsData.filter((project) => project.showcase);
+const careerSathi = showcaseData.find((project) => project.id === "career-sathi");
+const featuredProjects = careerSathi
+  ? [careerSathi, ...showcaseData.filter((project) => project.id !== careerSathi.id)]
+  : showcaseData;
 
 function ProjectShowcase() {
   const [activeIndex, setActiveIndex] = useState(0);

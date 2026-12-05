@@ -4,7 +4,6 @@ import { FaArrowRight, FaCheck, FaCopy } from "react-icons/fa";
 import ProjectShowcase from "../components/ProjectShowcase.jsx";
 import ToolsTrain from "../components/ToolsTrain.jsx";
 import PixelGarden from "../components/PixelGarden.jsx";
-import BeyondCode from "../components/BeyondCode.jsx";
 
 const DIRECT_EMAIL = "pushkarchaudhary256@gmail.com";
 
@@ -67,6 +66,17 @@ const Home = () => {
             </div>
 
           </motion.div>
+          <div className="hero-avatar-scene">
+            <img
+              className="hero-avatar"
+              src="/avatar.png"
+              alt="Illustration of Pushkar Chaudhary sitting cross-legged"
+              width="1024"
+              height="1536"
+              fetchPriority="high"
+              decoding="async"
+            />
+          </div>
         </section>
 
         <section className="home-approach" aria-labelledby="approach-heading">
@@ -98,18 +108,16 @@ const Home = () => {
 
         <ProjectShowcase />
 
-        <BeyondCode />
-
         <ToolsTrain />
 
         <section className="home-exploring" aria-labelledby="home-garden-heading">
           <div className="home-exploring-copy">
             <span className="section-kicker">A Quiet Corner</span>
             <h2 id="home-garden-heading" className="section-subtitle">
-              A seasonal garden in pixels.
+              A small garden, changing with the seasons.
             </h2>
             <p className="home-exploring-text">
-              I enjoy crafting calm interactive details alongside full-stack products—like this tiny pixel garden with a swinging tree swing that shifts through spring, summer, autumn, and winter.
+              I enjoy building small interactive scenes. This garden shifts through spring, summer, autumn, and winter, with a swing to set in motion and a cat wandering through the grass.
             </p>
             <div className="home-exploring-tags" aria-label="Current learning focus">
               <span>React &amp; Canvas</span>

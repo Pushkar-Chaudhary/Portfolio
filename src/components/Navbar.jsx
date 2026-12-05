@@ -104,9 +104,10 @@ function Navbar({ activePath }) {
       <header className="top-nav-shell">
         <div className="top-nav-inner">
           <div className="mobile-header-actions">
-            <a className="mobile-brand-mark" href="/" aria-label="Pushkar Chaudhary home">Pushkar Chaudhary</a>
+            <a className="mobile-brand-mark" href="/" aria-label="Pushkar Chaudhary home">
+              <img src="/favicon.png" alt="" width="28" height="28" />
+            </a>
             <div className="mobile-action-cluster">
-              <ThemeToggle checked={darkMode} onChange={toggleTheme} />
               <button
                 ref={menuToggleRef}
                 type="button"
@@ -140,6 +141,7 @@ function Navbar({ activePath }) {
                   )}
                 </svg>
               </button>
+              <ThemeToggle checked={darkMode} onChange={toggleTheme} />
             </div>
           </div>
         </div>
@@ -148,10 +150,12 @@ function Navbar({ activePath }) {
       <aside className="desktop-sidebar">
         <div className="sidebar-profile">
           <a href="/" className="sidebar-brand" aria-label="Pushkar Chaudhary Home">
-            <span className="sidebar-brand-name">Pushkar Chaudhary</span>
+            <span className="sidebar-brand-heading">
+              <img src="/favicon.png" alt="" width="34" height="34" />
+            </span>
+            <span className="sidebar-brand-handle">@chaucodes</span>
             <span className="sidebar-brand-role">Software Developer / Full-Stack Developer</span>
           </a>
-          <p className="sidebar-intro">I build web applications with React, Node.js, and MongoDB, with care for clear interfaces and useful details.</p>
           <span className="sidebar-location">Itahari, Nepal · <NepalClock compact showLocation={false} /></span>
         </div>
         <nav className="sidebar-navigation" aria-label="Primary navigation">
@@ -162,13 +166,13 @@ function Navbar({ activePath }) {
           <a href="https://www.linkedin.com/in/pushkar-chy/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><FaLinkedin /></a>
           <a href="https://x.com/pushkar_chau07" target="_blank" rel="noreferrer" aria-label="X"><FaXTwitter /></a>
           <a href="https://www.instagram.com/pushkar.chau/" target="_blank" rel="noreferrer" aria-label="Instagram"><FaInstagram /></a>
+          <a href="https://dly.to/OBuZ1OoFnvu" target="_blank" rel="noreferrer" aria-label="daily.dev profile"><span className="dailydev-mark" aria-hidden="true">d</span></a>
         </div>
         <p className="sidebar-availability"><span aria-hidden="true" /> Available for collaborations</p>
+        <div className="theme-control">
+          <ThemeToggle checked={darkMode} onChange={toggleTheme} />
+        </div>
       </aside>
-
-      <div className="theme-control">
-        <ThemeToggle checked={darkMode} onChange={toggleTheme} />
-      </div>
 
       {menuOpen && (
         <div

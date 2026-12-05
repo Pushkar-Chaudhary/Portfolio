@@ -1,12 +1,18 @@
-# Pushkar Chaudhary
+# Pushkar Chaudhary (@chaucodes)
 
-> Personal portfolio of Pushkar Chaudhary (@zorocodes), a frontend developer, aspiring software engineer, and BCA student from Itahari, Nepal.
+> Personal portfolio of Pushkar Chaudhary (@chaucodes), a frontend developer, aspiring software engineer, and BCA student from Itahari, Nepal.
+
+## Identity
+
+- Name: Pushkar Chaudhary
+- Current online handle: @chaucodes
+- Website: https://pushkarchaudhary.com.np
 
 ## About
 
-Pushkar Chaudhary is a frontend developer, aspiring software engineer, and BCA student based in Itahari, Sunsari, Nepal. He builds web applications using React, Node.js, Express.js, and MongoDB, and is currently exploring TypeScript, Python, and AI application development with the Gemini API.
+Pushkar Chaudhary (@chaucodes) is a frontend developer, aspiring software engineer, and BCA student based in Itahari, Sunsari, Nepal. He builds web applications using React, Node.js, Express.js, and MongoDB, and is currently exploring TypeScript, Python, and AI application development with the Gemini API.
 
-He is known online as @zorocodes.
+His online name is @chaucodes.
 
 ## Skills
 
@@ -49,6 +55,7 @@ He is known online as @zorocodes.
 - LinkedIn: https://www.linkedin.com/in/pushkar-chy/
 - X (Twitter): https://x.com/pushkar_chau07
 - Instagram: https://www.instagram.com/pushkar.chau/
+- daily.dev: https://dly.to/OBuZ1OoFnvu
 
 ## Pages
 
