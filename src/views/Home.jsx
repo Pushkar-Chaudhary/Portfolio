@@ -53,7 +53,7 @@ const Home = () => {
             </h1>
 
             <p className="hero-lead">
-              I&apos;m a frontend developer, aspiring software engineer, and BCA student from Nepal. I build web applications with React, Node.js, and MongoDB—caring closely about typography, speed, and the small details that make software pleasant to use.
+              I&apos;m a aspiring fullstack developer from Nepal. I build web applications with React, Node.js, and MongoDB—caring closely about typography, speed, and the small details that make software pleasant to use.
             </p>
 
             <div className="hero-actions">

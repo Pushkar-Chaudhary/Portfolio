@@ -1940,8 +1940,6 @@ body[data-flashlight="on"]::after { opacity: 1; }
   align-items: flex-end;
   justify-content: center;
   overflow: hidden;
-  border-radius: 50% 50% 6px 6px / 40% 40% 6px 6px;
-  background: linear-gradient(to bottom, #a0d4ee 0 88%, #77bd64 88% 100%);
 }
 .hero-avatar-scene::after {
   content: "";
