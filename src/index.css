@@ -1931,27 +1931,69 @@ body[data-flashlight="on"]::after { opacity: 1; }
   line-height: 1.14;
 }
 .hero-panel--editorial .hero-lead { max-width: 64ch; font-size: .94rem; }
+
 .hero-avatar-scene {
   position: relative;
-  display: flex;
-  width: 100%;
-  height: 264px;
-  align-self: end;
-  align-items: flex-end;
-  justify-content: center;
+  isolation: isolate;
   overflow: hidden;
 }
+
+.hero-avatar-scene::before {
+  content: "";
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: 17px;
+  height: 13px;
+  border-radius: 50%;
+  background: rgba(38, 65, 31, 0.22);
+  filter: blur(7px);
+  z-index: 0;
+}
+
 .hero-avatar-scene::after {
   content: "";
   position: absolute;
-  right: 0;
-  bottom: 20px;
-  left: 0;
-  height: 18px;
-  background: #82cb68;
-  clip-path: polygon(0 64%, 4% 40%, 7% 68%, 12% 25%, 15% 66%, 21% 45%, 26% 72%, 32% 30%, 36% 68%, 42% 42%, 47% 68%, 53% 24%, 57% 70%, 63% 38%, 68% 67%, 74% 22%, 78% 68%, 84% 40%, 89% 72%, 94% 28%, 98% 65%, 100% 48%, 100% 100%, 0 100%);
+  left: 5%;
+  right: 5%;
+  bottom: 19px;
+  height: 24px;
+  z-index: 2;
+
+  background:
+    repeating-linear-gradient(
+      78deg,
+      transparent 0 5px,
+      rgba(49, 105, 43, 0.8) 5px 6px,
+      transparent 6px 10px
+    ),
+    repeating-linear-gradient(
+      105deg,
+      transparent 0 8px,
+      rgba(173, 205, 104, 0.85) 8px 9px,
+      transparent 9px 14px
+    ),
+    linear-gradient(
+      to bottom,
+      #a1ce72 0%,
+      #75a94f 45%,
+      #527e3d 100%
+    );
+
+  clip-path: polygon(
+    0 72%, 3% 48%, 6% 65%, 9% 28%,
+    12% 62%, 16% 38%, 19% 72%, 23% 24%,
+    27% 65%, 31% 42%, 35% 75%, 39% 20%,
+    43% 65%, 47% 35%, 51% 72%, 55% 22%,
+    59% 65%, 63% 39%, 67% 75%, 71% 25%,
+    75% 64%, 79% 35%, 83% 72%, 87% 24%,
+    91% 65%, 95% 38%, 98% 68%, 100% 48%,
+    100% 100%, 0 100%
+  );
+
+  filter: drop-shadow(0 2px 2px rgba(35, 60, 25, 0.2));
 }
-.hero-avatar { position: relative; z-index: 1; display: block; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
+
 
 .project-showcase { border-top: 0; }
 .project-showcase-header { padding: 8px 0 22px; }
