@@ -1959,38 +1959,6 @@ body[data-flashlight="on"]::after { opacity: 1; }
   bottom: 19px;
   height: 24px;
   z-index: 2;
-
-  background:
-    repeating-linear-gradient(
-      78deg,
-      transparent 0 5px,
-      rgba(49, 105, 43, 0.8) 5px 6px,
-      transparent 6px 10px
-    ),
-    repeating-linear-gradient(
-      105deg,
-      transparent 0 8px,
-      rgba(173, 205, 104, 0.85) 8px 9px,
-      transparent 9px 14px
-    ),
-    linear-gradient(
-      to bottom,
-      #a1ce72 0%,
-      #75a94f 45%,
-      #527e3d 100%
-    );
-
-  clip-path: polygon(
-    0 72%, 3% 48%, 6% 65%, 9% 28%,
-    12% 62%, 16% 38%, 19% 72%, 23% 24%,
-    27% 65%, 31% 42%, 35% 75%, 39% 20%,
-    43% 65%, 47% 35%, 51% 72%, 55% 22%,
-    59% 65%, 63% 39%, 67% 75%, 71% 25%,
-    75% 64%, 79% 35%, 83% 72%, 87% 24%,
-    91% 65%, 95% 38%, 98% 68%, 100% 48%,
-    100% 100%, 0 100%
-  );
-
   filter: drop-shadow(0 2px 2px rgba(35, 60, 25, 0.2));
 }
 
@@ -2004,16 +1972,177 @@ body[data-flashlight="on"]::after { opacity: 1; }
 .showcase-description { font-size: .97rem; }
 .showcase-project-option { min-height: 68px; padding-inline: 14px; }
 
+.hero-panel--editorial,
+.project-showcase-display,
+.project-showcase-copy,
+.project-showcase-picker {
+  min-width: 0;
+}
 
+.hero-avatar-scene {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
 
+/* Tablet */
 @media (max-width: 768px) {
-  .hero-panel--editorial { grid-template-columns: minmax(0, 1fr) 160px; gap: 20px; padding-top: 0; }
-  .hero-avatar-scene { height: 220px; }
-  .project-showcase-display { grid-template-columns: 1fr; gap: 16px; }
-  .project-showcase-header { align-items: flex-start; }
+
+  .hero-panel--editorial {
+    grid-template-columns: minmax(0, 1fr) 140px;
+    gap: 16px;
+    padding-top: 12px;
+    align-items: center;
+  }
+
+  .hero-avatar-scene {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+  }
+
+  .project-showcase-display {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding: 24px 0;
+  }
+
+  .project-showcase-header {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .project-showcase-header h2 {
+    font-size: clamp(1.7rem, 5vw, 2.3rem);
+  }
+
+  .project-showcase-copy h3 {
+    font-size: clamp(1.7rem, 5vw, 2.3rem);
+  }
+
+  .project-showcase-picker {
+    width: 100%;
+  }
+
+  .showcase-project-option {
+    min-width: 0;
+  }
 }
+
+/* Mobile */
 @media (max-width: 520px) {
-  .hero-panel--editorial { grid-template-columns: 1fr; gap: 22px; }
-  .hero-avatar-scene { order: -1; width: 156px; height: 190px; margin: 0 auto; }
-  .project-showcase-picker { grid-template-columns: 1fr; }
+
+  .hero-panel--editorial {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    padding-top: 0;
+  }
+
+.hero-avatar-scene {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  width: clamp(120px, 38vw, 180px);
+  aspect-ratio: 4 / 5;
+  height: auto;
+
+  margin-inline: auto;
 }
+
+  .hero-avatar-scene::before {
+    left: 10%;
+    right: 10%;
+    bottom: 12px;
+    height: 10px;
+  }
+
+  .hero-avatar-scene::after {
+    left: 3%;
+    right: 3%;
+    bottom: 14px;
+    height: 20px;
+  }
+
+  .project-showcase {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .project-showcase-header {
+    padding: 8px 0 18px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .project-showcase-header h2 {
+    font-size: clamp(1.65rem, 8vw, 2rem);
+    line-height: 1.1;
+    letter-spacing: -.05em;
+  }
+
+  .project-showcase-display {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    padding: 20px 0;
+  }
+
+  .project-showcase-copy {
+    gap: 12px;
+  }
+
+  .project-showcase-copy h3 {
+    font-size: clamp(1.7rem, 8vw, 2.2rem);
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+  }
+
+  .showcase-description {
+    font-size: .9rem;
+    line-height: 1.7;
+  }
+
+  .project-showcase-picker {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    width: 100%;
+  }
+
+  .showcase-project-option {
+    width: 100%;
+    min-height: 60px;
+    padding: 12px;
+  }
+}
+
+/* Extra small phones */
+@media (max-width: 360px) {
+
+  .hero-avatar-scene {
+    width: 130px;
+    height: 155px;
+  }
+
+  .hero-panel--editorial {
+    gap: 14px;
+  }
+
+  .project-showcase-header h2 {
+    font-size: 1.6rem;
+  }
+
+  .project-showcase-copy h3 {
+    font-size: 1.65rem;
+  }
+
+  .showcase-description {
+    font-size: .85rem;
+  }
+
+  .showcase-project-option {
+    padding: 10px;
+    font-size: .85rem;
+  }
+}
+
