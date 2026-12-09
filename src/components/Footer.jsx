@@ -17,13 +17,12 @@ const Footer = ({ isHome = false }) => {
       <div className="site-footer-inner">
         <div className="footer-top-row">
           <div className="footer-brand-col">
-            <a href="/" className="footer-logo" aria-label="Pushkar Chaudhary (@chaucodes) Home">
+            <a href="/" className="footer-logo" aria-label="Pushkar Chaudhary (@zorocodes) Home">
               <span className="footer-name-text">Pushkar Chaudhary</span>
-              <span className="footer-handle-badge">@chaucodes</span>
-              <span className="footer-dot" />
+              <span className="footer-handle-badge">@zorocodes</span>
             </a>
             <p className="footer-tagline">
-              Frontend developer and BCA student in Itahari, Nepal, building thoughtful software for the web.
+              Full-stack developer and BCA student in Itahari, Nepal, building thoughtful software for the web.
             </p>
           </div>
 
