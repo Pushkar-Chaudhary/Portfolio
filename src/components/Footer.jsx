@@ -49,7 +49,7 @@ const Footer = ({ isHome = false }) => {
 
         <div className="footer-bottom-row">
           <p className="footer-copyright">
-            &copy; {new Date().getFullYear()} Pushkar Chaudhary (@chaucodes).
+            &copy; {new Date().getFullYear()} Pushkar Chaudhary (@zorocodes).
           </p>
 
           <div className="footer-social-group">

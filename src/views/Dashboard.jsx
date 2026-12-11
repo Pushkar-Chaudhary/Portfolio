@@ -1,4 +1,4 @@
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState, useMemo, useRef, useCallback } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   FaGithub,
@@ -11,6 +11,11 @@ import {
   FaExclamationCircle,
   FaInfoCircle,
 } from "react-icons/fa";
+import {
+  cellKey,
+  createInitialSnakeState,
+  stepGitHubSnake,
+} from "../lib/githubSnake.js";
 import "./Dashboard.css";
 
 const monthNames = [
@@ -63,6 +68,19 @@ function Dashboard() {
 
   const [hoveredDay, setHoveredDay] = useState(null);
   const reducedMotion = useReducedMotion();
+  const [snakeRunning, setSnakeRunning] = useState(() => !reducedMotion);
+  const snakeStateRef = useRef({
+    segments: [],
+    eaten: new Set(),
+    totalActive: 0,
+    cooldown: 0,
+  });
+  const [snakeFrame, setSnakeFrame] = useState({
+    head: null,
+    body: new Set(),
+    eaten: new Set(),
+    totalActive: 0,
+  });
   const currentDate = new Intl.DateTimeFormat("en-GB", {
     day: "numeric",
     month: "long",
@@ -181,6 +199,41 @@ function Dashboard() {
     if (!wakatimeData?.weeklyActivity || wakatimeData.weeklyActivity.length === 0) return 1;
     return Math.max(...wakatimeData.weeklyActivity.map((day) => day.totalSeconds || 0), 1);
   }, [wakatimeData]);
+
+  const syncSnakeFrame = useCallback((state) => {
+    const [headSeg, ...tailSegs] = state.segments;
+    setSnakeFrame({
+      head: headSeg ? cellKey(headSeg.x, headSeg.y) : null,
+      body: new Set(tailSegs.map((seg) => cellKey(seg.x, seg.y))),
+      eaten: state.eaten,
+      totalActive: state.totalActive,
+    });
+  }, []);
+
+  useEffect(() => {
+    const weeks = githubData?.weeks;
+    if (!weeks || weeks.length === 0 || !snakeRunning) return undefined;
+
+    if (snakeStateRef.current.segments.length === 0) {
+      snakeStateRef.current = createInitialSnakeState(weeks);
+    }
+
+    const timer = window.setInterval(() => {
+      const next = stepGitHubSnake(weeks, snakeStateRef.current);
+      snakeStateRef.current = next;
+      syncSnakeFrame(next);
+    }, 115);
+
+    return () => window.clearInterval(timer);
+  }, [githubData, snakeRunning, syncSnakeFrame]);
+
+  const handleResetSnake = () => {
+    const weeks = githubData?.weeks;
+    if (!weeks) return;
+    const initial = createInitialSnakeState(weeks);
+    snakeStateRef.current = initial;
+    syncSnakeFrame(initial);
+  };
 
   return (
     <div className="page-shell page-shell--wide dashboard-page">
@@ -488,20 +541,45 @@ function Dashboard() {
           )}
 
           <div className="heatmap-hover-banner">
-            {hoveredDay ? (
-              <span className="hover-active-text">
-                <strong>{hoveredDay.count}</strong> contribution{hoveredDay.count === 1 ? "" : "s"} on{" "}
-                {new Date(hoveredDay.date).toLocaleDateString(undefined, {
-                  weekday: "long",
-                  year: "numeric",
-                  month: "short",
-                  day: "numeric",
-                })}
-              </span>
-            ) : (
-              <span className="hover-idle-text">
-                Move over a square to see the day and contribution count.
-              </span>
+            <div className="heatmap-hover-copy">
+              {hoveredDay ? (
+                <span className="hover-active-text">
+                  <strong>{hoveredDay.count}</strong> contribution{hoveredDay.count === 1 ? "" : "s"} on{" "}
+                  {new Date(hoveredDay.date).toLocaleDateString(undefined, {
+                    weekday: "long",
+                    year: "numeric",
+                    month: "short",
+                    day: "numeric",
+                  })}
+                </span>
+              ) : (
+                <span className="hover-idle-text">
+                  Move over a square to see the day and contribution count.
+                </span>
+              )}
+            </div>
+
+            {githubData?.weeks && (
+              <div className="heatmap-snake-controls">
+                <span className="snake-status-count" aria-live="polite">
+                  python: {snakeFrame.eaten.size}/{snakeFrame.totalActive || githubData.weeks.flat().filter((d) => (d?.count || 0) > 0).length}
+                </span>
+                <button
+                  type="button"
+                  className="snake-ctrl-btn"
+                  onClick={() => setSnakeRunning((running) => !running)}
+                  aria-pressed={!snakeRunning}
+                >
+                  {snakeRunning ? "Pause" : "Run"}
+                </button>
+                <button
+                  type="button"
+                  className="snake-ctrl-btn"
+                  onClick={handleResetSnake}
+                >
+                  Reset
+                </button>
+              </div>
             )}
           </div>
 
@@ -562,17 +640,33 @@ function Dashboard() {
                   <div className="heatmap-columns">
                     {githubData.weeks.map((week, weekIndex) => (
                       <div key={`week-${weekIndex}`} className="heatmap-col">
-                        {week.map((day) => (
-                          <span
-                            key={day.date}
-                            className={`heat-square heat-level-${day.level}`}
-                            onMouseEnter={() => setHoveredDay(day)}
-                            onMouseLeave={() => setHoveredDay(null)}
-                            tabIndex={0}
-                            role="button"
-                            aria-label={`${day.count} contributions on ${day.date}`}
-                          />
-                        ))}
+                        {week.map((day, dayIndex) => {
+                          const key = cellKey(weekIndex, dayIndex);
+                          const isHead = snakeFrame.head === key;
+                          const isBody = !isHead && snakeFrame.body.has(key);
+                          const isEaten = !isHead && !isBody && snakeFrame.eaten.has(key);
+                          const squareClass = [
+                            "heat-square",
+                            `heat-level-${day.level}`,
+                            isEaten ? "heat-square--eaten" : "",
+                            isBody ? "heat-square--snake-body" : "",
+                            isHead ? "heat-square--snake-head" : "",
+                          ]
+                            .filter(Boolean)
+                            .join(" ");
+
+                          return (
+                            <span
+                              key={day.date}
+                              className={squareClass}
+                              onMouseEnter={() => setHoveredDay(day)}
+                              onMouseLeave={() => setHoveredDay(null)}
+                              tabIndex={0}
+                              role="button"
+                              aria-label={`${day.count} contributions on ${day.date}`}
+                            />
+                          );
+                        })}
                       </div>
                     ))}
                   </div>

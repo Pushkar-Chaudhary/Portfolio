@@ -410,9 +410,46 @@
 
 /* Interactive Heatmap */
 .heatmap-hover-banner {
-  min-height: 24px;
+  min-height: 28px;
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.heatmap-hover-copy {
+  min-width: 0;
+}
+
+.heatmap-snake-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.snake-status-count {
+  color: var(--accent);
+}
+
+.snake-ctrl-btn {
+  padding: 2px 7px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  cursor: pointer;
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.snake-ctrl-btn:hover {
+  color: var(--primary);
+  border-color: var(--accent);
 }
 
 .hover-active-text {
@@ -514,6 +551,36 @@
 :root[data-theme="dark"] .heat-level-2 { background: #225f3c; }
 :root[data-theme="dark"] .heat-level-3 { background: #358d57; }
 :root[data-theme="dark"] .heat-level-4 { background: #51c47e; }
+
+.heat-square--eaten {
+  background: var(--surface-alt);
+  opacity: 0.55;
+}
+
+:root[data-theme="dark"] .heat-square--eaten {
+  background: rgba(255, 255, 255, 0.04);
+  opacity: 0.55;
+}
+
+.heat-square--snake-body {
+  background: var(--accent);
+  opacity: 0.85;
+}
+
+:root[data-theme="dark"] .heat-square--snake-body {
+  background: var(--accent);
+  opacity: 0.85;
+}
+
+.heat-square--snake-head {
+  background: var(--primary);
+  transform: scale(1.18);
+  z-index: 3;
+}
+
+:root[data-theme="dark"] .heat-square--snake-head {
+  background: var(--primary);
+}
 
 .heatmap-footer-legend {
   display: flex;

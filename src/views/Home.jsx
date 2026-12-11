@@ -49,11 +49,14 @@ const Home = () => {
         <section className="hero-panel hero-panel--editorial" aria-label="Introduction">
           <motion.div className="hero-copy" {...revealProps}>
             <h1 className="hero-title">
-              Building useful things for the web.
+              Learning, building, and exploring the web with code.
             </h1>
+            <h2 className="">
+              Trusting the process
+            </h2>
 
             <p className="hero-lead">
-              I&apos;m a aspiring fullstack developer from Nepal. I build web applications with React, Node.js, and MongoDB—caring closely about typography, speed, and the small details that make software pleasant to use.
+              I&apos;m an aspiring full-stack developer from Nepal. I build web applications with React, Node.js, and MongoDB—caring closely about typography, speed, and the small details that make software pleasant to use.
             </p>
 
             <div className="hero-actions">
