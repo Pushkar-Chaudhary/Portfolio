@@ -346,7 +346,6 @@ function Dashboard() {
               </div>
 
               <div className="dashboard-sync-status" role="status">
-                <span className="dashboard-sync-dot" aria-hidden="true" />
                 <span>Live synced from WakaTime</span>
                 {wakatimeData?.lastSynced && (
                   <>

@@ -1,6 +1,9 @@
-/* ==============================================================
-   DEVELOPER DASHBOARD - MINIMAL & CLEAN (NO CARDS)
-   ============================================================== */
+icker-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
 
 .dashboard-flow {
   display: flex;
@@ -951,4 +954,871 @@
 @media (prefers-reduced-motion: reduce) {
   .waka-metric-card,
   .waka-metric-card::before { transition: none; }
+}
+
+/* ======================================================================
+   REFINED DEVELOPER DASHBOARD — COMPLETE VISUAL OVERRIDES
+   Append-safe refresh: preserves existing markup, charts and interactions.
+   ====================================================================== */
+
+:root {
+  --dash-radius: 14px;
+  --dash-radius-sm: 10px;
+  --dash-shadow: 0 1px 2px rgba(25, 35, 28, 0.025);
+  --dash-green: #789477;
+  --dash-blue: #8495b7;
+  --dash-amber: #b59470;
+  --dash-lilac: #9b89a9;
+  --dash-green-soft: #f0f4ee;
+  --dash-blue-soft: #f0f2f8;
+  --dash-amber-soft: #f7f2eb;
+  --dash-lilac-soft: #f4f0f6;
+}
+
+.dashboard-page {
+  padding-top: 28px;
+}
+
+.dashboard-flow {
+  gap: clamp(44px, 6vw, 68px);
+}
+
+.dash-hero {
+  gap: 14px;
+  padding: 0 0 30px;
+  border-bottom: 1px solid var(--border);
+}
+
+.dash-hero-top {
+  align-items: center;
+}
+
+.dash-title {
+  font-size: clamp(2.5rem, 5.4vw, 4rem);
+  font-weight: 650;
+  letter-spacing: -0.065em;
+  line-height: 1.02;
+}
+
+.dash-lead {
+  max-width: 62ch;
+  font-size: 0.96rem;
+  line-height: 1.75;
+}
+
+.dash-date {
+  margin: 5px 0 0;
+  color: var(--text);
+  font-size: 0.94rem;
+}
+
+.dash-tz,
+.sync-time-tag {
+  font-size: 0.76rem;
+  letter-spacing: 0.01em;
+}
+
+.telemetry-block {
+  gap: 24px;
+  padding-bottom: 42px;
+  border-bottom-color: var(--border);
+}
+
+.telemetry-block-header {
+  align-items: flex-start;
+}
+
+.telemetry-block-title {
+  font-size: clamp(1.7rem, 3vw, 2.25rem);
+  font-weight: 550;
+  letter-spacing: -0.05em;
+  line-height: 1.12;
+}
+
+.telemetry-source-tag {
+  margin-bottom: 8px;
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+
+.dash-activity-copy {
+  max-width: 72ch;
+  margin: 12px 0 0;
+  color: var(--text);
+  font-size: clamp(0.94rem, 1.4vw, 1.08rem);
+  line-height: 1.75;
+}
+
+.telemetry-header-actions {
+  align-self: flex-start;
+  gap: 10px;
+}
+
+.icon-refresh-btn,
+.external-profile-link {
+  border-radius: 9px;
+  transition: color 160ms ease, background 160ms ease,
+    border-color 160ms ease, transform 160ms ease;
+}
+
+.icon-refresh-btn {
+  width: 36px;
+  height: 36px;
+  background: var(--surface);
+}
+
+.icon-refresh-btn:hover,
+.external-profile-link:hover {
+  transform: translateY(-1px);
+}
+
+.external-profile-link {
+  padding: 8px 12px;
+  font-size: 0.78rem;
+}
+
+/* WakaTime metric cards — muted individual color families */
+.waka-metrics-row {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  overflow: visible;
+}
+
+.waka-metric-card {
+  --metric-bg: var(--dash-green-soft);
+  --metric-ink: #344536;
+  --metric-muted: #788477;
+  --metric-accent: var(--dash-green);
+
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 142px;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 21px;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-top: 0;
+  border-radius: var(--dash-radius);
+  background: var(--metric-bg);
+  color: var(--metric-ink);
+  box-shadow: none;
+  transition: transform 180ms ease, border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.waka-metric-card:nth-child(2) {
+  --metric-bg: var(--dash-blue-soft);
+  --metric-ink: #35435f;
+  --metric-muted: #7886a0;
+  --metric-accent: var(--dash-blue);
+}
+
+.waka-metric-card:nth-child(3) {
+  --metric-bg: var(--dash-amber-soft);
+  --metric-ink: #51412f;
+  --metric-muted: #98836b;
+  --metric-accent: var(--dash-amber);
+}
+
+.waka-metric-card:nth-child(4) {
+  --metric-bg: var(--dash-lilac-soft);
+  --metric-ink: #493b53;
+  --metric-muted: #8c7d98;
+  --metric-accent: var(--dash-lilac);
+}
+
+.waka-metric-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 20px;
+  width: 28px;
+  height: 2px;
+  border-radius: 0 0 3px 3px;
+  background: var(--metric-accent);
+  opacity: 0.8;
+}
+
+.waka-metric-card:hover,
+.waka-metric-card:focus-visible {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--metric-accent) 35%, transparent);
+  box-shadow: var(--dash-shadow);
+  outline: none;
+}
+
+.waka-metric-card:focus-visible {
+  outline: 2px solid var(--metric-accent);
+  outline-offset: 3px;
+}
+
+.waka-metric-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--metric-muted);
+  font-size: 0.69rem;
+  font-weight: 650;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+
+.waka-metric-label svg {
+  color: var(--metric-accent);
+}
+
+.waka-metric-value {
+  color: var(--metric-ink);
+  font-size: clamp(1.65rem, 2.8vw, 2.2rem);
+  font-weight: 650;
+  letter-spacing: -0.055em;
+  line-height: 1.08;
+  font-variant-numeric: tabular-nums;
+}
+
+.waka-metric-sub {
+  color: var(--metric-muted);
+  font-size: 0.76rem;
+  line-height: 1.45;
+}
+
+.dashboard-sync-status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: -8px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.dashboard-sync-dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: #729a78;
+  box-shadow: 0 0 0 3px rgba(114, 154, 120, 0.12);
+}
+
+.dashboard-sync-separator {
+  color: var(--border);
+}
+
+/* Chart and breakdown surfaces */
+.weekly-chart-box,
+.breakdown-card {
+  gap: 18px;
+  padding: 21px;
+  border: 1px solid var(--border);
+  border-radius: var(--dash-radius);
+  background: var(--surface);
+  box-shadow: none;
+}
+
+.chart-box-title,
+.breakdown-title {
+  font-size: 0.88rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+
+.chart-box-meta,
+.breakdown-sub {
+  font-size: 0.73rem;
+}
+
+.weekly-bars-container {
+  gap: 10px;
+  height: 148px;
+  padding-top: 18px;
+}
+
+.weekly-bar-col {
+  gap: 9px;
+}
+
+.bar-track {
+  max-width: 42px;
+  height: 102px;
+  border-radius: 7px;
+  background: var(--surface-alt);
+}
+
+.bar-fill {
+  border-radius: 7px 7px 2px 2px;
+  background: #8da58a;
+}
+
+.bar-hover-tooltip {
+  border-radius: 6px;
+  background: var(--primary);
+  font-size: 0.68rem;
+}
+
+.bar-day-label {
+  font-size: 0.7rem;
+}
+
+.breakdown-grid {
+  gap: 14px;
+}
+
+.breakdown-items-list {
+  gap: 15px;
+}
+
+.breakdown-row {
+  gap: 7px;
+}
+
+.breakdown-row-info {
+  font-size: 0.79rem;
+}
+
+.breakdown-name {
+  font-weight: 550;
+}
+
+.breakdown-percent {
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.breakdown-progress-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+}
+
+.breakdown-progress-bar {
+  border-radius: 999px;
+  background: #8da58a;
+}
+
+.breakdown-progress-bar.project-bar {
+  background: #91a0bd;
+}
+
+/* GitHub stats strip */
+.github-stats-ticker {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  padding: 19px 21px;
+  border: 1px solid #e4e9e1;
+  border-radius: var(--dash-radius);
+  background: #f1f4ef;
+  flex-wrap: wrap;
+}
+
+.stat-ticker-item {
+  gap: 5px;
+  padding: 0 20px;
+}
+
+.stat-ticker-item:first-child {
+  padding-left: 0;
+}
+
+.ticker-label {
+  color: #7d897c;
+  font-size: 0.68rem;
+  font-weight: 650;
+  letter-spacing: 0.065em;
+  text-transform: uppercase;
+}
+
+.ticker-number {
+  color: #344536;
+  font-size: 1.55rem;
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+}
+
+.ticker-sub {
+  color: #879184;
+  font-size: 0.72rem;
+}
+
+.stat-ticker-divider {
+  align-self: center;
+  height: 34px;
+  background: #dce3d8;
+}
+
+/* GitHub contribution heatmap */
+.heatmap-hover-banner {
+  min-height: 30px;
+}
+
+.heatmap-snake-controls {
+  gap: 7px;
+  font-size: 0.68rem;
+}
+
+.snake-ctrl-btn {
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.hover-active-text {
+  font-size: 0.82rem;
+}
+
+.hover-idle-text {
+  font-size: 0.78rem;
+}
+
+.heatmap-scroll-wrapper {
+  padding: 10px 0 8px;
+}
+
+.heatmap-matrix {
+  gap: 9px;
+}
+
+.heatmap-weekdays {
+  height: 105px;
+  font-size: 0.6rem;
+}
+
+.heatmap-weeks-stream {
+  gap: 6px;
+}
+
+.heatmap-months-row {
+  font-size: 0.62rem;
+}
+
+.heatmap-columns {
+  gap: 4px;
+}
+
+.heatmap-col {
+  gap: 4px;
+}
+
+.heat-square {
+  border-radius: 3px;
+  transition: transform 120ms ease, outline 120ms ease,
+    opacity 120ms ease;
+}
+
+.heat-square:hover,
+.heat-square:focus-visible {
+  transform: scale(1.35);
+  outline: 1.5px solid var(--primary);
+  outline-offset: 1px;
+}
+
+.heat-level-0 { background: #e9eee7; }
+.heat-level-1 { background: #d1dfcd; }
+.heat-level-2 { background: #a9c4a3; }
+.heat-level-3 { background: #7da078; }
+.heat-level-4 { background: #4f754f; }
+
+.heat-square--eaten {
+  background: var(--surface-alt);
+  opacity: 0.45;
+}
+
+.heat-square--snake-body {
+  background: var(--dash-green);
+  opacity: 0.9;
+}
+
+.heat-square--snake-head {
+  background: var(--primary);
+}
+
+.heatmap-footer-legend {
+  gap: 5px;
+  margin-top: 5px;
+}
+
+.heatmap-footer-legend .heat-square {
+  width: 10px;
+  height: 10px;
+  flex: 0 0 10px;
+}
+
+.legend-label {
+  font-size: 0.68rem;
+}
+
+/* Loading, empty, error and information states */
+.telemetry-skeleton-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.dash-skeleton-box {
+  height: 142px;
+  border: 1px solid var(--border);
+  border-radius: var(--dash-radius);
+  background: var(--surface-alt);
+}
+
+.telemetry-alert-box {
+  gap: 12px;
+  padding: 16px 18px;
+  border-radius: var(--dash-radius-sm);
+  background: var(--surface);
+}
+
+.alert-error {
+  border-color: rgba(208, 91, 91, 0.24);
+  background: rgba(208, 91, 91, 0.045);
+}
+
+.alert-icon {
+  color: #c66c68;
+}
+
+.alert-body strong,
+.info-body strong {
+  font-size: 0.84rem;
+  font-weight: 650;
+}
+
+.alert-body p,
+.info-body p {
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+.alert-retry-btn {
+  border-radius: 7px;
+  transition: border-color 150ms ease, color 150ms ease;
+}
+
+.alert-retry-btn:hover {
+  border-color: var(--accent);
+}
+
+.telemetry-info-banner {
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--dash-radius-sm);
+  background: var(--surface-alt);
+}
+
+.info-icon {
+  color: var(--dash-green);
+}
+
+.info-body code {
+  border-radius: 5px;
+}
+
+.empty-subtext {
+  font-size: 0.78rem;
+}
+
+.heatmap-loading-state {
+  min-height: 120px;
+  font-size: 0.82rem;
+}
+
+/* Dark mode — coordinated muted color palettes */
+:root[data-theme="dark"] .waka-metric-card {
+  --metric-bg: #202a22;
+  --metric-ink: #e0e9df;
+  --metric-muted: #a0b09e;
+  --metric-accent: #8eaa88;
+}
+
+:root[data-theme="dark"] .waka-metric-card:nth-child(2) {
+  --metric-bg: #202735;
+  --metric-ink: #e0e6f2;
+  --metric-muted: #a0acc3;
+  --metric-accent: #91a5ce;
+}
+
+:root[data-theme="dark"] .waka-metric-card:nth-child(3) {
+  --metric-bg: #30291f;
+  --metric-ink: #eee3d3;
+  --metric-muted: #b9a68d;
+  --metric-accent: #c3a078;
+}
+
+:root[data-theme="dark"] .waka-metric-card:nth-child(4) {
+  --metric-bg: #2b2431;
+  --metric-ink: #ece2f1;
+  --metric-muted: #b5a3c0;
+  --metric-accent: #ad98bd;
+}
+
+:root[data-theme="dark"] .github-stats-ticker {
+  border-color: var(--border);
+  background: #202820;
+}
+
+:root[data-theme="dark"] .ticker-label {
+  color: #a0ad9e;
+}
+
+:root[data-theme="dark"] .ticker-number {
+  color: #e0e9df;
+}
+
+:root[data-theme="dark"] .ticker-sub {
+  color: #9aa797;
+}
+
+:root[data-theme="dark"] .stat-ticker-divider {
+  background: #39443a;
+}
+
+:root[data-theme="dark"] .bar-fill {
+  background: #87a783;
+}
+
+:root[data-theme="dark"] .breakdown-progress-bar {
+  background: #87a783;
+}
+
+:root[data-theme="dark"] .breakdown-progress-bar.project-bar {
+  background: #8296bd;
+}
+
+:root[data-theme="dark"] .heat-level-0 { background: #252d26; }
+:root[data-theme="dark"] .heat-level-1 { background: #344b36; }
+:root[data-theme="dark"] .heat-level-2 { background: #496d4b; }
+:root[data-theme="dark"] .heat-level-3 { background: #69936b; }
+:root[data-theme="dark"] .heat-level-4 { background: #91b58c; }
+
+:root[data-theme="dark"] .heat-square--eaten {
+  background: rgba(255, 255, 255, 0.045);
+}
+
+:root[data-theme="dark"] .telemetry-info-banner {
+  background: var(--surface-alt);
+}
+
+/* Responsive layout */
+@media (max-width: 900px) {
+  .waka-metrics-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .telemetry-skeleton-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-page {
+    padding-top: 76px;
+  }
+
+  .dashboard-flow {
+    gap: 48px;
+  }
+
+  .dash-hero {
+    padding-bottom: 24px;
+  }
+
+  .dash-title {
+    font-size: clamp(2.45rem, 11vw, 3.4rem);
+  }
+
+  .telemetry-block {
+    gap: 20px;
+    padding-bottom: 34px;
+  }
+
+  .telemetry-block-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .telemetry-block-title {
+    font-size: clamp(1.75rem, 8vw, 2.1rem);
+  }
+
+  .telemetry-header-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .waka-metrics-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .waka-metric-card {
+    min-height: 128px;
+    padding: 17px;
+  }
+
+  .breakdown-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .github-stats-ticker {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 12px;
+    padding: 18px;
+  }
+
+  .stat-ticker-item,
+  .stat-ticker-item:first-child {
+    min-width: 0;
+    padding: 0;
+  }
+
+  .stat-ticker-divider {
+    display: none;
+  }
+
+  .weekly-chart-box,
+  .breakdown-card {
+    padding: 18px;
+  }
+
+  .dashboard-sync-status {
+    flex-wrap: wrap;
+    font-size: 0.76rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-page {
+    padding-top: 68px;
+  }
+
+  .dashboard-flow {
+    gap: 40px;
+  }
+
+  .waka-metrics-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+
+  .waka-metric-card {
+    min-height: 120px;
+    gap: 9px;
+    padding: 15px 13px;
+    border-radius: 12px;
+  }
+
+  .waka-metric-label {
+    gap: 5px;
+    font-size: 0.62rem;
+  }
+
+  .waka-metric-value {
+    font-size: clamp(1.35rem, 6vw, 1.75rem);
+  }
+
+  .waka-metric-sub {
+    font-size: 0.69rem;
+  }
+
+  .github-stats-ticker {
+    padding: 16px;
+  }
+
+  .ticker-number {
+    font-size: 1.4rem;
+  }
+
+  .weekly-chart-box,
+  .breakdown-card {
+    padding: 16px 13px;
+  }
+
+  .weekly-bars-container {
+    gap: 7px;
+  }
+
+  .bar-track {
+    max-width: 34px;
+  }
+
+  .heatmap-matrix {
+    min-width: 700px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .waka-metric-card,
+  .icon-refresh-btn,
+  .external-profile-link,
+  .heat-square,
+  .bar-fill,
+  .breakdown-progress-bar {
+    scroll-behavior: auto;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ================================================
+   TYPOGRAPHY-ONLY FINISH — NO DECORATIVE ICONS
+   ================================================ */
+
+/* Keep labels clean and text-led. */
+.telemetry-source-tag svg,
+.waka-metric-label svg,
+.ticker-label svg,
+.alert-icon,
+.info-icon {
+  display: none !important;
+}
+
+.telemetry-source-tag,
+.waka-metric-label,
+.ticker-label {
+  gap: 0;
+}
+
+/* Preserve the refresh control's functionality and hit area.
+   Use a plain text label such as "Refresh" in the markup. */
+.icon-refresh-btn {
+  width: auto;
+  min-width: 36px;
+  padding: 0 11px;
+  font-size: 0.75rem;
+  font-weight: 550;
+}
+
+.icon-refresh-btn svg {
+  display: none !important;
+}
+
+/* No decorative icon spacing in alert or information rows. */
+.telemetry-alert-box,
+.telemetry-info-banner {
+  gap: 0;
+}
+
+/* Keep metric cards understated: color comes from the surface,
+   not extra symbols, badges, or ornamental graphics. */
+.waka-metric-card::before {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .waka-metric-card,
+  .icon-refresh-btn,
+  .external-profile-link,
+  .heat-square,
+  .bar-fill,
+  .breakdown-progress-bar {
+    transition: none !important;
+    animation: none !important;
+  }
 }
