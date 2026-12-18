@@ -1,70 +1,18 @@
 import { useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
-import {
-  FaGithub,
-  FaLinkedin,
-  FaInstagram,
-  FaEnvelope,
-  FaCheck,
-  FaCopy,
-  FaPaperPlane,
-  FaNewspaper,
-} from "react-icons/fa";
-import { FaXTwitter } from "react-icons/fa6";
+import { identity, socialChannels } from "../data/site.js";
 
-const socialChannels = [
-  {
-    name: "GitHub",
-    handle: "@Pushkar-Chaudhary",
-    url: "https://github.com/Pushkar-Chaudhary",
-    icon: <FaGithub />,
-  },
-  {
-    name: "LinkedIn",
-    handle: "@pushkar-chy",
-    url: "https://www.linkedin.com/in/pushkar-chy/",
-    icon: <FaLinkedin />,
-  },
-  {
-    name: "X (Twitter)",
-    handle: "@pushkar_chau07",
-    url: "https://x.com/pushkar_chau07",
-    icon: <FaXTwitter />,
-  },
-  {
-    name: "Instagram",
-    handle: "@pushkar.chau",
-    url: "https://www.instagram.com/pushkar.chau/",
-    icon: <FaInstagram />,
-  },
-  {
-    name: "daily.dev",
-    handle: "Daily.dev profile",
-    url: "https://dly.to/OBuZ1OoFnvu",
-    icon: <FaNewspaper />,
-  },
-];
-
-const DIRECT_EMAIL = "pushkarchaudhary256@gmail.com";
-
-function Contact() {
+export default function Contact() {
   const [submissionState, setSubmissionState] = useState("idle");
   const [copiedEmail, setCopiedEmail] = useState(false);
-  const reducedMotion = useReducedMotion();
 
-  const revealProps = reducedMotion
-    ? { initial: false, animate: { opacity: 1 } }
-    : {
-        initial: false,
-        whileInView: { opacity: 1, y: 0 },
-        viewport: { once: true, amount: 0.15 },
-        transition: { duration: 0.45, ease: "easeOut" },
-      };
-
-  const handleCopyEmail = () => {
-    navigator.clipboard?.writeText(DIRECT_EMAIL);
-    setCopiedEmail(true);
-    setTimeout(() => setCopiedEmail(false), 2000);
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard?.writeText(identity.email);
+      setCopiedEmail(true);
+      window.setTimeout(() => setCopiedEmail(false), 2000);
+    } catch {
+      setCopiedEmail(false);
+    }
   };
 
   const handleSubmit = async (event) => {
@@ -78,11 +26,7 @@ function Contact() {
         body: new FormData(form),
         headers: { Accept: "application/json" },
       });
-
-      if (!response.ok) {
-        throw new Error("Form submission rejected");
-      }
-
+      if (!response.ok) throw new Error("Form submission rejected");
       form.reset();
       setSubmissionState("sent");
     } catch {
@@ -91,144 +35,73 @@ function Contact() {
   };
 
   return (
-    <div className="page-shell page-shell--narrow">
-      <main className="page-stack">
-        <motion.header className="contact-header-section" {...revealProps}>
-          <span className="section-kicker">Contact</span>
-          <h1 className="section-title">Let&apos;s build together.</h1>
-          <p className="lead">
-            Have a question, an idea, or just want to say hi? Send me a note.
+    <main className="page" id="main">
+      <div className="contact-grid">
+        <div>
+          <p className="kicker">Contact · {identity.location}</p>
+          <h1>Write when the idea is still forming.</h1>
+          <p className="lead" style={{ marginTop: "1rem" }}>
+            Questions, collaborations, and a simple hello all arrive in the same inbox. The form uses the existing Formspree endpoint.
           </p>
-
-          <div className="direct-email-strip">
-            <span className="direct-email-label">Email me:</span>
-            <a href={`mailto:${DIRECT_EMAIL}`} className="direct-email-link">
-              <FaEnvelope aria-hidden="true" /> {DIRECT_EMAIL}
-            </a>
-            <button
-              type="button"
-              className="copy-email-btn"
-              onClick={handleCopyEmail}
-              aria-label="Copy email address"
-            >
-              {copiedEmail ? (
-                <>
-                  <FaCheck aria-hidden="true" style={{ color: "var(--accent)" }} /> Copied
-                </>
-              ) : (
-                <>
-                  <FaCopy aria-hidden="true" /> Copy
-                </>
-              )}
+          <div className="direct-email">
+            <a className="email-link" href={`mailto:${identity.email}`}>{identity.email}</a>
+            <button type="button" className="copy-email-btn" onClick={handleCopyEmail}>
+              {copiedEmail ? "Copied" : "Copy address"}
             </button>
           </div>
-        </motion.header>
+          <p className="missing-note">
+            A résumé file is not in this project, so there is no download yet. The earlier site recorded the same gap.
+          </p>
 
-        <motion.section className="social-channels-section" {...revealProps}>
-          <h2 className="section-subtitle">Find me online</h2>
-          <div className="channels-grid">
+          <div className="channel-list" style={{ marginTop: "1.4rem" }}>
             {socialChannels.map((channel) => (
-              <a
-                key={channel.name}
-                href={channel.url}
-                target="_blank"
-                rel="noreferrer"
-                className="channel-card"
-              >
-                <span className="channel-icon" aria-hidden="true">
-                  {channel.icon}
+              <a className="channel-row" key={channel.name} href={channel.url} target="_blank" rel="noreferrer">
+                <span className="channel-name">
+                  <channel.icon aria-hidden="true" />
+                  <strong>{channel.name}</strong>
                 </span>
-                <div className="channel-meta">
-                  <span className="channel-name">{channel.name}</span>
-                  <span className="channel-handle">{channel.handle}</span>
-                </div>
+                <small>{channel.handle}</small>
               </a>
             ))}
           </div>
-        </motion.section>
+        </div>
 
-        <motion.section className="contact-form-section" {...revealProps}>
-          <div className="section-header">
-            <span className="section-kicker">Direct Note</span>
-            <h2 className="section-subtitle">Send a message</h2>
+        <form
+          action="https://formspree.io/f/xwvnoegw"
+          method="POST"
+          className="contact-form"
+          onSubmit={handleSubmit}
+          aria-busy={submissionState === "sending"}
+        >
+          <div className="field">
+            <label htmlFor="contact-name">Your name</label>
+            <input id="contact-name" name="name" type="text" autoComplete="name" required />
           </div>
-
-          <form
-            action="https://formspree.io/f/xwvnoegw"
-            method="POST"
-            className="clean-contact-form"
-            onSubmit={handleSubmit}
-            aria-busy={submissionState === "sending"}
-          >
-            <div className="form-grid-two">
-              <div className="clean-field">
-                <label htmlFor="contact-name">Your Name</label>
-                <input
-                  id="contact-name"
-                  type="text"
-                  name="name"
-                  placeholder="e.g. Jane Doe"
-                  required
-                />
-              </div>
-
-              <div className="clean-field">
-                <label htmlFor="contact-email">Email Address</label>
-                <input
-                  id="contact-email"
-                  type="email"
-                  name="_replyto"
-                  placeholder="jane@example.com"
-                  required
-                />
-              </div>
-            </div>
-
-            <div className="clean-field">
-              <label htmlFor="contact-message">Message</label>
-              <textarea
-                id="contact-message"
-                name="message"
-              placeholder="What’s on your mind?"
-                rows="5"
-                required
-              />
-            </div>
-
-            <div className="form-submit-row">
-              <button
-                type="submit"
-                className="btn-primary"
-                disabled={submissionState === "sending"}
-              >
-                {submissionState === "sending" ? (
-                  "Sending message..."
-                ) : (
-                  <>
-                    Send Message <FaPaperPlane aria-hidden="true" />
-                  </>
-                )}
-              </button>
-
-              {submissionState !== "idle" && (
-                <p
-                  className={`submit-feedback feedback-${submissionState}`}
-                  role={submissionState === "error" ? "alert" : "status"}
-                  aria-live={submissionState === "error" ? "assertive" : "polite"}
-                >
-                  {submissionState === "sent"
-                    ? "Thanks for reaching out. I’ll get back to you as soon as I can."
-                    : submissionState === "error"
-                    ? "✕ Delivery failed. Please email pushkarchaudhary256@gmail.com directly."
-                    : "Connecting to mail server..."}
-                </p>
-              )}
-            </div>
-          </form>
-        </motion.section>
-      </main>
-    </div>
+          <div className="field">
+            <label htmlFor="contact-email">Email</label>
+            <input id="contact-email" name="_replyto" type="email" autoComplete="email" required />
+          </div>
+          <div className="field">
+            <label htmlFor="contact-message">Message</label>
+            <textarea id="contact-message" name="message" rows="6" required />
+          </div>
+          <button className="button" type="submit" disabled={submissionState === "sending"}>
+            {submissionState === "sending" ? "Sending…" : "Send message"}
+          </button>
+          {submissionState !== "idle" && (
+            <p
+              className={`submit-feedback feedback-${submissionState}`}
+              role={submissionState === "error" ? "alert" : "status"}
+            >
+              {submissionState === "sent"
+                ? "Thanks for reaching out. I’ll get back to you as soon as I can."
+                : submissionState === "error"
+                  ? `Delivery failed. Please email ${identity.email} directly.`
+                  : "Sending…"}
+            </p>
+          )}
+        </form>
+      </div>
+    </main>
   );
 }
-
-export default Contact;

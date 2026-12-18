@@ -237,7 +237,7 @@ function Dashboard() {
 
   return (
     <div className="page-shell page-shell--wide dashboard-page">
-      <main className="dashboard-flow">
+      <main className="dashboard-flow" id="main">
         <motion.header className="dash-hero" {...revealProps}>
           <h1 className="dash-title">Dashboard</h1>
           <p className="dash-date">{currentDate}</p>

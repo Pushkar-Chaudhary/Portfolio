@@ -4,6 +4,9 @@
     { "source": "/home", "destination": "/index.html" },
     { "source": "/about", "destination": "/index.html" },
     { "source": "/projects", "destination": "/index.html" },
+    { "source": "/projects/:slug", "destination": "/index.html" },
+    { "source": "/experiments", "destination": "/index.html" },
+    { "source": "/stack", "destination": "/index.html" },
     { "source": "/contact", "destination": "/index.html" },
     { "source": "/dashboard", "destination": "/index.html" },
     { "source": "/guestbook", "destination": "/index.html" }

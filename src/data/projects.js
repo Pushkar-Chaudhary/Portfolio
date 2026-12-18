@@ -1,21 +1,30 @@
 import aafnoKuraPreview from "../assets/projects/aafno-kura-live-fresh.png";
+import aafnoKuraAlt from "../assets/projects/aafno-kura-live.png";
 import sajiloBlogPreview from "../assets/projects/sajilo-blog-live.png";
+import sajiloBlogAlt from "../assets/projects/sajilo-blog.png";
 import sajiloPasalPreview from "../assets/projects/sajilo-pasal.png";
 import wishlyPreview from "../assets/projects/wishly-fresh.png";
+import wishlyAlt from "../assets/projects/wishly.png";
 import portfolioPreview from "../assets/projects/portfolio-website-fresh.png";
+import portfolioAlt from "../assets/projects/portfolio-website.png";
 import notesPreview from "../assets/projects/notes-app-fresh.png";
+import notesAlt from "../assets/projects/notes-app.png";
+import careerFresh from "../assets/projects/career-sathi-live-fresh.png";
 
 const projects = [
   {
     id: "aafno-kura",
     title: "Aafno Kura",
     category: "Full-Stack",
+    context: "Social platform",
     demo: "https://aafno-kura.vercel.app/",
     github: "https://github.com/Pushkar-Chaudhary/aafno-kura",
     preview: aafnoKuraPreview,
-    description:
-      "A place to share what’s on your mind and catch up with the community.",
+    description: "A place to share what’s on your mind and catch up with the community.",
+    overview: "Share an update, see what others are posting, and join the conversation.",
     hero: true,
+    featured: true,
+    experiment: false,
     tech: ["Node.js", "Express", "EJS", "MongoDB", "REST API"],
     highlights: [
       "Share posts and follow what the community is talking about",
@@ -25,23 +34,24 @@ const projects = [
     ],
     status: "Featured",
     year: "2025",
-    showcase: {
-      category: "Social platform",
-      description:
-        "Share an update, see what others are posting, and join the conversation.",
-      tech: ["Node.js", "Express", "MongoDB"],
-    },
+    gallery: [
+      { src: aafnoKuraPreview, alt: "Screenshot of the Aafno Kura web app" },
+      { src: aafnoKuraAlt, alt: "Another screenshot of the Aafno Kura web app" },
+    ],
   },
   {
     id: "career-sathi",
     title: "Career Sathi",
     category: "AI & Gemini",
+    context: "Career guidance",
     demo: "https://career-sathii.vercel.app/",
     github: "https://github.com/Pushkar-Chaudhary/career-sathi",
     preview: "/careerisathi.png",
-    description:
-      "A career planning app that helps turn your next goal into a practical plan.",
+    description: "A career planning app that helps turn your next goal into a practical plan.",
+    overview: "Think through your next career move and get ideas for what to learn.",
     hero: false,
+    featured: true,
+    experiment: false,
     tech: ["React", "Node.js", "Express", "MongoDB", "Gemini API"],
     highlights: [
       "Get suggestions shaped around your career goals",
@@ -51,23 +61,24 @@ const projects = [
     ],
     status: "AI project",
     year: "2025",
-    showcase: {
-      category: "Career guidance",
-      description:
-        "Think through your next career move and get ideas for what to learn.",
-      tech: ["React", "Node.js", "Gemini API"],
-    },
+    gallery: [
+      { src: "/careerisathi.png", alt: "Screenshot of the Career Sathi web app" },
+      { src: careerFresh, alt: "Another screenshot of the Career Sathi web app" },
+    ],
   },
   {
     id: "sajilo-blog",
     title: "Sajilo Blog",
     category: "Full-Stack",
+    context: "Writing platform",
     demo: "https://sajiloblog.vercel.app/",
     github: "https://github.com/Pushkar-Chaudhary/sajilo-blog",
     preview: sajiloBlogPreview,
-    description:
-      "A simple blog for publishing stories and finding something good to read.",
+    description: "A simple blog for publishing stories and finding something good to read.",
+    overview: "A place to share a story or find a new point of view.",
     hero: false,
+    featured: true,
+    experiment: false,
     tech: ["React", "Node.js", "Express", "MongoDB"],
     highlights: [
       "A quiet reading layout that keeps the focus on the story",
@@ -77,23 +88,23 @@ const projects = [
     ],
     status: "Live App",
     year: "2025",
-    showcase: {
-      category: "Writing platform",
-      description:
-        "A place to share a story or find a new point of view.",
-      tech: ["React", "Express", "MongoDB"],
-    },
+    gallery: [
+      { src: sajiloBlogPreview, alt: "Screenshot of the Sajilo Blog web app" },
+      { src: sajiloBlogAlt, alt: "Another screenshot of the Sajilo Blog web app" },
+    ],
   },
   {
     id: "sajilo-pasal",
     title: "Sajilo Pasal",
     category: "E-Commerce",
+    context: "Local products",
     demo: "https://sajilo-pasal.vercel.app/",
     preview: sajiloPasalPreview,
-    icon: "shoppingCart",
-    description:
-      "Browse products from independent sellers around Nepal.",
+    description: "Browse products from independent sellers around Nepal.",
+    overview: "Find goods from local sellers and explore products made and sold in Nepal.",
     hero: false,
+    featured: false,
+    experiment: false,
     tech: ["React"],
     highlights: [
       "Find goods from local sellers",
@@ -101,17 +112,22 @@ const projects = [
     ],
     status: "Live App",
     year: "2026",
+    gallery: [
+      { src: sajiloPasalPreview, alt: "Screenshot of the Sajilo Pasal web app" },
+    ],
   },
   {
     id: "wishly",
     title: "Wishly",
     category: "Frontend",
+    context: "Birthday surprise",
     demo: "https://wishly-wish.vercel.app/",
     preview: wishlyPreview,
-    icon: "gift",
-    description:
-      "Make a birthday surprise with a personal note, flowers, and a little confetti.",
+    description: "Make a birthday surprise with a personal note, flowers, and a little confetti.",
+    overview: "Write a note, choose the flowers, and share the finished surprise with a link.",
     hero: false,
+    featured: false,
+    experiment: true,
     tech: ["React", "Node.js", "CSS Animations", "Canvas Confetti"],
     highlights: [
       "Write a note and choose the flowers",
@@ -120,18 +136,25 @@ const projects = [
     ],
     status: "Personal project",
     year: "2026",
+    gallery: [
+      { src: wishlyPreview, alt: "Screenshot of the Wishly web app" },
+      { src: wishlyAlt, alt: "Another screenshot of the Wishly web app" },
+    ],
   },
   {
     id: "portfolio-website",
     title: "Portfolio Website",
     category: "Frontend",
+    context: "Personal site",
     demo: "https://pushkar-chaudhary.vercel.app",
     github: "https://github.com/Pushkar-Chaudhary/Portfolio",
     preview: portfolioPreview,
-    icon: "code",
-    description:
-      "The site you’re on now. I built it with React, Vite, and Tailwind CSS.",
+    description: "The site you’re on now. I built it with React, Vite, and Tailwind CSS.",
+    overview: "Pages built with React and Vite, including a dashboard for coding time and GitHub activity.",
+    contribution: "Built and maintained as this personal site.",
     hero: false,
+    featured: false,
+    experiment: false,
     tech: ["React", "Vite", "Tailwind CSS", "Framer Motion"],
     highlights: [
       "Pages built with React and Vite",
@@ -140,18 +163,24 @@ const projects = [
     ],
     status: "Active",
     year: "2026",
+    gallery: [
+      { src: portfolioPreview, alt: "Screenshot of this portfolio website" },
+      { src: portfolioAlt, alt: "Another screenshot of this portfolio website" },
+    ],
   },
   {
     id: "notes-app",
     title: "Notes App",
     category: "Frontend",
+    context: "Browser utility",
     demo: "https://notes-app-kappa-ruby-64.vercel.app/",
     github: "https://github.com/Pushkar-Chaudhary/notes",
     preview: notesPreview,
-    icon: "stickyNote",
-    description:
-      "A small notes app for jotting things down, finding them quickly, and keeping them in your browser.",
+    description: "A small notes app for jotting things down, finding them quickly, and keeping them in your browser.",
+    overview: "Notes stay saved in the browser, with keyboard shortcuts and color labels.",
     hero: false,
+    featured: false,
+    experiment: true,
     tech: ["React", "Tailwind CSS", "LocalStorage API"],
     highlights: [
       "Notes stay saved in your browser, even when you’re offline",
@@ -160,7 +189,19 @@ const projects = [
     ],
     status: "Utility",
     year: "2024",
+    gallery: [
+      { src: notesPreview, alt: "Screenshot of the Notes app" },
+      { src: notesAlt, alt: "Another screenshot of the Notes app" },
+    ],
   },
 ];
+
+export function getProject(id) {
+  return projects.find((project) => project.id === id) ?? null;
+}
+
+export function getExperiments() {
+  return projects.filter((project) => project.experiment);
+}
 
 export default projects;

@@ -59,9 +59,13 @@ His online name is @chaucodes.
 
 ## Pages
 
-- Home / Introduction: https://pushkarchaudhary.com.np/
-- About Pushkar: https://pushkarchaudhary.com.np/about
+- Home: https://pushkarchaudhary.com.np/
+- About: https://pushkarchaudhary.com.np/about
 - Projects: https://pushkarchaudhary.com.np/projects
+- Experiments: https://pushkarchaudhary.com.np/experiments
+- Stack: https://pushkarchaudhary.com.np/stack
 - Contact: https://pushkarchaudhary.com.np/contact
 - Guestbook: https://pushkarchaudhary.com.np/guestbook
-- Coding Dashboard: https://pushkarchaudhary.com.np/dashboard
+- Coding activity: https://pushkarchaudhary.com.np/dashboard
+
+Résumé: no résumé file is currently included in the repository.

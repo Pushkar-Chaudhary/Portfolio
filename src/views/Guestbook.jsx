@@ -186,7 +186,7 @@ function Guestbook() {
 
   return (
     <div className="page-shell page-shell--narrow guestbook-page">
-      <main className="guestbook-flow">
+      <main className="guestbook-flow" id="main">
         <header className="guestbook-header">
           <span className="section-kicker">Guestbook</span>
           <h1 className="section-title">Leave a note.</h1>
