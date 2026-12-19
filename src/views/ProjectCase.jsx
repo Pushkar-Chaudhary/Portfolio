@@ -24,9 +24,6 @@ export default function ProjectCase({ project }) {
           <section className="case-block">
             <h2>Purpose</h2>
             <p>{project.description}</p>
-            <p className="case-note">
-              A separate problem statement, beyond this description, has not been documented.
-            </p>
           </section>
 
           <section className="case-block">
@@ -43,12 +40,7 @@ export default function ProjectCase({ project }) {
             <p>Built with {project.tech.join(", ")}.</p>
             {project.contribution ? (
               <p>{project.contribution}</p>
-            ) : (
-              <p className="case-note">A separate role breakdown has not been documented.</p>
-            )}
-            <p className="case-note">
-              No usage numbers, business results, or performance metrics are recorded for this project.
-            </p>
+            ) : null}
           </section>
 
           <section className="case-block" aria-labelledby="shots-title">

@@ -24,9 +24,10 @@ export const navItems = [
   { name: "Home", path: "/" },
   { name: "About", path: "/about" },
   { name: "Projects", path: "/projects" },
-  { name: "Experiments", path: "/experiments" },
   { name: "Stack", path: "/stack" },
   { name: "Contact", path: "/contact" },
+  { name: "Guestbook", path: "/guestbook" },
+  { name: "Activity", path: "/dashboard" },
 ];
 
 export const socialChannels = [
@@ -143,12 +144,3 @@ export const stackGroups = [
   },
 ];
 
-export const references = [
-  ["Brittany Chiang", "https://brittanychiang.com"],
-  ["Bruno Simon", "https://bruno-simon.com"],
-  ["Josh W. Comeau", "https://www.joshwcomeau.com"],
-  ["Rauno Freiberg", "https://rauno.me"],
-  ["Lee Robinson", "https://leerob.com"],
-  ["Emil Kowalski", "https://emilkowal.ski"],
-  ["Manish Tamang", "https://manishtamang.com"],
-];

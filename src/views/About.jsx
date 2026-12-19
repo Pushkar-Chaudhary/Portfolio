@@ -41,7 +41,7 @@ export default function About() {
         <h2 id="background-title">School, then the web.</h2>
         <div className="prose">
           <p>
-            I am a BCA student from Itahari, Nepal. The schools below are the ones already recorded on this site. I have not written a longer biography than that.
+            I am a BCA student from Itahari, Nepal, building a strong foundation in software development through formal study and hands-on projects.
           </p>
         </div>
         <div className="school-list" id="education">
@@ -99,7 +99,7 @@ export default function About() {
         </dl>
         <div className="prose" style={{ marginTop: "1.2rem" }}>
           <p>
-            The nearest documented direction is the 2026 note above: more UI precision, more depth with React, Express, and MongoDB, and further AI features in Career Sathi. Ambitions beyond that have not been written down here.
+            My current focus is stronger UI precision, deeper React and backend fundamentals, and more practical AI features in the applications I build.
           </p>
         </div>
       </section>

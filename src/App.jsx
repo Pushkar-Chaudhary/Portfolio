@@ -5,7 +5,6 @@ import Home from "./views/Home.jsx";
 import About from "./views/About.jsx";
 import Projects from "./views/Projects.jsx";
 import ProjectCase from "./views/ProjectCase.jsx";
-import Experiments from "./views/Experiments.jsx";
 import Stack from "./views/Stack.jsx";
 import Contact from "./views/Contact.jsx";
 import Dashboard from "./views/Dashboard.jsx";
@@ -29,11 +28,6 @@ const pages = {
     title: "Projects | Pushkar Chaudhary",
     description: "Editorial archive of web applications built by Pushkar Chaudhary, including Aafno Kura, Career Sathi, Sajilo Blog, and Sajilo Pasal.",
     Component: Projects,
-  },
-  "/experiments": {
-    title: "Experiments | Pushkar Chaudhary",
-    description: "Smaller interface experiments and utilities by Pushkar Chaudhary, including Wishly and the Notes app.",
-    Component: Experiments,
   },
   "/stack": {
     title: "Stack | Pushkar Chaudhary",
@@ -175,7 +169,7 @@ export default function App() {
     if (!main || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
 
     const items = main.querySelectorAll(
-      "section, header.page-intro, article, .archive-entry, .experiment, .stack-group, .school-row, .timeline li, .interest-list > div, .case-block, .case-side, .meta-row, .contact-form, .channel-list, .fact-row",
+      "section, header.page-intro, article, .archive-entry, .stack-group, .school-row, .timeline li, .interest-list > div, .case-block, .case-side, .meta-row, .contact-form, .channel-list, .fact-row",
     );
     const observer = new IntersectionObserver(
       (entries) => {

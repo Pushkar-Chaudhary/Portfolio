@@ -24,7 +24,6 @@ const projects = [
     overview: "Share an update, see what others are posting, and join the conversation.",
     hero: true,
     featured: true,
-    experiment: false,
     tech: ["Node.js", "Express", "EJS", "MongoDB", "REST API"],
     highlights: [
       "Share posts and follow what the community is talking about",
@@ -51,7 +50,6 @@ const projects = [
     overview: "Think through your next career move and get ideas for what to learn.",
     hero: false,
     featured: true,
-    experiment: false,
     tech: ["React", "Node.js", "Express", "MongoDB", "Gemini API"],
     highlights: [
       "Get suggestions shaped around your career goals",
@@ -78,7 +76,6 @@ const projects = [
     overview: "A place to share a story or find a new point of view.",
     hero: false,
     featured: true,
-    experiment: false,
     tech: ["React", "Node.js", "Express", "MongoDB"],
     highlights: [
       "A quiet reading layout that keeps the focus on the story",
@@ -104,7 +101,6 @@ const projects = [
     overview: "Find goods from local sellers and explore products made and sold in Nepal.",
     hero: false,
     featured: false,
-    experiment: false,
     tech: ["React"],
     highlights: [
       "Find goods from local sellers",
@@ -127,7 +123,6 @@ const projects = [
     overview: "Write a note, choose the flowers, and share the finished surprise with a link.",
     hero: false,
     featured: false,
-    experiment: true,
     tech: ["React", "Node.js", "CSS Animations", "Canvas Confetti"],
     highlights: [
       "Write a note and choose the flowers",
@@ -154,7 +149,6 @@ const projects = [
     contribution: "Built and maintained as this personal site.",
     hero: false,
     featured: false,
-    experiment: false,
     tech: ["React", "Vite", "Tailwind CSS", "Framer Motion"],
     highlights: [
       "Pages built with React and Vite",
@@ -180,7 +174,6 @@ const projects = [
     overview: "Notes stay saved in the browser, with keyboard shortcuts and color labels.",
     hero: false,
     featured: false,
-    experiment: true,
     tech: ["React", "Tailwind CSS", "LocalStorage API"],
     highlights: [
       "Notes stay saved in your browser, even when you’re offline",
@@ -198,10 +191,6 @@ const projects = [
 
 export function getProject(id) {
   return projects.find((project) => project.id === id) ?? null;
-}
-
-export function getExperiments() {
-  return projects.filter((project) => project.experiment);
 }
 
 export default projects;

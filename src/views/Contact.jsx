@@ -49,9 +49,7 @@ export default function Contact() {
               {copiedEmail ? "Copied" : "Copy address"}
             </button>
           </div>
-          <p className="missing-note">
-            A résumé file is not in this project, so there is no download yet. The earlier site recorded the same gap.
-          </p>
+          <p className="missing-note">Available for internships, collaborations, freelance work, and thoughtful engineering opportunities.</p>
 
           <div className="channel-list" style={{ marginTop: "1.4rem" }}>
             {socialChannels.map((channel) => (

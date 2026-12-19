@@ -1,10 +1,4 @@
-import { identity, navItems, references, socialChannels } from "../data/site.js";
-
-const extraLinks = [
-  { name: "Guestbook", path: "/guestbook" },
-  { name: "Activity", path: "/dashboard" },
-  { name: "Feedback", path: "https://feedback.fish/265a18dcee38b3", external: true },
-];
+import { identity, navItems, socialChannels } from "../data/site.js";
 
 export default function SiteFooter() {
   return (
@@ -29,29 +23,12 @@ export default function SiteFooter() {
               <channel.icon aria-hidden="true" /> {channel.name}
             </a>
           ))}
-          {extraLinks.map((item) => (
-            <a
-              key={item.name}
-              href={item.path}
-              {...(item.external ? { target: "_blank", rel: "noreferrer" } : {})}
-            >
-              {item.name}
-            </a>
-          ))}
         </nav>
       </div>
       <div className="footer-base">
         <span>© {new Date().getFullYear()} {identity.name} ({identity.handle})</span>
         <a href={`mailto:${identity.email}`}>{identity.email}</a>
       </div>
-      <p className="references">
-        Earlier references: {references.map(([name, url], index) => (
-          <span key={url}>
-            {index > 0 ? " · " : ""}
-            <a href={url} target="_blank" rel="noreferrer">{name}</a>
-          </span>
-        ))}
-      </p>
     </footer>
   );
 }

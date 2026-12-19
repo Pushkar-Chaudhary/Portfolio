@@ -15,7 +15,7 @@ export default function Home() {
           <p className="kicker">{identity.positioning} · {identity.location}</p>
           <h1 id="home-title">Pushkar Chaudhary.</h1>
           <p className="deck">
-            {identity.role}. {identity.homeIntro}
+            I design and build reliable web applications with React, Node.js, and MongoDB—turning practical ideas into clear, responsive interfaces.
           </p>
           <div className="hero-actions">
             <a className="button" href="/projects">Selected work</a>

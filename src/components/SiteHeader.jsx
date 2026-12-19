@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import NepalClock from "./NepalClock.jsx";
 import { navItems } from "../data/site.js";
+import { FiHome, FiUser, FiGrid, FiLayers, FiMail, FiMessageSquare, FiActivity } from "react-icons/fi";
 
 const THEME_EVENT = "portfolio-theme-change";
 
@@ -17,6 +18,16 @@ const getServerThemeSnapshot = () => false;
 function pad(index) {
   return String(index + 1).padStart(2, "0");
 }
+
+const desktopIcons = {
+  "/": FiHome,
+  "/about": FiUser,
+  "/projects": FiGrid,
+  "/stack": FiLayers,
+  "/contact": FiMail,
+  "/guestbook": FiMessageSquare,
+  "/dashboard": FiActivity,
+};
 
 export default function SiteHeader({ activePath }) {
   const [open, setOpen] = useState(false);
@@ -70,15 +81,19 @@ export default function SiteHeader({ activePath }) {
       </a>
 
       <nav className="desktop-nav" aria-label="Primary">
-        {navItems.map((item) => (
-          <a
-            key={item.path}
-            href={item.path}
-            aria-current={activePath === item.path ? "page" : undefined}
-          >
-            {item.name}
-          </a>
-        ))}
+        {navItems.map((item) => {
+          const Icon = desktopIcons[item.path];
+          return (
+            <a
+              key={item.path}
+              href={item.path}
+              aria-current={activePath === item.path ? "page" : undefined}
+            >
+              {Icon ? <Icon aria-hidden="true" /> : null}
+              <span>{item.name}</span>
+            </a>
+          );
+        })}
       </nav>
 
       <div className="header-tools">
