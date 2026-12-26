@@ -38,6 +38,8 @@ function Guestbook() {
   const [deleteError, setDeleteError] = useState("");
   const [deleteErrorMessageId, setDeleteErrorMessageId] = useState(null);
   const [listError, setListError] = useState("");
+  const [emailNotice, setEmailNotice] = useState("");
+  const [emailNoticeError, setEmailNoticeError] = useState(false);
 
   const loadMessages = useCallback(async () => {
     if (!supabase) {
@@ -180,6 +182,35 @@ function Guestbook() {
     } else {
       setMessages((current) => [data, ...current].slice(0, 100));
       setDraft("");
+      setEmailNotice("");
+      setEmailNoticeError(false);
+
+      const accessToken = session.access_token;
+      if (accessToken) {
+        try {
+          const emailResponse = await fetch("/api/guestbook-email", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${accessToken}`,
+            },
+            body: JSON.stringify({
+              displayName: getDisplayName(session.user),
+              email: session.user.email,
+            }),
+          });
+
+          if (emailResponse.ok) {
+            setEmailNotice("A thank-you email has been sent.");
+          } else {
+            setEmailNotice("Your message was posted, but the thank-you email could not be sent.");
+            setEmailNoticeError(true);
+          }
+        } catch {
+          setEmailNotice("Your message was posted, but the thank-you email could not be sent.");
+          setEmailNoticeError(true);
+        }
+      }
     }
     setPosting(false);
   };
@@ -255,6 +286,14 @@ function Guestbook() {
                 </div>
               )}
               {actionError && <p className="guestbook-error" role="alert">{actionError}</p>}
+              {emailNotice && (
+                <p
+                  className={emailNoticeError ? "guestbook-error" : "guestbook-email-notice"}
+                  role={emailNoticeError ? "alert" : "status"}
+                >
+                  {emailNotice}
+                </p>
+              )}
             </section>
 
             <section className="guestbook-entries" aria-labelledby="guestbook-entries-title">

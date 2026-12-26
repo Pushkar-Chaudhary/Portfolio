@@ -4,11 +4,13 @@ import tailwindcss from "@tailwindcss/vite";
 import githubHandler from "./src/lib/server/github.js";
 import spotifyHandler from "./src/lib/server/spotify.js";
 import wakatimeHandler from "./src/lib/server/wakatime.js";
+import guestbookEmailHandler from "./src/lib/server/guestbook-email.js";
 
 const apiHandlers = {
   "/api/github": githubHandler,
   "/api/spotify": spotifyHandler,
   "/api/wakatime": wakatimeHandler,
+  "/api/guestbook-email": guestbookEmailHandler,
 };
 
 function localApiPlugin() {
@@ -16,8 +18,24 @@ function localApiPlugin() {
     name: "portfolio-local-api",
     configureServer(server) {
       server.middlewares.use(async (request, response, next) => {
-        const handler = apiHandlers[new URL(request.url, "http://localhost").pathname];
+        const pathname = new URL(request.url, "http://localhost").pathname;
+        const handler = apiHandlers[pathname];
         if (!handler) return next();
+
+        if (pathname === "/api/guestbook-email" && request.method === "POST" && !request.body) {
+          const chunks = [];
+          for await (const chunk of request) chunks.push(chunk);
+          try {
+            request.body = JSON.parse(Buffer.concat(
+              chunks.map((chunk) => Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk)),
+            ).toString("utf8"));
+          } catch {
+            response.statusCode = 400;
+            response.setHeader("Content-Type", "application/json");
+            response.end(JSON.stringify({ error: "Invalid JSON." }));
+            return;
+          }
+        }
 
         response.status = (code) => {
           response.statusCode = code;

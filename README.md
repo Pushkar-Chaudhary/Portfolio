@@ -45,6 +45,9 @@ Vite loads `.env` automatically during local development. Set secrets there and 
 - `WAKATIME_CLIENT_ID` and `WAKATIME_CLIENT_SECRET` — Local OAuth setup credentials; not needed in production after obtaining an access token.
 - `SPOTIFY_CLIENT_ID` and `SPOTIFY_REFRESH_TOKEN` — Used by the current-playback endpoint.
 - `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` — Public Supabase project settings used by Guestbook. The anon key is designed for browser use; never put a Supabase `service_role` key in a `VITE_` variable.
+- `GMAIL_USER` — Gmail address used to send Guestbook thank-you emails.
+- `GMAIL_APP_PASSWORD` — Gmail app password for the account. Use spaces or no spaces; both work.
+- `GMAIL_FROM_NAME` — Optional display name for outgoing Guestbook emails. Defaults to `Pushkar Chaudhary`.
 
 The WakaTime and Spotify authorization helpers save tokens to `.env.local`; never commit or share the file.
 
@@ -80,6 +83,15 @@ The Guestbook stores messages in Supabase Postgres and uses Supabase Auth for Go
 4. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in `.env` from the Supabase project settings. Add the same two public settings to Vercel for the Production and Preview environments, then redeploy.
 
 Row-level security makes messages publicly readable and only allows an authenticated user to post under their own account. A database trigger limits each account to five posts per hour. The browser only uses Supabase's public anon key; never expose a service-role key.
+
+### Guestbook thank-you emails
+
+Guestbook emails use Gmail SMTP through Nodemailer, the same approach used by AafnoKura:
+
+1. Enable 2-step verification on the Gmail account.
+2. Create a Gmail app password.
+3. Set `GMAIL_USER`, `GMAIL_APP_PASSWORD`, and optionally `GMAIL_FROM_NAME` in Vercel or `.env`.
+4. Redeploy the project.
 
 ## Project data
 
