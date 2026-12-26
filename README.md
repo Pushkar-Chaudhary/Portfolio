@@ -24,6 +24,16 @@ npm run preview
 npm run lint
 ```
 
+## 3D lettering
+
+The hanging words (पुष्कर, नमस्ते, ४०४) are real 3D letters drawn with three.js in `src/lib/hangingWord.js`. Their outlines come from Anek Devanagari and are stored in `src/data/letterforms.json`. To change a word, edit `WORDS` in `scripts/build-letterforms.js` and run:
+
+```bash
+npm run letterforms
+```
+
+The three.js code loads after the page. With reduced motion on, the letters hang still; without WebGL, they are drawn flat.
+
 ## Environment variables
 
 Vite loads `.env` automatically during local development. Set secrets there and configure them as environment variables in Vercel for deployment. The Supabase URL and anon key below are public client settings; never expose private credentials with a `VITE_` prefix.

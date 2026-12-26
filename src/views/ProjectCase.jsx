@@ -1,79 +1,57 @@
 import imageSource from "../lib/imageSource.js";
 
 export default function ProjectCase({ project }) {
-  const images = project.gallery?.length
+  const [lead, ...rest] = project.gallery?.length
     ? project.gallery
     : [{ src: project.preview, alt: `Screenshot of ${project.title}` }];
 
   return (
-    <main className="page" id="main">
-      <p className="kicker"><a href="/projects">← Archive</a></p>
+    <main id="main">
       <header className="case-hero">
-        <p className="kicker">{project.year} · {project.category} · {project.status}</p>
         <h1>{project.title}</h1>
         <p className="lead">{project.description}</p>
+        <p className="links">
+          {project.demo && <a className="text-link" href={project.demo} target="_blank" rel="noreferrer">Live site</a>}
+          {project.github && <a className="text-link" href={project.github} target="_blank" rel="noreferrer">GitHub</a>}
+          <a className="text-link" href="/projects">All projects</a>
+        </p>
       </header>
 
-      <div className="case-layout">
-        <div>
-          <section className="case-block">
-            <h2>Overview</h2>
-            <p>{project.overview || project.description}</p>
-          </section>
+      <img className="case-shot" src={imageSource(lead.src)} alt={lead.alt} />
 
-          <section className="case-block">
-            <h2>Purpose</h2>
-            <p>{project.description}</p>
-          </section>
-
-          <section className="case-block">
-            <h2>What it does</h2>
-            <ul>
-              {project.highlights.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </section>
-
-          <section className="case-block">
-            <h2>Technical notes</h2>
-            <p>Built with {project.tech.join(", ")}.</p>
-            {project.contribution ? (
-              <p>{project.contribution}</p>
-            ) : null}
-          </section>
-
-          <section className="case-block" aria-labelledby="shots-title">
-            <h2 id="shots-title">Screenshots</h2>
-            <div className="case-gallery">
-              {images.map((image) => (
-                <figure className="case-shot" key={image.alt}>
-                  <img src={imageSource(image.src)} alt={image.alt} loading="lazy" />
-                </figure>
-              ))}
-            </div>
-          </section>
-
-          <section className="case-block">
-            <h2>Technologies</h2>
-            <p className="tech-line">{project.tech.join(" · ")}</p>
-          </section>
+      <section className="section">
+        <h2>Overview</h2>
+        <div className="prose">
+          <p>{project.overview || project.description}</p>
+          {project.contribution ? <p>{project.contribution}</p> : null}
         </div>
+      </section>
 
-        <aside className="case-side" aria-label="Project links">
-          <p className="kicker">{project.context}</p>
-          {project.demo && (
-            <a href={project.demo} target="_blank" rel="noreferrer">Open the live app</a>
-          )}
-          {project.github ? (
-            <a href={project.github} target="_blank" rel="noreferrer">View the GitHub repository</a>
-          ) : (
-            <p className="case-note">No GitHub repository is listed for this project.</p>
-          )}
-          <a href="/projects">Back to the archive</a>
-          <a href="/contact">Discuss a collaboration</a>
-        </aside>
-      </div>
+      <section className="section">
+        <h2>What it does</h2>
+        <ul className="bullets">
+          {project.highlights.map((item) => <li key={item}>{item}</li>)}
+        </ul>
+      </section>
+
+      <section className="section">
+        <h2>Details</h2>
+        <dl className="rows rows--tight">
+          <div><dt>Built with</dt><dd>{project.tech.join(", ")}</dd></div>
+          <div><dt>Year</dt><dd>{project.year}</dd></div>
+          <div><dt>Type</dt><dd>{project.context}</dd></div>
+          {!project.github && <div><dt>Code</dt><dd>Not public</dd></div>}
+        </dl>
+      </section>
+
+      {rest.length > 0 && (
+        <section className="section">
+          <h2>More screenshots</h2>
+          {rest.map((image) => (
+            <img className="case-shot" key={image.alt} src={imageSource(image.src)} alt={image.alt} loading="lazy" />
+          ))}
+        </section>
+      )}
     </main>
   );
 }

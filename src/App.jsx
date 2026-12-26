@@ -164,30 +164,6 @@ export default function App() {
 
   useEffect(() => {
     updateMeta(resolveRoute(pathname));
-
-    const main = document.getElementById("main");
-    if (!main || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
-
-    const items = main.querySelectorAll(
-      "section, header.page-intro, article, .archive-entry, .stack-group, .school-row, .timeline li, .interest-list > div, .case-block, .case-side, .meta-row, .contact-form, .channel-list, .fact-row",
-    );
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("in");
-            observer.unobserve(entry.target);
-          }
-        }
-      },
-      { threshold: 0.06, rootMargin: "0px 0px -5% 0px" },
-    );
-    items.forEach((el, index) => {
-      el.classList.add("rv");
-      el.style.transitionDelay = `${Math.min(index % 6, 5) * 45}ms`;
-      observer.observe(el);
-    });
-    return () => observer.disconnect();
   }, [pathname]);
 
   let content = <NotFound />;
@@ -200,10 +176,12 @@ export default function App() {
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
-      <SiteHeader activePath={navPath} />
-      <div className="app-shell">
-        {content}
-        <SiteFooter />
+      <div className="frame">
+        <SiteHeader activePath={navPath} />
+        <div className="app-shell">
+          {content}
+          <SiteFooter />
+        </div>
       </div>
     </>
   );

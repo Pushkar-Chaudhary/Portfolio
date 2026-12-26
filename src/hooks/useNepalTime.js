@@ -8,9 +8,8 @@ export function useNepalTime() {
       try {
         const formatter = new Intl.DateTimeFormat("en-US", {
           timeZone: "Asia/Kathmandu",
-          hour: "2-digit",
+          hour: "numeric",
           minute: "2-digit",
-          second: "2-digit",
           hour12: true,
         });
         setNepalTime(formatter.format(new Date()));
@@ -19,7 +18,7 @@ export function useNepalTime() {
         const now = new Date();
         const utc = now.getTime() + now.getTimezoneOffset() * 60000;
         const nepalDate = new Date(utc + (5 * 3600000 + 45 * 60000));
-        setNepalTime(nepalDate.toLocaleTimeString("en-US"));
+        setNepalTime(nepalDate.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }));
       }
     };
 

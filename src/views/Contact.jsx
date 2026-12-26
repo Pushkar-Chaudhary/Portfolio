@@ -1,4 +1,5 @@
 import { useState } from "react";
+import HangingWord from "../components/HangingWord.jsx";
 import { identity, socialChannels } from "../data/site.js";
 
 export default function Contact() {
@@ -35,35 +36,39 @@ export default function Contact() {
   };
 
   return (
-    <main className="page" id="main">
-      <div className="contact-grid">
-        <div>
-          <p className="kicker">Contact · {identity.location}</p>
-          <h1>Write when the idea is still forming.</h1>
-          <p className="lead" style={{ marginTop: "1rem" }}>
-            Questions, collaborations, and a simple hello all arrive in the same inbox. The form uses the existing Formspree endpoint.
-          </p>
-          <div className="direct-email">
-            <a className="email-link" href={`mailto:${identity.email}`}>{identity.email}</a>
-            <button type="button" className="copy-email-btn" onClick={handleCopyEmail}>
-              {copiedEmail ? "Copied" : "Copy address"}
-            </button>
-          </div>
-          <p className="missing-note">Available for internships, collaborations, freelance work, and thoughtful engineering opportunities.</p>
-
-          <div className="channel-list" style={{ marginTop: "1.4rem" }}>
-            {socialChannels.map((channel) => (
-              <a className="channel-row" key={channel.name} href={channel.url} target="_blank" rel="noreferrer">
-                <span className="channel-name">
-                  <channel.icon aria-hidden="true" />
-                  <strong>{channel.name}</strong>
-                </span>
-                <small>{channel.handle}</small>
-              </a>
-            ))}
+    <main id="main">
+      <HangingWord word="greeting" label="Namaste, written in Devanagari">
+        <div className="on-ledge">
+          <div className="ledge-copy">
+            <h1>Contact</h1>
+            <p className="lead">I’m open to internships, collaborations, and freelance work. A simple hello is welcome too.</p>
           </div>
         </div>
+      </HangingWord>
 
+      <section className="section" aria-labelledby="direct-title">
+        <h2 id="direct-title">Directly</h2>
+        <dl className="rows rows--tight">
+          <div>
+            <dt>Email</dt>
+            <dd className="links">
+              <a className="text-link" href={`mailto:${identity.email}`}>{identity.email}</a>
+              <button type="button" className="copy-email-btn" onClick={handleCopyEmail}>
+                {copiedEmail ? "Copied" : "Copy"}
+              </button>
+            </dd>
+          </div>
+          {socialChannels.map((channel) => (
+            <div key={channel.name}>
+              <dt>{channel.name}</dt>
+              <dd><a className="text-link" href={channel.url} target="_blank" rel="noreferrer">{channel.handle}</a></dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section className="section" aria-labelledby="form-title">
+        <h2 id="form-title">Or send a message</h2>
         <form
           action="https://formspree.io/f/xwvnoegw"
           method="POST"
@@ -99,7 +104,7 @@ export default function Contact() {
             </p>
           )}
         </form>
-      </div>
+      </section>
     </main>
   );
 }

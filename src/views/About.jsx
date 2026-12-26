@@ -1,122 +1,74 @@
-import NepalClock from "../components/NepalClock.jsx";
 import education from "../data/education.js";
 import { identity, interests, timeline } from "../data/site.js";
 import imageSource from "../lib/imageSource.js";
 
 export default function About() {
   return (
-    <main className="page" id="main">
-      <section className="about-open">
-        <figure className="portrait">
-          <span className="portrait-index">Itahari · NPT</span>
-          <img
-            src="/avatar.png"
-            alt="Illustrated portrait of Pushkar Chaudhary"
-            width="720"
-            height="900"
-          />
-          <figcaption>
-            <span>{identity.handle}</span>
-            <NepalClock compact showLocation={false} />
-          </figcaption>
-        </figure>
-        <div>
-          <p className="kicker">About · {identity.location}</p>
-          <h1>A developer who cares how software feels.</h1>
-          <div className="prose">
-            <p>{identity.summary}</p>
-            <p>{identity.homeIntro}</p>
-            <p>{identity.learning}</p>
-          </div>
-          <div className="fact-row" style={{ marginTop: "1.4rem" }}>
-            <div><span>Based in</span><strong>{identity.region}</strong></div>
-            <div><span>Studying</span><strong>BCA</strong></div>
-            <div><span>Core stack</span><strong>React · Node · MongoDB</strong></div>
-          </div>
-        </div>
-      </section>
+    <main id="main">
+      <h1>About</h1>
+      <div className="prose" style={{ marginTop: "0.6rem" }}>
+        <p>{identity.homeIntro}</p>
+        <p>
+          I like clean interfaces, readable code, and small interactions that make everyday software feel calm. When a project needs a server, I use Node.js and Express. When it needs memory, I use MongoDB. The <a href="/stack">stack page</a> lists the tools I actually use.
+        </p>
+      </div>
 
-      <section className="about-block" aria-labelledby="background-title">
-        <p className="kicker">Background</p>
-        <h2 id="background-title">School, then the web.</h2>
-        <div className="prose">
-          <p>
-            I am a BCA student from Itahari, Nepal, building a strong foundation in software development through formal study and hands-on projects.
-          </p>
-        </div>
-        <div className="school-list" id="education">
-          {education.map((item) => (
-            <article className="school-row" key={item.name}>
-              <img src={imageSource(item.image)} alt={item.alt} width="84" height="84" />
-              <div>
-                <p className="meta-label">{item.stage}</p>
-                <h3>{item.name}</h3>
+        <section className="section" aria-labelledby="journey-title">
+          <h2 id="journey-title">The last three years</h2>
+          <ol className="rows">
+            {timeline.map((entry) => (
+              <li key={entry.year}>
+                <span className="year">{entry.year}</span>
+                <div>
+                  <h3>{entry.title}</h3>
+                  <p>{entry.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="section" aria-labelledby="learning-title">
+          <h2 id="learning-title">Learning now</h2>
+          <div className="rows">
+            {interests.map((item) => (
+              <div key={item.label}>
+                <h3>{item.label}</h3>
+                <p>{item.text}</p>
               </div>
-            </article>
-          ))}
-        </div>
-      </section>
+            ))}
+          </div>
+        </section>
 
-      <section className="about-block" aria-labelledby="journey-title">
-        <p className="kicker">Journey into technology</p>
-        <h2 id="journey-title">Three years, written plainly.</h2>
-        <ol className="timeline">
-          {timeline.map((entry) => (
-            <li key={entry.year}>
-              <span className="year">{entry.year}</span>
-              <div>
-                <h3>{entry.title}</h3>
-                <p>{entry.text}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section className="about-block" aria-labelledby="approach-title">
-        <p className="kicker">Approach</p>
-        <h2 id="approach-title">Calm interfaces, readable code.</h2>
-        <div className="prose">
-          <p>
-            I focus on clean interfaces, readable code, and the details that make everyday software feel calm and reliable. The same attention shows up in responsive layouts, light and dark themes, and the small interactions on the apps I ship.
-          </p>
-          <p>
-            When a project needs a server, I use Node.js and Express. When it needs memory, I use MongoDB. The <a href="/stack">technology index</a> lists the tools that are actually in use. I do not publish proficiency percentages.
-          </p>
-        </div>
-      </section>
-
-      <section className="about-block" aria-labelledby="learning-title">
-        <p className="kicker">Interests and current learning</p>
-        <h2 id="learning-title">Where the attention is going.</h2>
-        <dl className="interest-list">
-          {interests.map((item) => (
-            <div key={item.label}>
-              <dt>{item.label}</dt>
-              <dd>{item.text}</dd>
+        <section className="section" id="education" aria-labelledby="education-title">
+          <h2 id="education-title">Education</h2>
+          <div>
+            <p className="note">I’m a BCA student in Itahari. Before that:</p>
+            <div style={{ marginTop: "1rem" }}>
+              {education.map((item) => (
+                <div className="school-row" key={item.name}>
+                  <img src={imageSource(item.image)} alt={item.alt} width="52" height="52" />
+                  <div>
+                    <h3>{item.name}</h3>
+                    <p>{item.stage}</p>
+                  </div>
+                </div>
+              ))}
             </div>
-          ))}
-        </dl>
-        <div className="prose" style={{ marginTop: "1.2rem" }}>
-          <p>
-            My current focus is stronger UI precision, deeper React and backend fundamentals, and more practical AI features in the applications I build.
-          </p>
-        </div>
-      </section>
+          </div>
+        </section>
 
-      <section className="about-block" aria-labelledby="music-title">
-        <p className="kicker">Off the clock</p>
-        <h2 id="music-title">Favorite music</h2>
-        <p className="prose">The Man Who Can’t Be Moved by The Script.</p>
-        <div className="music-frame">
-          <iframe
-            title="The Man Who Can’t Be Moved by The Script on Spotify"
-            src="https://open.spotify.com/embed/track/3nqqDo8CcCLke3ZoTgiOKf?utm_source=generator"
-            loading="lazy"
-            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-          />
-        </div>
-      </section>
+        <section className="section" aria-labelledby="music-title">
+          <h2 id="music-title">On repeat</h2>
+          <div className="music-frame">
+            <iframe
+              title="The Man Who Can’t Be Moved by The Script on Spotify"
+              src="https://open.spotify.com/embed/track/3nqqDo8CcCLke3ZoTgiOKf?utm_source=generator"
+              loading="lazy"
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            />
+          </div>
+        </section>
     </main>
   );
 }

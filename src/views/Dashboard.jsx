@@ -236,10 +236,10 @@ function Dashboard() {
   };
 
   return (
-    <div className="page-shell page-shell--wide dashboard-page">
+    <div className="dashboard-page">
       <main className="dashboard-flow" id="main">
         <motion.header className="dash-hero" {...revealProps}>
-          <h1 className="dash-title">Dashboard</h1>
+          <h1 className="dash-title">Activity</h1>
           <p className="dash-date">{currentDate}</p>
         </motion.header>
 
@@ -247,7 +247,7 @@ function Dashboard() {
           <div className="telemetry-block-header">
             <div>
               <h2 id="wakatime-heading" className="telemetry-block-title">
-                Coding Activity
+                Coding time
               </h2>
               <p className="dash-activity-copy">
                 Real-time coding statistics from <a href="https://wakatime.com" target="_blank" rel="noreferrer">WakaTime</a>.
@@ -482,7 +482,7 @@ function Dashboard() {
                 <span>GitHub</span>
               </div>
               <h2 id="github-heading" className="telemetry-block-title">
-                Contributions over the past year
+                GitHub contributions
               </h2>
             </div>
 
@@ -631,7 +631,7 @@ function Dashboard() {
                         className="month-header-label"
                         style={{ gridColumnStart: month.weekIndex + 1 }}
                       >
-                        {month.name}
+                        {monthLabelOffsets[index + 1]?.weekIndex - month.weekIndex < 3 ? "" : month.name}
                       </span>
                     ))}
                   </div>

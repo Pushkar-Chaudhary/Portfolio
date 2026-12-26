@@ -25,14 +25,11 @@
     <meta name="twitter:title" content="Pushkar Chaudhary — Frontend developer in Itahari" />
     <meta name="twitter:description" content="Personal portfolio of Pushkar Chaudhary (@chaucodes): selected software, experiments, and a way to get in touch." />
     <meta name="twitter:image" content="https://pushkarchaudhary.com.np/avatar.png" />
-    <meta name="theme-color" content="#141310" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#161616" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f7f7f7" media="(prefers-color-scheme: light)" />
     <meta name="google-site-verification" content="vWyYRwLvNg8_HrTs9IUBQi8AZevqSKSLbxOhPCmQLgE" />
     <meta name="google-site-verification" content="SPUZ18zyy7uHmjGrFs7BoPRu9OMc_5Pryl7xEEhWBrQ" />
     <title>Pushkar Chaudhary — Frontend developer in Itahari</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
     <script>
       (() => {
         let theme = null;
@@ -41,7 +38,7 @@
           document.documentElement.dataset.theme = theme;
           return;
         }
-        document.documentElement.dataset.theme = "light";
+        document.documentElement.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
       })();
     </script>
     <script defer src="https://feedback.fish/ff.js?pid=8182609d645eda"></script>
