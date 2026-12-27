@@ -35,6 +35,8 @@ His online name is @chaucodes.
 
 - **Sajilo Pasal** — An e-commerce platform concept for local Nepali products. Built with React. Live: https://sajilo-pasal-tau.vercel.app/
 
+- **GetMeChiya** — A platform for supporting Nepali creators directly through eSewa. Built with Next.js, React, TypeScript, MongoDB, NextAuth.js, and Tailwind CSS. Live: https://getmeachiya.vercel.app/ | Source: https://github.com/Pushkar-Chaudhary/getmeacoffee
+
 - **Wishly** — A fun birthday surprise app with animations and confetti. Built with React and Node.js. Live: https://wishly-wish.vercel.app/
 
 - **Notes App** — A browser-based note-taking app with localStorage persistence. Built with React and Tailwind CSS. Live: https://notes-app-kappa-ruby-64.vercel.app/ | Source: https://github.com/Pushkar-Chaudhary/notes

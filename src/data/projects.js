@@ -3,6 +3,7 @@ import aafnoKuraAlt from "../assets/projects/aafno-kura-live.png";
 import sajiloBlogPreview from "../assets/projects/sajilo-blog-live.png";
 import sajiloBlogAlt from "../assets/projects/sajilo-blog.png";
 import sajiloPasalPreview from "../assets/projects/sajilo-pasal.png";
+import getMeChiyaPreview from "../assets/projects/getmechiya.png";
 import wishlyPreview from "../assets/projects/wishly-fresh.png";
 import wishlyAlt from "../assets/projects/wishly.png";
 import portfolioPreview from "../assets/projects/portfolio-website-fresh.png";
@@ -110,6 +111,31 @@ const projects = [
     year: "2026",
     gallery: [
       { src: sajiloPasalPreview, alt: "Screenshot of the Sajilo Pasal web app" },
+    ],
+  },
+  {
+    id: "getmechiya",
+    title: "GetMeChiya",
+    category: "Full-Stack",
+    context: "Creator support",
+    demo: "https://getmeachiya.vercel.app/",
+    github: "https://github.com/Pushkar-Chaudhary/getmeacoffee",
+    preview: getMeChiyaPreview,
+    description: "Support Nepali creators with a little chiya, sent straight to their eSewa.",
+    overview: "Creators set up a page with their own eSewa QR. Supporters send money directly, then share the transaction ID and leave a kind note.",
+    hero: false,
+    featured: false,
+    tech: ["Next.js", "React", "TypeScript", "MongoDB", "NextAuth.js", "Tailwind CSS"],
+    highlights: [
+      "Find creators by name or by what they make",
+      "Set up a creator page with a personal eSewa QR",
+      "Transfers go directly to the creator, who confirms each one",
+      "Leave a note along with your support",
+    ],
+    status: "Live App",
+    year: "2026",
+    gallery: [
+      { src: getMeChiyaPreview, alt: "Screenshot of the GetMeChiya web app" },
     ],
   },
   {
