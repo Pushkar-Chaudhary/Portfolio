@@ -1,222 +1,342 @@
-import aafnoKuraPreview from "../assets/projects/aafno-kura-live-fresh.png";
-import aafnoKuraAlt from "../assets/projects/aafno-kura-live.png";
-import sajiloBlogPreview from "../assets/projects/sajilo-blog-live.png";
-import sajiloBlogAlt from "../assets/projects/sajilo-blog.png";
-import sajiloPasalPreview from "../assets/projects/sajilo-pasal.png";
-import getMeChiyaPreview from "../assets/projects/getmechiya.png";
-import wishlyPreview from "../assets/projects/wishly-fresh.png";
-import wishlyAlt from "../assets/projects/wishly.png";
-import portfolioPreview from "../assets/projects/portfolio-website-fresh.png";
-import portfolioAlt from "../assets/projects/portfolio-website.png";
-import notesPreview from "../assets/projects/notes-app-fresh.png";
-import notesAlt from "../assets/projects/notes-app.png";
-import careerFresh from "../assets/projects/career-sathi-live-fresh.png";
+const files = import.meta.glob("../assets/web/*.webp", { eager: true, import: "default" });
 
+function shot(name, alt) {
+  return {
+    alt,
+    small: files[`../assets/web/${name}-720.webp`],
+    src: files[`../assets/web/${name}-1440.webp`],
+    width: 1440,
+    height: 1000,
+  };
+}
+
+/*
+ * `storeys` follows the six floors of the hero building. Only list what the
+ * project's code or live site shows; a missing floor is simply not drawn.
+ */
 const projects = [
   {
     id: "aafno-kura",
     title: "Aafno Kura",
-    category: "Full-Stack",
-    context: "Social platform",
+    kind: "Social platform",
+    category: "SocialNetworkingApplication",
+    year: "2025",
     demo: "https://aafno-kura.vercel.app/",
     github: "https://github.com/Pushkar-Chaudhary/aafno-kura",
-    preview: aafnoKuraPreview,
-    description: "A place to share what’s on your mind and catch up with the community.",
-    overview: "Share an update, see what others are posting, and join the conversation.",
-    hero: true,
-    featured: true,
-    tech: ["Node.js", "Express", "EJS", "MongoDB", "REST API"],
-    highlights: [
-      "Share posts and follow what the community is talking about",
-      "Posts and profiles stored in MongoDB",
-      "Sign in to post, react, and share media",
-      "Works on phones and larger screens",
+    line: "A place to talk, where private messages stay private from the server too.",
+    description: "A Nepali community platform with a public feed, friends, and messages encrypted in the browser before they are sent.",
+    problem: "Most social apps ask for your attention all day and can read your messages while they do it. I wanted a quieter place, modelled on the chautari: the stone seat under a tree where people in Nepal’s hills stop, rest and talk.",
+    built: [
+      "A feed of questions, learning, resources and progress, with search, filters, likes and comments",
+      "Friend requests and one-to-one messages, encrypted on the sender’s device",
+      "A private daily plan and a focus timer that other members never see",
+      "Reporting, moderation and role management for administrators",
     ],
-    status: "Featured",
-    year: "2025",
+    storeys: {
+      interface: "EJS pages rendered on the server, and a small WebGL2 tree written without a 3D library",
+      server: "Express 5, split into twelve route modules behind one app factory",
+      identity: "JWT in an HttpOnly cookie, CSRF tokens on every form, sign-in codes by email",
+      data: "MongoDB, with likes, comments and image files each in their own collection",
+      ground: "Runs as a plain Node server or a single Vercel function",
+    },
+    decisions: [
+      {
+        title: "The server only stores the scrambled version",
+        text: "Each message gets its own AES-256 key, and that key is wrapped once for each person with RSA-OAEP. The database holds ciphertext and two wrapped keys. The cost is real: change device and the old messages cannot be opened. I chose that over a server that can read them.",
+      },
+      {
+        title: "Sign out everywhere, without a session table",
+        text: "Every token carries a version number that is checked against the user record. Raising the number makes every older token useless at once.",
+      },
+      {
+        title: "Pages first, scripts second",
+        text: "The feed is server-rendered HTML, so it stays readable on a slow phone. JavaScript adds to pages that already work.",
+      },
+    ],
+    demoKey: "envelope",
+    tech: ["Node.js", "Express", "EJS", "MongoDB", "Web Crypto", "WebGL2"],
     gallery: [
-      { src: aafnoKuraPreview, alt: "Screenshot of the Aafno Kura web app" },
-      { src: aafnoKuraAlt, alt: "Another screenshot of the Aafno Kura web app" },
+      shot("aafno-kura-live-fresh", "Aafno Kura landing page: a pipal tree on a stone seat, with the words Set down your load, stay for the talk"),
+      shot("aafno-kura-live", "Aafno Kura sign-up section, with panels about talking to everyone, to one person, and keeping time for yourself"),
     ],
   },
   {
     id: "career-sathi",
     title: "Career Sathi",
-    category: "AI & Gemini",
-    context: "Career guidance",
+    kind: "AI career companion",
+    category: "BusinessApplication",
+    year: "2025",
     demo: "https://career-sathii.vercel.app/",
     github: "https://github.com/Pushkar-Chaudhary/career-sathi",
-    preview: "/careerisathi.png",
-    description: "A career planning app that helps turn your next goal into a practical plan.",
-    overview: "Think through your next career move and get ideas for what to learn.",
-    hero: false,
-    featured: true,
-    tech: ["React", "Node.js", "Express", "MongoDB", "Gemini API"],
-    highlights: [
-      "Get suggestions shaped around your career goals",
-      "Break a career path into steps you can work through",
-      "See which skills you already have and which to build next",
-      "Gemini requests go through a server-side API",
+    line: "Career planning with an AI that is told never to invent your experience.",
+    description: "A career companion for students in Nepal: roadmaps, interview practice, résumé drafts and an application tracker, using Gemini.",
+    problem: "Students are told to plan a career with very little to go on. Career Sathi turns a goal into stages, a job post into practice questions, and rough notes into a résumé that only contains what the person actually said.",
+    built: [
+      "Roadmaps with stages, a weekly rhythm and milestones",
+      "Interview reports: tailored questions, skill gaps and a seven-day plan",
+      "Résumé drafts and an in-app career guide",
+      "A board for tracking job applications",
     ],
-    status: "AI project",
-    year: "2025",
+    storeys: {
+      interface: "React 19 and Vite, with a Three.js hill that loads after the page and an SVG version for when it can’t",
+      server: "Express 5 API arranged as routes, controllers, services and models",
+      identity: "bcrypt passwords and a 24-hour JWT; signing out stores a hash of the token until it expires",
+      intelligence: "Gemini, called only from the server, answering in a fixed JSON schema",
+      data: "MongoDB for accounts, reports, applications and rate-limit counters",
+      ground: "Frontend and API on Vercel, with settings checked at start-up",
+    },
+    decisions: [
+      {
+        title: "Expect the AI to be busy",
+        text: "A request tries one Gemini model up to three times, waiting longer each time, then moves down a list of six. Only temporary failures are retried. A bad request fails at once, because repeating it would not help.",
+      },
+      {
+        title: "Treat pasted text as evidence, never as orders",
+        text: "Résumés and job posts are passed to the model as source data, with instructions not to follow anything written inside them and not to invent employers, dates or skills.",
+      },
+      {
+        title: "Limits that survive serverless",
+        text: "Counters kept in memory reset whenever a function restarts. These live in MongoDB, increase atomically and delete themselves when the window closes.",
+      },
+    ],
+    demoKey: "fallback",
+    tech: ["React", "Node.js", "Express", "MongoDB", "Gemini API", "Three.js"],
     gallery: [
-      { src: "/careerisathi.png", alt: "Screenshot of the Career Sathi web app" },
-      { src: careerFresh, alt: "Another screenshot of the Career Sathi web app" },
-    ],
-  },
-  {
-    id: "sajilo-blog",
-    title: "Sajilo Blog",
-    category: "Full-Stack",
-    context: "Writing platform",
-    demo: "https://sajiloblog.vercel.app/",
-    github: "https://github.com/Pushkar-Chaudhary/sajilo-blog",
-    preview: sajiloBlogPreview,
-    description: "A simple blog for publishing stories and finding something good to read.",
-    overview: "A place to share a story or find a new point of view.",
-    hero: false,
-    featured: true,
-    tech: ["React", "Node.js", "Express", "MongoDB"],
-    highlights: [
-      "A quiet reading layout that keeps the focus on the story",
-      "Browse articles by tag or category",
-      "Write and publish your own posts",
-      "Built with React, Express, and MongoDB",
-    ],
-    status: "Live App",
-    year: "2025",
-    gallery: [
-      { src: sajiloBlogPreview, alt: "Screenshot of the Sajilo Blog web app" },
-      { src: sajiloBlogAlt, alt: "Another screenshot of the Sajilo Blog web app" },
+      shot("career-sathi-live", "Career Sathi landing page: a trail with numbered stages climbing a hill to a Nepali flag"),
+      shot("career-sathi-live-fresh", "Career Sathi tools: roadmap, interview questions, résumé and application board"),
     ],
   },
   {
     id: "sajilo-pasal",
     title: "Sajilo Pasal",
-    category: "E-Commerce",
-    context: "Local products",
-    demo: "https://sajilo-pasal.vercel.app/",
-    preview: sajiloPasalPreview,
-    description: "Browse products from independent sellers around Nepal.",
-    overview: "Find goods from local sellers and explore products made and sold in Nepal.",
-    hero: false,
-    featured: false,
-    tech: ["React"],
-    highlights: [
-      "Find goods from local sellers",
-      "Explore products made and sold in Nepal",
-    ],
-    status: "Live App",
+    kind: "Marketplace",
+    category: "ShoppingApplication",
     year: "2026",
+    demo: "https://sajilo-pasal.vercel.app/",
+    line: "One bag, many sellers, and payment the way Nepal already pays.",
+    description: "A marketplace for groceries and everyday goods from local sellers across Nepal, with cash on delivery and eSewa.",
+    problem: "A small seller in Nepal can post on social media, but that is not a shop. Sajilo Pasal gives sellers shelves, orders and payments, and gives buyers one bag to fill from all of them.",
+    built: [
+      "Search, categories, wishlist, bag and checkout for shoppers",
+      "Products, orders and payment settings for sellers",
+      "Users, orders, categories and catalogue tools for administrators",
+      "Meal ideas and an in-app assistant called Ask Sajilo",
+    ],
+    storeys: {
+      interface: "React with client-side routing, split into bundles so the shop loads before the rest",
+      server: "A JSON API behind the shop, seller and admin areas",
+      identity: "Accounts with separate shopper, seller and administrator areas",
+      ground: "Hosted on Vercel",
+    },
+    decisions: [
+      {
+        title: "Cash on delivery comes first-class",
+        text: "Paying at the door is normal here, so it sits beside eSewa at checkout and is not hidden as a fallback.",
+      },
+      {
+        title: "Delivery is priced per seller",
+        text: "A bag can hold goods from several sellers. Showing delivery for each one means the total holds no surprises.",
+      },
+    ],
+    tech: ["React"],
     gallery: [
-      { src: sajiloPasalPreview, alt: "Screenshot of the Sajilo Pasal web app" },
+      shot("sajilo-pasal", "Sajilo Pasal storefront with the headline Good things from across Nepal, in one bag"),
+    ],
+  },
+  {
+    id: "sajilo-blog",
+    title: "Sajilo Blog",
+    kind: "Publishing platform",
+    category: "MultimediaApplication",
+    year: "2025",
+    demo: "https://sajiloblog.vercel.app/",
+    github: "https://github.com/Pushkar-Chaudhary/sajilo-blog",
+    line: "Reading needs no account. Writing gets a desk, an editor and a second pair of eyes.",
+    description: "A blogging platform with an open reading experience, writer accounts, comments, and AI help for drafting.",
+    problem: "I wanted a blog where a visitor can simply read, and where a writer gets drafts, categories and comments without setting up a whole content system.",
+    built: [
+      "Stories with categories, tags, search, comments and bookmarks",
+      "Drafts, publishing and archiving for writers",
+      "AI drafting, and rewriting of a selected passage",
+      "Moderation and article management for administrators",
+    ],
+    storeys: {
+      interface: "React 19 and Tailwind CSS, with a separate writing view",
+      server: "Express API with validation, rate limits and an origin check on every change",
+      identity: "HttpOnly cookie sessions; roles are decided on the server and sign-up never grants admin",
+      intelligence: "Gemini drafts, limited to six HTML tags and a fixed list of categories",
+      data: "MongoDB with a text index for search, and Vercel Blob for images",
+      ground: "One Vercel project serves both the site and the API",
+    },
+    decisions: [
+      {
+        title: "No pretend content",
+        text: "If the database cannot be reached, the API answers 503 and the page says so. Showing sample articles would hide a real fault.",
+      },
+      {
+        title: "Check what the AI hands back",
+        text: "A draft is parsed, its fields are checked, and its length, category and tags are trimmed to what the database accepts before a writer sees it.",
+      },
+    ],
+    tech: ["React", "Tailwind CSS", "Node.js", "Express", "MongoDB", "Gemini API"],
+    gallery: [
+      shot("sajilo-blog-live", "Sajilo Blog home page with the headline Stories, ideas and perspectives for the thoughtful reader"),
+      shot("sajilo-blog", "Sajilo Blog article grid with cover photographs"),
     ],
   },
   {
     id: "getmechiya",
     title: "GetMeChiya",
-    category: "Full-Stack",
-    context: "Creator support",
+    kind: "Creator support",
+    category: "FinanceApplication",
+    year: "2026",
     demo: "https://getmeachiya.vercel.app/",
     github: "https://github.com/Pushkar-Chaudhary/getmeacoffee",
-    preview: getMeChiyaPreview,
-    description: "Support Nepali creators with a little chiya, sent straight to their eSewa.",
-    overview: "Creators set up a page with their own eSewa QR. Supporters send money directly, then share the transaction ID and leave a kind note.",
-    hero: false,
-    featured: false,
-    tech: ["Next.js", "React", "TypeScript", "MongoDB", "NextAuth.js", "Tailwind CSS"],
-    highlights: [
-      "Find creators by name or by what they make",
-      "Set up a creator page with a personal eSewa QR",
-      "Transfers go directly to the creator, who confirms each one",
-      "Leave a note along with your support",
+    line: "Support a creator directly. The money never passes through the app.",
+    description: "Support Nepali creators with a little chiya, sent straight to their own eSewa.",
+    problem: "The usual creator-support sites do not pay out easily in Nepal. eSewa already works here, so GetMeChiya builds on it: creators publish their own QR code, supporters pay it directly.",
+    built: [
+      "Creator pages with a personal eSewa QR and suggested amounts",
+      "Transaction references that the creator confirms",
+      "A directory of creators and their projects",
+      "Email verification, password recovery and Google sign-in",
     ],
-    status: "Live App",
-    year: "2026",
+    storeys: {
+      interface: "Next.js, React and TypeScript",
+      server: "Next.js route handlers, with input validated by Zod",
+      identity: "NextAuth sessions that end when a password changes or an account is disabled",
+      data: "MongoDB, with QR codes and screenshots in GridFS so every instance sees them",
+      ground: "Vercel, with a health endpoint and tests for the security helpers",
+    },
+    decisions: [
+      {
+        title: "Do not hold anyone’s money",
+        text: "Transfers go from one person to another. The app records a pending contribution and the creator confirms it against their own eSewa statement.",
+      },
+      {
+        title: "Files belong in shared storage",
+        text: "A serverless disk disappears. Uploads moved to GridFS, with a migration script that can be run again safely.",
+      },
+    ],
+    tech: ["Next.js", "React", "TypeScript", "MongoDB", "NextAuth.js", "Tailwind CSS"],
     gallery: [
-      { src: getMeChiyaPreview, alt: "Screenshot of the GetMeChiya web app" },
+      shot("getmechiya", "GetMeChiya home page with the headline Good work deserves a little chiya and an eSewa QR card"),
     ],
   },
   {
     id: "wishly",
     title: "Wishly",
-    category: "Frontend",
-    context: "Birthday surprise",
-    demo: "https://wishly-wish.vercel.app/",
-    preview: wishlyPreview,
-    description: "Make a birthday surprise with a personal note, flowers, and a little confetti.",
-    overview: "Write a note, choose the flowers, and share the finished surprise with a link.",
-    hero: false,
-    featured: false,
-    tech: ["React", "Node.js", "CSS Animations", "Canvas Confetti"],
-    highlights: [
-      "Write a note and choose the flowers",
-      "Share the finished surprise with a link",
-      "Small animations and confetti for the celebration",
-    ],
-    status: "Personal project",
+    kind: "Birthday surprise",
+    category: "EntertainmentApplication",
     year: "2026",
+    demo: "https://wishly-wish.vercel.app/",
+    line: "A letter, a bouquet and a cake to cut, all inside one link.",
+    description: "Make a birthday surprise with a personal letter, flowers, music and a cake, then share it as a link.",
+    problem: "A birthday message in a chat is gone in a minute. Wishly turns it into something the other person opens, listens to and plays with.",
+    built: [
+      "A letter, a choice of flowers and a birthday song",
+      "Candles you can blow out and a cake you can cut",
+      "Sharing by link or QR code, with no account",
+    ],
+    storeys: {
+      interface: "React, CSS animation and canvas confetti",
+      ground: "Hosted on Vercel",
+    },
+    decisions: [
+      {
+        title: "No account for the person receiving it",
+        text: "A surprise that starts with a sign-up form is not a surprise. The link opens straight into the letter.",
+      },
+    ],
+    tech: ["React", "Node.js", "CSS Animations", "Canvas Confetti"],
     gallery: [
-      { src: wishlyPreview, alt: "Screenshot of the Wishly web app" },
-      { src: wishlyAlt, alt: "Another screenshot of the Wishly web app" },
+      shot("wishly-fresh", "Wishly home page with the headline Turn one link into a moment they feel"),
+      shot("wishly", "Wishly feature list: a song, candles, cake, sharing and QR codes"),
     ],
   },
   {
     id: "portfolio-website",
-    title: "Portfolio Website",
-    category: "Frontend",
-    context: "Personal site",
-    demo: "https://pushkar-chaudhary.vercel.app",
-    github: "https://github.com/Pushkar-Chaudhary/Portfolio",
-    preview: portfolioPreview,
-    description: "The site you’re on now. I built it with React, Vite, and Tailwind CSS.",
-    overview: "Pages built with React and Vite, including a dashboard for coding time and GitHub activity.",
-    contribution: "Built and maintained as this personal site.",
-    hero: false,
-    featured: false,
-    tech: ["React", "Vite", "Tailwind CSS", "Framer Motion"],
-    highlights: [
-      "Pages built with React and Vite",
-      "A layout that adapts to phones and desktops, with light and dark themes",
-      "A dashboard for my coding time and GitHub activity",
-    ],
-    status: "Active",
+    title: "This portfolio",
+    kind: "Personal site",
+    category: "DesignApplication",
     year: "2026",
+    demo: "https://pushkarchaudhary.com.np/",
+    github: "https://github.com/Pushkar-Chaudhary/Portfolio",
+    line: "A building shaped like my name, with a website around it.",
+    description: "The site you are on: prerendered React, a hand-written Three.js scene, live coding activity and a guestbook.",
+    problem: "Lists of logos say little about how someone builds. This site shows the stack as an object you can take apart, then shows each project the same way.",
+    built: [
+      "A 3D building extruded from the outline of पु, the first syllable of my name in Devanagari",
+      "Every page written out as HTML at build time, so it reads without JavaScript",
+      "A dashboard of coding time and GitHub activity",
+      "A guestbook with Google and GitHub sign-in",
+    ],
+    storeys: {
+      interface: "React and Vite, prerendered, with Three.js loaded after the page",
+      server: "Four small Vercel functions for GitHub, WakaTime, Spotify and guestbook email",
+      identity: "Supabase Auth, with row-level security deciding who can post",
+      data: "Supabase Postgres, limited to five guestbook posts an hour by a database trigger",
+      ground: "Vercel",
+    },
+    decisions: [
+      {
+        title: "Draw only when something moves",
+        text: "The 3D scene stops its loop once everything has settled or scrolled out of view, so an idle page uses no graphics time.",
+      },
+      {
+        title: "The words do not depend on the scene",
+        text: "Without WebGL a still picture takes its place. With reduced motion on, the building opens in one step.",
+      },
+    ],
+    tech: ["React", "Vite", "Three.js", "Supabase", "Vercel Functions"],
     gallery: [
-      { src: portfolioPreview, alt: "Screenshot of this portfolio website" },
-      { src: portfolioAlt, alt: "Another screenshot of this portfolio website" },
+      shot("portfolio-website-fresh", "This portfolio’s home page: a model building shaped like the syllable पु beside the name Pushkar Chaudhary"),
     ],
   },
   {
     id: "notes-app",
     title: "Notes App",
-    category: "Frontend",
-    context: "Browser utility",
+    kind: "Early exercise",
+    category: "UtilitiesApplication",
+    year: "2024",
     demo: "https://notes-app-kappa-ruby-64.vercel.app/",
     github: "https://github.com/Pushkar-Chaudhary/notes",
-    preview: notesPreview,
-    description: "A small notes app for jotting things down, finding them quickly, and keeping them in your browser.",
-    overview: "Notes stay saved in the browser, with keyboard shortcuts and color labels.",
-    hero: false,
-    featured: false,
-    tech: ["React", "Tailwind CSS", "LocalStorage API"],
-    highlights: [
-      "Notes stay saved in your browser, even when you’re offline",
-      "Use keyboard shortcuts to add or remove a note",
-      "Sort notes at a glance with color labels",
+    line: "Where it started: one form, one list, one piece of state.",
+    description: "A small notes app built while learning React state: write a note, see it listed, remove it.",
+    problem: "I needed to understand how state moves through a React component, and a notes list is the smallest honest way to find out.",
+    built: [
+      "Add a note with a heading and details",
+      "See notes as cards and remove them",
     ],
-    status: "Utility",
-    year: "2024",
+    storeys: {
+      interface: "React and Tailwind CSS in a single component",
+      ground: "Hosted on Vercel",
+    },
+    decisions: [
+      {
+        title: "Left as it was",
+        text: "Notes live in memory and disappear on refresh. I keep it here because the distance from this to Aafno Kura is the point.",
+      },
+    ],
+    tech: ["React", "Tailwind CSS"],
     gallery: [
-      { src: notesPreview, alt: "Screenshot of the Notes app" },
-      { src: notesAlt, alt: "Another screenshot of the Notes app" },
+      shot("notes-app-fresh", "Notes App with a form on the left and two yellow notes on the right"),
     ],
   },
 ];
 
+export const featured = ["aafno-kura", "career-sathi", "sajilo-pasal", "sajilo-blog"]
+  .map((id) => projects.find((project) => project.id === id));
+
+export const others = projects.filter((project) => !featured.includes(project));
+
 export function getProject(id) {
   return projects.find((project) => project.id === id) ?? null;
+}
+
+export function nextProject(id) {
+  const index = projects.findIndex((project) => project.id === id);
+  return projects[(index + 1) % projects.length];
 }
 
 export default projects;

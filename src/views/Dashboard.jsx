@@ -1,5 +1,4 @@
 import { useEffect, useState, useMemo, useRef, useCallback } from "react";
-import { motion, useReducedMotion } from "framer-motion";
 import {
   FaGithub,
   FaExternalLinkAlt,
@@ -67,8 +66,7 @@ function Dashboard() {
   const [githubError, setGithubError] = useState(null);
 
   const [hoveredDay, setHoveredDay] = useState(null);
-  const reducedMotion = useReducedMotion();
-  const [snakeRunning, setSnakeRunning] = useState(() => !reducedMotion);
+  const [snakeRunning, setSnakeRunning] = useState(false);
   const snakeStateRef = useRef({
     segments: [],
     eaten: new Set(),
@@ -81,20 +79,7 @@ function Dashboard() {
     eaten: new Set(),
     totalActive: 0,
   });
-  const currentDate = new Intl.DateTimeFormat("en-GB", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  }).format(new Date());
-
-  const revealProps = reducedMotion
-    ? { initial: false, animate: { opacity: 1 } }
-    : {
-        initial: false,
-        whileInView: { opacity: 1, y: 0 },
-        viewport: { once: true, amount: 0.1 },
-        transition: { duration: 0.45, ease: "easeOut" },
-      };
+  const [currentDate, setCurrentDate] = useState("");
 
   const refreshWakaTime = async () => {
     setWakatimeLoading(true);
@@ -129,6 +114,9 @@ function Dashboard() {
 
     Promise.resolve().then(() => {
       if (!active) return;
+
+      setCurrentDate(new Intl.DateTimeFormat("en-GB", { dateStyle: "long" }).format(new Date()));
+      setSnakeRunning(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
       const cachedWakatimeData = readDashboardCache(WAKATIME_CACHE_KEY);
       if (cachedWakatimeData) {
@@ -236,14 +224,14 @@ function Dashboard() {
   };
 
   return (
-    <div className="dashboard-page">
+    <div className="dashboard-page band--page">
       <main className="dashboard-flow" id="main">
-        <motion.header className="dash-hero" {...revealProps}>
-          <h1 className="dash-title">Activity</h1>
+        <header className="dash-hero">
+          <h1 className="display">Activity</h1>
           <p className="dash-date">{currentDate}</p>
-        </motion.header>
+        </header>
 
-        <motion.section className="telemetry-block" {...revealProps} aria-labelledby="wakatime-heading">
+        <section className="telemetry-block" aria-labelledby="wakatime-heading">
           <div className="telemetry-block-header">
             <div>
               <h2 id="wakatime-heading" className="telemetry-block-title">
@@ -472,9 +460,9 @@ function Dashboard() {
               )}
             </>
           )}
-        </motion.section>
+        </section>
 
-        <motion.section className="telemetry-block" {...revealProps} aria-labelledby="github-heading">
+        <section className="telemetry-block" aria-labelledby="github-heading">
           <div className="telemetry-block-header">
             <div>
               <div className="telemetry-source-tag">
@@ -684,7 +672,7 @@ function Dashboard() {
             <span className="heat-square heat-level-4" aria-hidden="true" />
             <span className="legend-label">More</span>
           </div>
-        </motion.section>
+        </section>
       </main>
     </div>
   );

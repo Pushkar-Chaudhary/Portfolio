@@ -17,6 +17,7 @@ const WORDS = {
 
 const FONT = "node_modules/@fontsource-variable/anek-devanagari/files/anek-devanagari-devanagari-standard-normal.woff2";
 const OUT = "src/data/letterforms.json";
+const PLAN_OUT = "src/data/plan.json";
 const CURVE_STEPS = 9;
 
 const font = fontkit.create(fs.readFileSync(FONT)).getVariation({ wght: 800, wdth: 100 });
@@ -106,6 +107,26 @@ function hangOnRods(shapes, top, bottom) {
   return polygonClipping.union(lowered, ...rods);
 }
 
+/** The floor plan of the hero sculpture: one syllable with its headline intact. */
+function buildPlan(text) {
+  const run = font.layout(text, undefined, "dev2");
+  let pen = 0;
+  const contours = run.glyphs.flatMap((glyph, i) => {
+    const { xAdvance, xOffset, yOffset } = run.positions[i];
+    const flat = flatten(glyph.path, pen + xOffset, yOffset);
+    pen += xAdvance;
+    return flat;
+  });
+  const shapes = merge(contours);
+  const points = shapes.flat(2);
+  const middle = (axis) => {
+    const values = points.map((point) => point[axis]);
+    return (Math.min(...values) + Math.max(...values)) / 2;
+  };
+  const [cx, cy] = [middle(0), middle(1)];
+  return shapes.map((rings) => rings.map((ring) => ring.slice(0, -1).map(([x, y]) => [round(x - cx), round(y - cy)])));
+}
+
 const output = {};
 for (const [key, syllables] of Object.entries(WORDS)) {
   let pen = 0;
@@ -149,3 +170,6 @@ for (const [key, syllables] of Object.entries(WORDS)) {
 
 fs.writeFileSync(OUT, `${JSON.stringify(output)}\n`);
 console.log(`Wrote ${OUT} (${(fs.statSync(OUT).size / 1024).toFixed(1)} KB)`);
+
+fs.writeFileSync(PLAN_OUT, `${JSON.stringify(buildPlan("पु"))}\n`);
+console.log(`Wrote ${PLAN_OUT}`);

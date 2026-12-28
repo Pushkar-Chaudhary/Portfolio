@@ -36,19 +36,18 @@ export default function Contact() {
   };
 
   return (
-    <main id="main">
-      <HangingWord word="greeting" label="Namaste, written in Devanagari">
-        <div className="on-ledge">
-          <div className="ledge-copy">
-            <h1>Contact</h1>
-            <p className="lead">I’m open to internships, collaborations, and freelance work. A simple hello is welcome too.</p>
-          </div>
-        </div>
-      </HangingWord>
+    <main id="main" className="greeting-page">
+      <HangingWord word="greeting" label="Namaste, written in Devanagari" />
+      <div className="greeting-copy">
+        <h1 className="display">Say what you want to build</h1>
+        <p className="lead">I’m open to freelance projects, internships and collaborations, in Itahari or online. A simple hello is welcome too.</p>
+      </div>
 
-      <section className="section" aria-labelledby="direct-title">
+      <div className="contact-grid">
+
+      <section aria-labelledby="direct-title">
         <h2 id="direct-title">Directly</h2>
-        <dl className="rows rows--tight">
+        <dl className="pairs">
           <div>
             <dt>Email</dt>
             <dd className="links">
@@ -61,13 +60,13 @@ export default function Contact() {
           {socialChannels.map((channel) => (
             <div key={channel.name}>
               <dt>{channel.name}</dt>
-              <dd><a className="text-link" href={channel.url} target="_blank" rel="noreferrer">{channel.handle}</a></dd>
+              <dd><a className="text-link" href={channel.url} target="_blank" rel="me noreferrer">{channel.handle}</a></dd>
             </div>
           ))}
         </dl>
       </section>
 
-      <section className="section" aria-labelledby="form-title">
+      <section aria-labelledby="form-title">
         <h2 id="form-title">Or send a message</h2>
         <form
           action="https://formspree.io/f/xwvnoegw"
@@ -105,6 +104,7 @@ export default function Contact() {
           )}
         </form>
       </section>
+      </div>
     </main>
   );
 }

@@ -13,7 +13,7 @@ import {
   Scene,
   ShadowMaterial,
   Shape,
-  VSMShadowMap,
+  PCFShadowMap,
   Vector2,
   WebGLRenderer,
 } from "three";
@@ -69,7 +69,7 @@ export default function hangWord({ canvas, stage, view: frameBox, slot, word, st
   renderer.toneMapping = NoToneMapping;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.autoUpdate = false; // only when a letter has moved
-  renderer.shadowMap.type = VSMShadowMap;
+  renderer.shadowMap.type = PCFShadowMap;
 
   const scene = new Scene();
   const camera = new PerspectiveCamera(FOV, 1, 0.1, 200);
@@ -116,8 +116,7 @@ export default function hangWord({ canvas, stage, view: frameBox, slot, word, st
   const key = new DirectionalLight(0xffffff, 2.75);
   key.castShadow = true;
   key.shadow.mapSize.set(1024, 1024);
-  key.shadow.radius = 6;
-  key.shadow.blurSamples = 12;
+  key.shadow.radius = 5;
   key.shadow.normalBias = 0.01;
   key.shadow.bias = -0.0005;
   scene.add(key, key.target);
@@ -171,7 +170,11 @@ export default function hangWord({ canvas, stage, view: frameBox, slot, word, st
     renderer.shadowMap.needsUpdate = true;
   }
 
+  let compiled = false;
+  let gone = false;
+
   function draw() {
+    if (!compiled) return;
     camera.position.set(view.x + lean.x * 0.9, view.y + lean.y * 0.5, view.distance);
     camera.lookAt(view.x, view.y, barZ);
     for (const letter of letters) {
@@ -228,7 +231,7 @@ export default function hangWord({ canvas, stage, view: frameBox, slot, word, st
     if (energy > 0.004) wake();
   }
   function wake() {
-    if (frame || !visible || still) return;
+    if (!compiled || frame || !visible || still) return;
     if (performance.now() - last > 100) last = performance.now() - 16;
     frame = requestAnimationFrame(tick);
   }
@@ -315,11 +318,18 @@ export default function hangWord({ canvas, stage, view: frameBox, slot, word, st
   }
 
   readTheme();
-  redraw();
-  last = performance.now();
-  wake();
+  layout();
+  // Shaders compile in the background; nothing is drawn, or waited for, until then.
+  renderer.compileAsync(scene, camera).then(() => {
+    if (gone) return;
+    compiled = true;
+    redraw();
+    last = performance.now();
+    wake();
+  });
 
   return () => {
+    gone = true;
     cancelAnimationFrame(frame);
     cleanups.forEach((cleanup) => cleanup());
     letters.forEach(({ hinge }) => hinge.children[0].geometry.dispose());

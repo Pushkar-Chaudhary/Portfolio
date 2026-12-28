@@ -1,16 +1,17 @@
 # Pushkar Chaudhary Portfolio
 
-The site is a React single-page app built with Vite. Vercel serves the static frontend and the API functions in `api/`. Animations respect the user's reduced-motion preference.
+The site is built with React and Vite. After the build, `scripts/prerender.js` writes every route out as finished HTML with its own title, canonical link, social tags and structured data. Vercel serves those pages and the API functions in `api/`. Animations respect the user's reduced-motion preference.
 
 ## Routes
 
-- `/` — Minimal introduction
-- `/home` — Homepage and featured projects
-- `/about` — Skills, education, and development timeline
-- `/projects` — Searchable, filterable project list
-- `/contact` — Contact form and social links
-- `/dashboard` — WakaTime and GitHub activity
-- `/guestbook` — Public messages posted by Google- or GitHub-authenticated visitors
+- `/`: the hero building, featured projects, services and contact
+- `/projects` and `/projects/:slug`: all work, and a case study for each project
+- `/about`, `/services`, `/stack`, `/experiments`, `/contact`
+- `/dashboard`: WakaTime and GitHub activity (kept out of search)
+- `/guestbook`: public messages from visitors signed in with Google or GitHub
+- `/home` redirects to `/`; unknown addresses return a real 404
+
+Titles, descriptions and structured data live in `src/routes.js`. When you add a page, add it there, add `src/views/<Name>.jsx`, and add a rewrite in `vercel.json`. The sitemap is generated from the same list.
 
 ## Development
 
@@ -23,6 +24,10 @@ npm run build
 npm run preview
 npm run lint
 ```
+
+## The building
+
+The hero sculpture is extruded from the outline of पु, stored in `src/data/plan.json` and drawn by `src/lib/strata.js`. Its six storeys match `storeys` in `src/data/site.js`, and each project's `storeys` in `src/data/projects.js`. It draws only while something moves. Without WebGL, or when the browser asks to save data, `src/assets/web/strata.webp` is shown.
 
 ## 3D lettering
 
@@ -71,7 +76,7 @@ npm run spotify:authorize
 
 Open the printed URL and approve access. The helper writes the refresh token to `.env.local`. Set both Spotify variables in Vercel to enable `/api/spotify`.
 
-The About page's favorite-song embed is a separate, manually selected track.
+The About page’s favorite-song embed is a separate, manually selected track.
 
 ### Guestbook setup
 
@@ -95,11 +100,13 @@ Guestbook emails use Gmail SMTP through Nodemailer, the same approach used by Aa
 
 ## Project data
 
-Edit `src/data/projects.js` to update project descriptions, links, screenshots, and technologies. The homepage showcase and Projects page use this shared file.
+Edit `src/data/projects.js` to update case studies, links, screenshots, and technologies. Put new screenshots in `src/assets/projects` as PNG and run `npm run images` to create the WebP files the site uses.
+
+Search setup and content ideas are in [`docs/search.md`](docs/search.md).
 
 ## Deployment
 
-Vercel serves the Vite build from `dist/`, routes the API functions in `api/`, and rewrites the site routes to `index.html`. Add the repository to Vercel, configure the required environment variables, and deploy.
+Vercel serves the prerendered pages from `dist/` and routes the API functions in `api/`. Add the repository to Vercel, configure the required environment variables, and deploy.
 
 ## Contact
 

@@ -6,10 +6,10 @@ const toPath = (shapes) => shapes
   .join("");
 
 /**
- * A ledge across the column: children rest on it, a Devanagari word hangs below.
+ * A bar across the page with a Devanagari word hanging from it.
  * If WebGL or the 3D chunk is unavailable, the same outlines are drawn flat.
  */
-export default function HangingWord({ word, label, children }) {
+export default function HangingWord({ word, label }) {
   const stageRef = useRef(null);
   const slotRef = useRef(null);
   const canvasRef = useRef(null);
@@ -45,7 +45,6 @@ export default function HangingWord({ word, label, children }) {
     <div className={`stage stage--${word}`} ref={stageRef}>
       <div className="stage-canvas" ref={canvasRef} aria-hidden="true" />
       <div className="stage-inner">
-        {children}
         <div
           className={`stage-slot stage-slot--${word}`}
           ref={slotRef}

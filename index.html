@@ -3,49 +3,30 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Personal portfolio of Pushkar Chaudhary (@chaucodes), a frontend developer, aspiring software engineer, and BCA student in Itahari, Nepal." />
-    <meta name="keywords" content="Pushkar Chaudhary, Pushkar Chaudhary (@chaucodes), @chaucodes, Frontend Developer Nepal, Aspiring Software Engineer Nepal, MERN Stack Developer Nepal, React Developer Nepal, Itahari Nepal Developer" />
-    <meta name="author" content="Pushkar Chaudhary (@chaucodes)" />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large" />
-    <link rel="canonical" href="https://pushkarchaudhary.com.np/" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="apple-touch-icon" href="/favicon.png" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Pushkar Chaudhary (@chaucodes)" />
-    <meta property="og:url" content="https://pushkarchaudhary.com.np/" />
-    <meta property="og:title" content="Pushkar Chaudhary — Frontend developer in Itahari" />
-    <meta property="og:description" content="Personal portfolio of Pushkar Chaudhary (@chaucodes): selected software, experiments, and a way to get in touch." />
-    <meta property="og:image" content="https://pushkarchaudhary.com.np/avatar.png" />
-    <meta property="og:image:alt" content="Illustration of Pushkar Chaudhary" />
-    <meta property="og:locale" content="en_US" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@pushkar_chau07" />
-    <meta name="twitter:creator" content="@pushkar_chau07" />
-    <meta name="twitter:title" content="Pushkar Chaudhary — Frontend developer in Itahari" />
-    <meta name="twitter:description" content="Personal portfolio of Pushkar Chaudhary (@chaucodes): selected software, experiments, and a way to get in touch." />
-    <meta name="twitter:image" content="https://pushkarchaudhary.com.np/avatar.png" />
-    <meta name="theme-color" content="#161616" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#f7f7f7" media="(prefers-color-scheme: light)" />
+    <!--head-->
+    <meta name="author" content="Pushkar Chaudhary" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#f6f6f3" />
     <meta name="google-site-verification" content="vWyYRwLvNg8_HrTs9IUBQi8AZevqSKSLbxOhPCmQLgE" />
     <meta name="google-site-verification" content="SPUZ18zyy7uHmjGrFs7BoPRu9OMc_5Pryl7xEEhWBrQ" />
-    <title>Pushkar Chaudhary — Frontend developer in Itahari</title>
     <script>
       (() => {
         let theme = null;
         try { theme = localStorage.getItem("portfolio-theme"); } catch {}
-        if (theme === "light" || theme === "dark") {
-          document.documentElement.dataset.theme = theme;
-          return;
+        if (theme !== "light" && theme !== "dark") {
+          theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
         }
-        document.documentElement.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = theme;
       })();
     </script>
-    <script defer src="https://feedback.fish/ff.js?pid=8182609d645eda"></script>
-    <script defer src="https://cloud.umami.is/script.js" data-website-id="8074f68d-46e2-4ff6-b3bf-61191b743bee"></script>
+    <script type="speculationrules">
+      {"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}}]},"eagerness":"moderate"}]}
+    </script>
+    <script async src="https://cloud.umami.is/script.js" data-domains="pushkarchaudhary.com.np,www.pushkarchaudhary.com.np" data-website-id="8074f68d-46e2-4ff6-b3bf-61191b743bee"></script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--app--></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

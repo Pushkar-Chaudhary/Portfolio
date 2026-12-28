@@ -1,4 +1,4 @@
-﻿# Pushkar Chaudhary portfolio
+# Pushkar Chaudhary portfolio
 # Public pages are available to search and AI answer crawlers.
 
 User-agent: Googlebot

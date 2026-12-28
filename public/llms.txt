@@ -1,73 +1,45 @@
-# Pushkar Chaudhary (@chaucodes)
+# Pushkar Chaudhary
 
-> Personal portfolio of Pushkar Chaudhary (@chaucodes), a frontend developer, aspiring software engineer, and BCA student from Itahari, Nepal.
+> Full-stack developer in Itahari, Sunsari, Nepal. Designs, builds and deploys complete web products: interface, server, authentication, AI features, database and hosting. Also a BCA student.
 
-## Identity
-
-- Name: Pushkar Chaudhary
-- Current online handle: @chaucodes
 - Website: https://pushkarchaudhary.com.np
-
-## About
-
-Pushkar Chaudhary (@chaucodes) is a frontend developer, aspiring software engineer, and BCA student based in Itahari, Sunsari, Nepal. He builds web applications using React, Node.js, Express.js, and MongoDB, and is currently exploring TypeScript, Python, and AI application development with the Gemini API.
-
-His online name is @chaucodes.
+- Online handle: @chaucodes
+- Email: pushkarchaudhary256@gmail.com
+- Open to freelance projects, internships and collaborations, in Itahari or online
 
 ## Skills
 
-- JavaScript (ES6+), HTML5, CSS3
-- React 19, Vite, Tailwind CSS, Framer Motion
-- Node.js, Express.js
-- MongoDB
-- Gemini API (AI/LLM integration — actively exploring)
-- Python (currently learning)
-- Git, GitHub, Vercel, Supabase
-- Figma (UI/UX design basics)
+- Interface: React, Next.js, EJS, Tailwind CSS, Three.js
+- Server: Node.js, Express, REST APIs
+- Identity: JWT sessions, NextAuth.js, Supabase Auth, Web Crypto
+- AI: Gemini API with structured output, retries and fallbacks
+- Data: MongoDB, Supabase Postgres
+- Deployment: Vercel, Vite, Git
+- Learning: TypeScript (used in GetMeChiya), Python
 
 ## Projects
 
-- **Aafno Kura** — A social platform for sharing posts and community discussion. Built with Node.js, Express, EJS, MongoDB. Live: https://aafno-kura.vercel.app/ | Source: https://github.com/Pushkar-Chaudhary/aafno-kura
-
-- **Career Sathi** — An AI-powered career planning app that uses the Gemini API to help users explore career paths. Built with React, Node.js, Express, MongoDB, and Gemini API. Live: https://career-sathii.vercel.app/ | Source: https://github.com/Pushkar-Chaudhary/career-sathi
-
-- **Sajilo Blog** — A clean blog platform for publishing and reading stories. Built with React, Node.js, Express, MongoDB. Live: https://sajiloblog.vercel.app/ | Source: https://github.com/Pushkar-Chaudhary/sajilo-blog
-
-- **Sajilo Pasal** — An e-commerce platform concept for local Nepali products. Built with React. Live: https://sajilo-pasal-tau.vercel.app/
-
-- **GetMeChiya** — A platform for supporting Nepali creators directly through eSewa. Built with Next.js, React, TypeScript, MongoDB, NextAuth.js, and Tailwind CSS. Live: https://getmeachiya.vercel.app/ | Source: https://github.com/Pushkar-Chaudhary/getmeacoffee
-
-- **Wishly** — A fun birthday surprise app with animations and confetti. Built with React and Node.js. Live: https://wishly-wish.vercel.app/
-
-- **Notes App** — A browser-based note-taking app with localStorage persistence. Built with React and Tailwind CSS. Live: https://notes-app-kappa-ruby-64.vercel.app/ | Source: https://github.com/Pushkar-Chaudhary/notes
-
-- **Portfolio Website** — This website. Built with React 19, Vite, Tailwind CSS v4, Framer Motion, and Supabase. Source: https://github.com/Pushkar-Chaudhary/Portfolio
-
-## Currently Learning
-
-- Python
-- AI and LLM application development (Gemini API)
-- TypeScript
-
-## Contact & Profiles
-
-- Website: https://pushkarchaudhary.com.np
-- Email: pushkarchaudhary256@gmail.com
-- GitHub: https://github.com/Pushkar-Chaudhary
-- LinkedIn: https://www.linkedin.com/in/pushkar-chy/
-- X (Twitter): https://x.com/pushkar_chau07
-- Instagram: https://www.instagram.com/pushkar.chau/
-- daily.dev: https://dly.to/OBuZ1OoFnvu
+- [Aafno Kura](https://pushkarchaudhary.com.np/projects/aafno-kura): community platform with browser-encrypted private messages. Node.js, Express, EJS, MongoDB. Live: https://aafno-kura.vercel.app/ Source: https://github.com/Pushkar-Chaudhary/aafno-kura
+- [Career Sathi](https://pushkarchaudhary.com.np/projects/career-sathi): AI career companion with roadmaps, interview practice and résumé drafts. React, Express, MongoDB, Gemini API. Live: https://career-sathii.vercel.app/ Source: https://github.com/Pushkar-Chaudhary/career-sathi
+- [Sajilo Pasal](https://pushkarchaudhary.com.np/projects/sajilo-pasal): marketplace for local sellers in Nepal, with eSewa and cash on delivery. Live: https://sajilo-pasal.vercel.app/
+- [Sajilo Blog](https://pushkarchaudhary.com.np/projects/sajilo-blog): publishing platform with AI drafting. React, Express, MongoDB. Live: https://sajiloblog.vercel.app/ Source: https://github.com/Pushkar-Chaudhary/sajilo-blog
+- [GetMeChiya](https://pushkarchaudhary.com.np/projects/getmechiya): support for Nepali creators, paid directly through eSewa. Next.js, TypeScript, MongoDB. Live: https://getmeachiya.vercel.app/ Source: https://github.com/Pushkar-Chaudhary/getmeacoffee
+- [Wishly](https://pushkarchaudhary.com.np/projects/wishly): birthday surprises shared by link. React. Live: https://wishly-wish.vercel.app/
+- [This portfolio](https://pushkarchaudhary.com.np/projects/portfolio-website): prerendered React with a Three.js scene. Source: https://github.com/Pushkar-Chaudhary/Portfolio
+- [Notes App](https://pushkarchaudhary.com.np/projects/notes-app): an early React exercise. Live: https://notes-app-kappa-ruby-64.vercel.app/ Source: https://github.com/Pushkar-Chaudhary/notes
 
 ## Pages
 
-- Home: https://pushkarchaudhary.com.np/
-- About: https://pushkarchaudhary.com.np/about
-- Projects: https://pushkarchaudhary.com.np/projects
-- Experiments: https://pushkarchaudhary.com.np/experiments
-- Stack: https://pushkarchaudhary.com.np/stack
-- Contact: https://pushkarchaudhary.com.np/contact
-- Guestbook: https://pushkarchaudhary.com.np/guestbook
-- Coding activity: https://pushkarchaudhary.com.np/dashboard
+- [About](https://pushkarchaudhary.com.np/about)
+- [Services in Itahari](https://pushkarchaudhary.com.np/services)
+- [Stack](https://pushkarchaudhary.com.np/stack)
+- [Experiments](https://pushkarchaudhary.com.np/experiments)
+- [Contact](https://pushkarchaudhary.com.np/contact)
 
-Résumé: no résumé file is currently included in the repository.
+## Profiles
+
+- GitHub: https://github.com/Pushkar-Chaudhary
+- LinkedIn: https://www.linkedin.com/in/pushkar-chy/
+- X: https://x.com/pushkar_chau07
+- Instagram: https://www.instagram.com/pushkar.chau/
+- daily.dev: https://dly.to/OBuZ1OoFnvu
