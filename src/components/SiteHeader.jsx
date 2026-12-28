@@ -18,10 +18,14 @@ export default function SiteHeader({ activePath }) {
       button.current.focus();
     };
     const onLeave = (event) => !nav.current.contains(event.target) && setOpen(false);
+    const wide = window.matchMedia("(min-width: 701px)");
+    const onWide = () => setOpen(false);
+    wide.addEventListener("change", onWide);
     document.addEventListener("keydown", onKey);
     document.addEventListener("pointerdown", onLeave);
     document.addEventListener("focusin", onLeave);
     return () => {
+      wide.removeEventListener("change", onWide);
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("pointerdown", onLeave);
       document.removeEventListener("focusin", onLeave);
@@ -47,6 +51,7 @@ export default function SiteHeader({ activePath }) {
             <a key={item.path} href={item.path} aria-current={activePath === item.path ? "page" : undefined}>{item.name}</a>
           ))}
         </div>
+        <div className="menu-shade" onClick={() => setOpen(false)} />
       </nav>
       <LightSwitch on={!dark} onToggle={toggleTheme} />
     </header>

@@ -104,7 +104,7 @@ h1 { font-size: clamp(1.75rem, 5vw, 2.25rem); font-weight: 500; line-height: 1.1
 .site-header { position: relative; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 2rem; height: 5rem; padding-inline: var(--gutter); }
 .site-links { display: flex; gap: 1.75rem; }
 .site-nav a { padding-block: 0.6rem; text-decoration: none; }
-.menu-button { display: none; }
+.menu-button, .menu-shade { display: none; }
 .site-nav a:hover { color: var(--wood); }
 .site-nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--wood); text-decoration-thickness: 2px; text-underline-offset: 0.5em; }
 
@@ -153,13 +153,18 @@ main, .page-shell { display: block; padding-inline: var(--gutter); }
   .site-footer nav { grid-auto-flow: row; grid-template-rows: none; }
 }
 @media (max-width: 700px) {
-  .menu-button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-left: -0.8rem; font-size: 1.25rem; }
+  /* The links slide in from the left, under the button that opened them. */
+  .site-nav { position: relative; z-index: 1; }
+  .menu-button { position: relative; z-index: 2; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-left: -0.8rem; font-size: 1.25rem; }
   .site-links {
-    position: absolute; top: calc(100% - 0.25rem); left: var(--gutter); display: none; gap: 0; min-width: 12rem; padding: 0.5rem 0;
-    border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: 0 1rem 2rem -1rem rgb(0 0 0 / 0.35);
+    position: fixed; z-index: 1; inset: 0 auto 0 0; display: grid; align-content: start; gap: 0; width: min(17rem, 78vw); padding: 5rem var(--gutter) 2rem;
+    overflow-y: auto; background: var(--surface); visibility: hidden; translate: -100% 0; transition: translate 280ms var(--swift), visibility 280ms;
   }
-  .site-links[data-open="true"] { display: grid; }
-  .site-links a { padding: 0.65rem 1.1rem; }
+  .site-links[data-open="true"] { visibility: visible; translate: 0 0; }
+  .site-links a { padding-block: 0.6rem; font-size: 1.25rem; font-weight: 500; letter-spacing: -0.015em; }
+  .menu-shade { position: fixed; inset: 0; display: block; background: rgb(0 0 0 / 0.4); opacity: 0; pointer-events: none; transition: opacity 280ms; }
+  .site-links[data-open="true"] ~ .menu-shade { opacity: 1; pointer-events: auto; }
+  html:has(.site-links[data-open="true"]) { overflow: hidden; }
 }
 @media (max-width: 560px) {
   .pairs > div { grid-template-columns: minmax(0, 1fr); padding-block: 0.5rem; }
