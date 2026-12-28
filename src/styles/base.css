@@ -1,4 +1,4 @@
-/* Paper, ink and one floor of yellow glass. Display type is Anek, whose
+/* Paper, ink and one yellow screen. Display type is Anek, whose
    width axis does most of the moving. */
 
 @font-face {
@@ -28,7 +28,7 @@
   --line: #cfd2c7;
   --error: #a8261b;
 
-  /* storey materials, shared by the drawings and the stack page */
+  /* layer materials, shared by the drawings and the stack page */
   --m-interface: #ffffff;
   --m-server: #c3c8c4;
   --m-identity: #1f211b;

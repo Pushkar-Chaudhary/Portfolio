@@ -10,7 +10,7 @@ export default function Stack() {
   return (
     <main id="main">
       <header className="page-head">
-        <h1 className="display">The stack, floor by floor</h1>
+        <h1 className="display">The stack, layer by layer</h1>
         <p className="lead">Only tools I have used in something real, with a note on where. The projects are the proof.</p>
       </header>
       <div className="tower">

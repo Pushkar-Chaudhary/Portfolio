@@ -1,33 +1,25 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 
-export function useNepalTime() {
-  const [nepalTime, setNepalTime] = useState("");
+const MINUTE = 60_000;
+const OFFSET = (5 * 60 + 45) * MINUTE; // Nepal keeps UTC+5:45 all year
 
-  useEffect(() => {
-    const update = () => {
-      try {
-        const formatter = new Intl.DateTimeFormat("en-US", {
-          timeZone: "Asia/Kathmandu",
-          hour: "numeric",
-          minute: "2-digit",
-          hour12: true,
-        });
-        setNepalTime(formatter.format(new Date()));
-      } catch {
-        // Fallback calculation for UTC+5:45
-        const now = new Date();
-        const utc = now.getTime() + now.getTimezoneOffset() * 60000;
-        const nepalDate = new Date(utc + (5 * 3600000 + 45 * 60000));
-        setNepalTime(nepalDate.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }));
-      }
-    };
-
-    update();
-    const interval = setInterval(update, 1000);
-    return () => clearInterval(interval);
-  }, []);
-
-  return nepalTime;
+function nepalTime() {
+  const now = new Date(Date.now() + OFFSET);
+  const hours = now.getUTCHours();
+  return `${hours % 12 || 12}:${String(now.getUTCMinutes()).padStart(2, "0")} ${hours < 12 ? "AM" : "PM"}`;
 }
 
-export default useNepalTime;
+/** The time in Nepal. Empty until the page is live, so the HTML never lies. */
+export default function useNepalTime() {
+  const [time, setTime] = useState("");
+  useEffect(() => {
+    let timer = 0;
+    const tick = () => {
+      setTime(nepalTime());
+      timer = window.setTimeout(tick, MINUTE - (Date.now() % MINUTE) + 50);
+    };
+    tick();
+    return () => window.clearTimeout(timer);
+  }, []);
+  return time;
+}

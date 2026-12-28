@@ -11,8 +11,8 @@ function shot(name, alt) {
 }
 
 /*
- * `storeys` follows the six floors of the hero building. Only list what the
- * project's code or live site shows; a missing floor is simply not drawn.
+ * `storeys` follows the parts of the stack in site.js. Only list what the
+ * project's code or live site shows; a missing part is simply not drawn.
  */
 const projects = [
   {
@@ -262,17 +262,18 @@ const projects = [
     year: "2026",
     demo: "https://pushkarchaudhary.com.np/",
     github: "https://github.com/Pushkar-Chaudhary/Portfolio",
-    line: "A building shaped like my name, with a website around it.",
-    description: "The site you are on: prerendered React, a hand-written Three.js scene, live coding activity and a guestbook.",
-    problem: "Lists of logos say little about how someone builds. This site shows the stack as an object you can take apart, then shows each project the same way.",
+    line: "A quiet page with a few things worth touching.",
+    description: "The site you are on: prerendered React, an avatar that looks back, three small games and a guestbook.",
+    problem: "Lists of logos say little about how someone builds. This site keeps the words short and lets you try things, then opens up each project part by part.",
     built: [
-      "A 3D building extruded from the outline of पु, the first syllable of my name in Devanagari",
+      "An avatar that follows the cursor and blinks, bent from one still picture by a small shader",
+      "A retro console with three games, written without a game library",
       "Every page written out as HTML at build time, so it reads without JavaScript",
       "A dashboard of coding time and GitHub activity",
       "A guestbook with Google and GitHub sign-in",
     ],
     storeys: {
-      interface: "React and Vite, prerendered, with Three.js loaded after the page",
+      interface: "React and Vite, prerendered, with WebGL2 and canvas pieces loaded after the page",
       server: "Four small Vercel functions for GitHub, WakaTime, Spotify and guestbook email",
       identity: "Supabase Auth, with row-level security deciding who can post",
       data: "Supabase Postgres, limited to five guestbook posts an hour by a database trigger",
@@ -281,16 +282,16 @@ const projects = [
     decisions: [
       {
         title: "Draw only when something moves",
-        text: "The 3D scene stops its loop once everything has settled or scrolled out of view, so an idle page uses no graphics time.",
+        text: "The avatar and the games stop their loops when nothing is happening or they scroll out of view, so an idle page costs next to nothing.",
       },
       {
-        title: "The words do not depend on the scene",
-        text: "Without WebGL a still picture takes its place. With reduced motion on, the building opens in one step.",
+        title: "The page does not depend on the extras",
+        text: "Without WebGL, or with reduced motion on, the avatar is a still picture. The words and links are finished HTML either way.",
       },
     ],
     tech: ["React", "Vite", "Three.js", "Supabase", "Vercel Functions"],
     gallery: [
-      shot("portfolio-website-fresh", "This portfolio’s home page: a model building shaped like the syllable पु beside the name Pushkar Chaudhary"),
+      shot("portfolio-website-fresh", "This portfolio’s home page: his 3D avatar beside the name Pushkar Chaudhary"),
     ],
   },
   {

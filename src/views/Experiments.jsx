@@ -6,7 +6,7 @@ export default function Experiments() {
     <main id="main">
       <header className="page-head">
         <h1 className="display">Please touch</h1>
-        <p className="lead">Working pieces lifted out of my projects, small enough to try in a minute. Everything here runs in your browser.</p>
+        <p className="lead">Working pieces lifted out of my projects, small enough to try in a minute. Everything here runs in your browser. The games are on the <a href="/#play-title">home page</a>.</p>
       </header>
 
       {Object.entries(demos).map(([key, demo]) => (
@@ -25,7 +25,7 @@ export default function Experiments() {
           <h2 id="letters">Letters that hang from their own line</h2>
           <p>Devanagari letters hang from a headline, so here they really do. Brush past them, or tap one. The outlines come from the Anek typeface and swing as separate pendulums.</p>
         </div>
-        <HangingWord word="name" label="Pushkar, written in Devanagari" />
+        <HangingWord word="greeting" label="Namaste, written in Devanagari" />
       </section>
 
       <section className="band experiment-note" aria-labelledby="snake">

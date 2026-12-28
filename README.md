@@ -4,7 +4,7 @@ The site is built with React and Vite. After the build, `scripts/prerender.js` w
 
 ## Routes
 
-- `/`: the hero building, featured projects, services and contact
+- `/`: the avatar, the work, the games console and a short introduction
 - `/projects` and `/projects/:slug`: all work, and a case study for each project
 - `/about`, `/services`, `/stack`, `/experiments`, `/contact`
 - `/dashboard`: WakaTime and GitHub activity (kept out of search)
@@ -25,13 +25,15 @@ npm run preview
 npm run lint
 ```
 
-## The building
+## The avatar and the console
 
-The hero sculpture is extruded from the outline of पु, stored in `src/data/plan.json` and drawn by `src/lib/strata.js`. Its six storeys match `storeys` in `src/data/site.js`, and each project's `storeys` in `src/data/projects.js`. It draws only while something moves. Without WebGL, or when the browser asks to save data, `src/assets/web/strata.webp` is shown.
+`src/lib/liveAvatar.worker.js` bends one still picture so the avatar looks at the cursor and blinks. Without WebGL2, or with reduced motion on, the still picture stays. The eye and head positions in the shader match `src/assets/avatar-original.png`; a new avatar needs new numbers.
+
+The games live in `src/games`. Each one exports a function that returns `update`, `draw`, `score` and `over`; add it to `GAMES` in `player.js` to put it in the menu. Best scores stay in the visitor's browser.
 
 ## 3D lettering
 
-The hanging words (पुष्कर, नमस्ते, ४०४) are real 3D letters drawn with three.js in `src/lib/hangingWord.js`. Their outlines come from Anek Devanagari and are stored in `src/data/letterforms.json`. To change a word, edit `WORDS` in `scripts/build-letterforms.js` and run:
+The hanging words (नमस्ते, ४०४) are real 3D letters drawn with three.js in `src/lib/hangingWord.js`. Their outlines come from Anek Devanagari and are stored in `src/data/letterforms.json`. To change a word, edit `WORDS` in `scripts/build-letterforms.js` and run:
 
 ```bash
 npm run letterforms

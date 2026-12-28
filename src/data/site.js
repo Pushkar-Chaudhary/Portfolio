@@ -2,7 +2,6 @@ export const SITE_URL = "https://pushkarchaudhary.com.np";
 
 export const identity = {
   name: "Pushkar Chaudhary",
-  nativeName: "पुष्कर चौधरी",
   handle: "@chaucodes",
   email: "pushkarchaudhary256@gmail.com",
   role: "Full-Stack Developer",
@@ -31,7 +30,7 @@ export const socialChannels = [
   { name: "daily.dev", handle: "Daily.dev profile", url: "https://dly.to/OBuZ1OoFnvu" },
 ];
 
-/** The six storeys, top to bottom. The order matches src/lib/strata.js. */
+/** The parts of a finished product, from the screen down. */
 export const storeys = [
   {
     id: "interface",
@@ -43,7 +42,7 @@ export const storeys = [
       { name: "Next.js", detail: "GetMeChiya" },
       { name: "EJS", detail: "Server-rendered pages in Aafno Kura" },
       { name: "Tailwind CSS", detail: "Sajilo Blog, GetMeChiya and Aafno Kura" },
-      { name: "Three.js and WebGL2", detail: "The scenes here, in Career Sathi and in Aafno Kura" },
+      { name: "Three.js and WebGL2", detail: "The avatar and lettering here, and scenes in Career Sathi and Aafno Kura" },
     ],
   },
   {
@@ -74,7 +73,7 @@ export const storeys = [
   },
   {
     id: "intelligence",
-    name: "Intelligence",
+    name: "AI",
     practice: "AI-powered applications",
     text: "Language models behind a server, given a schema to fill and limits to respect, with a plan for when they fail.",
     tools: [
@@ -96,7 +95,7 @@ export const storeys = [
   },
   {
     id: "ground",
-    name: "Ground",
+    name: "Hosting",
     practice: "Deployment and infrastructure",
     text: "Where it all stands. Repeatable builds, settings checked at start-up and a real address people can open.",
     tools: [

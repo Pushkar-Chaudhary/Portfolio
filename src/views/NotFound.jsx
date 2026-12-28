@@ -5,7 +5,7 @@ export default function NotFound() {
     <main id="main" className="greeting-page">
       <HangingWord word="notFound" label="404, written in Devanagari numerals" />
       <div className="greeting-copy">
-        <h1 className="display">Nothing on this floor</h1>
+        <h1 className="display">Nothing here</h1>
         <p className="lead">The link may be old, or the address mistyped.</p>
         <p className="actions">
           <a className="button" href="/">Go home</a>

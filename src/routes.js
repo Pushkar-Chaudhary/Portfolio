@@ -106,7 +106,7 @@ export function structuredData(route) {
       "@type": "Person",
       ...person,
       name: identity.name,
-      alternateName: [identity.nativeName, "chaucodes"],
+      alternateName: "chaucodes",
       url: `${SITE_URL}/`,
       image: absolute("/avatar.png"),
       jobTitle: identity.role,
@@ -233,7 +233,7 @@ export function headFor(route) {
     type: route.path === "/" || route.path === "/about" ? "profile" : route.project ? "article" : "website",
     image: lead
       ? { url: absolute(lead.src), width: lead.width, height: lead.height, alt: lead.alt }
-      : { url: absolute("/og.jpg"), width: 1200, height: 630, alt: "Pushkar Chaudhary, full-stack developer in Itahari, Nepal, beside a model building shaped like the Devanagari syllable पु" },
+      : { url: absolute("/og.jpg"), width: 1200, height: 630, alt: "Pushkar Chaudhary, full-stack developer in Itahari, Nepal, beside his 3D avatar" },
     schema: structuredData(route),
   };
 }

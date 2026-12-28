@@ -39,7 +39,7 @@ export default function ProjectCase({ project }) {
 
       <section className="band case-section" aria-labelledby="section-drawing">
         <div>
-          <h2 id="section-drawing">Floor by floor</h2>
+          <h2 id="section-drawing">Layer by layer</h2>
           <StoreyTable project={project} />
           <p className="note">Built with {project.tech.join(", ")}.</p>
         </div>

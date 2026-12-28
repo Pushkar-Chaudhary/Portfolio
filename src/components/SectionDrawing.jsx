@@ -1,7 +1,7 @@
 import Shot from "./Shot.jsx";
 import { storeys } from "../data/site.js";
 
-/** The screenshot as the top floor of a pulled-apart stack. Decorative. */
+/** The screenshot as the top layer of a pulled-apart stack. Decorative. */
 export function ExplodedShot({ project, eager }) {
   const below = storeys.slice(1).filter((storey) => project.storeys[storey.id]);
   return (
@@ -18,7 +18,7 @@ export function ExplodedShot({ project, eager }) {
   );
 }
 
-/** The project's real architecture, floor by floor. */
+/** The project's real architecture, layer by layer. */
 export function StoreyTable({ project }) {
   return (
     <dl className="storey-table">
