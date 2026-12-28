@@ -1,33 +1,27 @@
 # Pushkar Chaudhary portfolio
 # Public pages are available to search and AI answer crawlers.
+# /dashboard asks not to be indexed in its own HTML, so crawlers must be able to read it.
 
 User-agent: Googlebot
 Allow: /
-Disallow: /dashboard
 
 User-agent: Bingbot
 Allow: /
-Disallow: /dashboard
 
 User-agent: DuckDuckBot
 Allow: /
-Disallow: /dashboard
 
 User-agent: OAI-SearchBot
 Allow: /
-Disallow: /dashboard
 
 User-agent: PerplexityBot
 Allow: /
-Disallow: /dashboard
 
 User-agent: ClaudeBot
 Allow: /
-Disallow: /dashboard
 
 User-agent: GoogleOther
 Allow: /
-Disallow: /dashboard
 
 # Training crawlers are disallowed; this does not affect Google Search indexing.
 User-agent: GPTBot
@@ -38,6 +32,5 @@ Disallow: /
 
 User-agent: *
 Allow: /
-Disallow: /dashboard
 
 Sitemap: https://pushkarchaudhary.com.np/sitemap.xml

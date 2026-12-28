@@ -5,25 +5,25 @@ import { SITE_URL, identity, questions, services, socialChannels, storeys } from
 const pages = {
   "/": {
     title: "Pushkar Chaudhary | Full-Stack Developer in Itahari, Nepal",
-    description: "Pushkar Chaudhary is a full-stack developer in Itahari, Nepal. He designs, builds and deploys complete web products: interface, API, database and AI.",
+    description: "Full-stack developer in Itahari, Nepal. Pushkar Chaudhary designs, builds and deploys complete web products: interface, API, database and AI.",
     load: () => import("./views/Home.jsx"),
   },
   "/projects": {
     title: "Projects by Pushkar Chaudhary | Full-stack web apps from Nepal",
     name: "Work",
-    description: "Case studies of web applications by Pushkar Chaudhary: Aafno Kura, Career Sathi, Sajilo Pasal, Sajilo Blog, GetMeChiya and more, with architecture and source code.",
+    description: "Case studies of web apps built in Nepal: Aafno Kura, Career Sathi, Sajilo Pasal, Sajilo Blog, GetMeChiya and more, with architecture and source code.",
     load: () => import("./views/Projects.jsx"),
   },
   "/about": {
     title: "About Pushkar Chaudhary | Full-Stack Developer, Itahari",
     name: "About",
-    description: "Who Pushkar Chaudhary is: a full-stack developer and BCA student from Itahari, Sunsari, how he approaches software, and the path from first notes app to full products.",
+    description: "Pushkar Chaudhary is a full-stack developer and BCA student in Itahari, Sunsari. How the work gets done, and the path from a first notes app to full products.",
     load: () => import("./views/About.jsx"),
   },
   "/services": {
-    title: "Web and Software Development in Itahari, Nepal | Pushkar Chaudhary",
+    title: "Web Developer in Itahari, Nepal | Services by Pushkar Chaudhary",
     name: "Services",
-    description: "Website and software development in Itahari, Sunsari: business websites, online shops with eSewa, custom web apps, APIs and AI features, built by Pushkar Chaudhary.",
+    description: "Website and software development in Itahari, Sunsari: business websites, online shops with eSewa, custom web apps, APIs and AI features.",
     load: () => import("./views/Services.jsx"),
   },
   "/stack": {
@@ -47,7 +47,8 @@ const pages = {
   "/dashboard": {
     title: "Coding Activity | Pushkar Chaudhary",
     name: "Activity",
-    description: "Coding time from WakaTime and GitHub contributions for Pushkar Chaudhary.",
+    unlisted: true,
+    description: "Live visitors, coding time from WakaTime, and GitHub contributions for Pushkar Chaudhary.",
     load: () => import("./views/Dashboard.jsx"),
   },
   "/guestbook": {
@@ -64,10 +65,16 @@ const missing = {
   load: () => import("./views/NotFound.jsx"),
 };
 
+/** Pages that work but are left out of search and the sitemap. */
+export const unlistedPaths = Object.keys(pages).filter((path) => pages[path].unlisted);
+
 export const routePaths = [
   ...Object.keys(pages),
   ...projects.map((project) => `/projects/${project.id}`),
 ];
+
+/** "Social platform" becomes "social platform", but "AI companion" stays. */
+const midSentence = (text) => (/^[A-Z]{2}/.test(text) ? text : text[0].toLowerCase() + text.slice(1));
 
 function normalizePath(pathname) {
   if (pathname === "/home") return "/";
@@ -82,7 +89,7 @@ export function resolveRoute(pathname) {
     return {
       path,
       project,
-      title: `${project.title}: ${project.kind.toLowerCase()} by Pushkar Chaudhary`,
+      title: `${project.title}: ${midSentence(project.kind)} by Pushkar Chaudhary`,
       name: project.title,
       description: project.description,
       load: () => import("./views/ProjectCase.jsx"),
@@ -122,6 +129,7 @@ export function structuredData(route) {
           addressCountry: "NP",
         },
       },
+      alumniOf: { "@type": "EducationalOrganization", name: "Sushma Godawari College", address: "Itahari, Nepal" },
       knowsAbout: storeys.map((storey) => storey.practice),
       sameAs: socialChannels.map((channel) => channel.url),
     },
@@ -229,11 +237,12 @@ export function headFor(route) {
     title: route.title,
     description: route.description,
     url: absolute(route.path),
-    robots: route.notFound ? "noindex" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+    robots: route.notFound ? "noindex" : route.unlisted ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
     type: route.path === "/" || route.path === "/about" ? "profile" : route.project ? "article" : "website",
     image: lead
       ? { url: absolute(lead.src), width: lead.width, height: lead.height, alt: lead.alt }
-      : { url: absolute("/og.jpg"), width: 1200, height: 630, alt: "Pushkar Chaudhary, full-stack developer in Itahari, Nepal, beside his 3D avatar" },
+      : { url: absolute("/og.jpg"), width: 1200, height: 630, alt: "Pushkar Chaudhary, full-stack developer in Itahari, Nepal, shown as a 3D avatar on the chair beside a wooden desk" },
+    pictures: route.project ? route.project.gallery.map((image) => absolute(image.src)) : route.path === "/" ? [absolute("/avatar.png"), absolute("/og.jpg")] : [],
     schema: structuredData(route),
   };
 }

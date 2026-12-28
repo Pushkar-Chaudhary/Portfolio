@@ -12,7 +12,7 @@ export default function Home() {
       <section className="home" aria-labelledby="home-title">
         <div className="home-intro">
           <h1 id="home-title">Pushkar Chaudhary builds whole products at this desk in Itahari.</h1>
-          <p>Full-stack developer. {now && <>It’s {now.time} here and I’m {now.doing.line}.</>}</p>
+          <p>Full-stack developer in Sunsari, Nepal, open to <a className="text-link" href="/services">freelance work</a>. {now && <>It’s {now.time} here and I’m {now.doing.line}.</>}</p>
         </div>
         <Desk preview={shown === null ? null : projects[shown].gallery[0].small} />
         <ProjectList projects={projects} shown={shown} onShow={setShown} />

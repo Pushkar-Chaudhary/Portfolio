@@ -1,9 +1,9 @@
 import { StrictMode } from "react";
 import { renderToString } from "react-dom/server";
 import App from "./App.jsx";
-import { headFor, resolveRoute, routePaths } from "./routes.js";
+import { headFor, resolveRoute, routePaths, unlistedPaths } from "./routes.js";
 
-export { routePaths };
+export { routePaths, unlistedPaths };
 
 export async function render(path) {
   const route = resolveRoute(path);

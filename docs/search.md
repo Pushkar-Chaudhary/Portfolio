@@ -4,6 +4,8 @@
 
 - Every route is finished HTML with its own title, description, canonical link, social tags and JSON-LD.
 - `sitemap.xml` is generated at build time. Unknown addresses return a 404.
+- The `www` address redirects to the main one. Do not also set a redirect from the main address to `www` in Vercel, or the two will loop.
+- The sitemap lists each project's screenshots for image search. The activity page is marked `noindex`.
 - Two Google Search Console verification tags are in `index.html`, and an older verification file is in `public/`. Keep them.
 - Umami analytics loads on every page.
 

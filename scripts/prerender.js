@@ -12,10 +12,9 @@ import { build } from "vite";
 const DIST = "dist";
 const SSR = "node_modules/.prerender";
 const SITE = "https://pushkarchaudhary.com.np";
-const UNLISTED = new Set(["/dashboard"]);
 
 await build({ logLevel: "warn", build: { ssr: "src/entry-server.jsx", outDir: SSR, emptyOutDir: true } });
-const { render, routePaths } = await import(pathToFileURL(path.resolve(SSR, "entry-server.js")));
+const { render, routePaths, unlistedPaths } = await import(pathToFileURL(path.resolve(SSR, "entry-server.js")));
 
 const template = fs.readFileSync(path.join(DIST, "index.html"), "utf8");
 const manifestFile = path.join(DIST, ".vite/manifest.json");
@@ -57,7 +56,7 @@ function headTags(head, route) {
     `<title>${escape(title)}</title>`,
     meta("name", "description", description),
     meta("name", "robots", robots),
-    ...(robots === "noindex" ? [] : [`<link rel="canonical" href="${url}" />`]),
+    ...(robots.startsWith("noindex") ? [] : [`<link rel="canonical" href="${url}" />`]),
     ...[...new Set(fonts)].map((file) => `<link rel="preload" as="font" type="font/woff2" crossorigin href="/${file}">`),
     ...viewAssets(route),
     meta("property", "og:type", type),
@@ -77,12 +76,14 @@ function headTags(head, route) {
     meta("name", "twitter:description", description),
     meta("name", "twitter:image", image.url),
     meta("name", "twitter:image:alt", image.alt),
-    ...(robots === "noindex" ? [] : [`<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, "\\u003c")}</script>`]),
+    ...(robots.startsWith("noindex") ? [] : [`<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, "\\u003c")}</script>`]),
   ].join("\n    ");
 }
 
+const pictures = new Map();
 for (const route of [...routePaths, "/404"]) {
   const { head, html } = await render(route);
+  pictures.set(route, head.pictures);
   const page = template
     .replace("<!--head-->", () => headTags(head, route))
     .replace("<!--app-->", () => html);
@@ -100,10 +101,12 @@ function lastChange() {
   }
 }
 const lastmod = lastChange() ?? new Date().toISOString().slice(0, 10);
-const urls = routePaths.filter((route) => !UNLISTED.has(route))
-  .map((route) => `  <url><loc>${SITE}${route}</loc><lastmod>${lastmod}</lastmod></url>`);
+const urls = routePaths.filter((route) => !unlistedPaths.includes(route)).map((route) => {
+  const images = pictures.get(route).map((image) => `<image:image><image:loc>${escape(image)}</image:loc></image:image>`).join("");
+  return `  <url><loc>${SITE}${route}</loc><lastmod>${lastmod}</lastmod>${images}</url>`;
+});
 fs.writeFileSync(path.join(DIST, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${urls.join("\n")}
 </urlset>
 `);

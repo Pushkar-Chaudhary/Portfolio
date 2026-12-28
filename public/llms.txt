@@ -25,7 +25,7 @@
 - [Sajilo Blog](https://pushkarchaudhary.com.np/projects/sajilo-blog): publishing platform with AI drafting. React, Express, MongoDB. Live: https://sajiloblog.vercel.app/ Source: https://github.com/Pushkar-Chaudhary/sajilo-blog
 - [GetMeChiya](https://pushkarchaudhary.com.np/projects/getmechiya): support for Nepali creators, paid directly through eSewa. Next.js, TypeScript, MongoDB. Live: https://getmeachiya.vercel.app/ Source: https://github.com/Pushkar-Chaudhary/getmeacoffee
 - [Wishly](https://pushkarchaudhary.com.np/projects/wishly): birthday surprises shared by link. React. Live: https://wishly-wish.vercel.app/
-- [This portfolio](https://pushkarchaudhary.com.np/projects/portfolio-website): prerendered React with a Three.js scene. Source: https://github.com/Pushkar-Chaudhary/Portfolio
+- [This portfolio](https://pushkarchaudhary.com.np/projects/portfolio-website): prerendered React built around a 3D model of a real desk, in Three.js. Source: https://github.com/Pushkar-Chaudhary/Portfolio
 - [Notes App](https://pushkarchaudhary.com.np/projects/notes-app): an early React exercise. Live: https://notes-app-kappa-ruby-64.vercel.app/ Source: https://github.com/Pushkar-Chaudhary/notes
 
 ## Pages
