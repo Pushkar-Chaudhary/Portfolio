@@ -11,7 +11,6 @@ import polygonClipping from "polygon-clipping";
 
 const WORDS = {
   greeting: ["न", "म", "स्ते"],
-  notFound: ["४", "०", "४"],
 };
 
 const FONT = "node_modules/@fontsource-variable/anek-devanagari/files/anek-devanagari-devanagari-standard-normal.woff2";

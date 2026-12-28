@@ -1,53 +1,40 @@
 import Avatar from "../components/Avatar.jsx";
+import Cards from "../components/Cards.jsx";
 import Console from "../components/Console.jsx";
-import ElasticName from "../components/ElasticName.jsx";
-import StackList from "../components/StackList.jsx";
-import WorkIndex from "../components/WorkIndex.jsx";
+import Desk from "../components/Desk.jsx";
+import ProjectRows from "../components/ProjectRows.jsx";
 import projects from "../data/projects.js";
 
 export default function Home() {
   return (
     <main id="main">
       <section className="hero" aria-label="Introduction">
-        <h1 className="hero-name">
-          <span className="sr-only">Pushkar Chaudhary</span>
-          <span aria-hidden="true">
-            <ElasticName text="Pushkar" width={88} />
-            <ElasticName text="Chaudhary" width={88} />
-          </span>
-        </h1>
-        <div className="hero-copy">
-          <p className="lead">Full-stack developer in Itahari, Nepal. I build the whole product, from the screen down to the server.</p>
-          <p className="actions">
-            <a className="button" href="/projects">See the work</a>
-            <a className="text-link" href="/contact">Get in touch</a>
-          </p>
+        <div>
+          <h1 className="hand hero-name">Pushkar Chaudhary</h1>
+          <p className="hero-role">Full-stack developer in Itahari, Nepal</p>
+          <p className="hero-copy">I build whole products, from the screen down to the server, for the way people here pay, read and talk.</p>
         </div>
-        <Avatar sizes="(max-width: 860px) 60vw, 36rem" eager />
+        <Avatar sizes="152px" eager />
+      </section>
+
+      <Desk />
+
+      <section className="band" aria-labelledby="about-title">
+        <h2 id="about-title">A few things about me</h2>
+        <Cards />
       </section>
 
       <section className="band" aria-labelledby="work-title">
-        <h2 id="work-title">Work</h2>
-        <WorkIndex projects={projects} />
+        <div className="band-head">
+          <h2 id="work-title">Featured work</h2>
+          <a href="/projects">All work <span aria-hidden="true">→</span></a>
+        </div>
+        <ProjectRows projects={projects.slice(0, 5)} />
       </section>
 
       <section className="band" aria-labelledby="play-title">
-        <h2 id="play-title">Play</h2>
+        <h2 id="play-title">Take a break</h2>
         <Console />
-      </section>
-
-      <section className="band about-teaser" aria-labelledby="about-title">
-        <div>
-          <h2 id="about-title">A developer in Itahari</h2>
-          <p className="lead">
-            I study computer applications and build websites, online shops and custom software for people and businesses in Itahari, across Sunsari and online.
-          </p>
-          <p className="actions">
-            <a className="text-link" href="/about">About me</a>
-            <a className="text-link" href="/services">How I can help</a>
-          </p>
-        </div>
-        <StackList />
       </section>
     </main>
   );

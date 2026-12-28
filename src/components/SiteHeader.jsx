@@ -1,6 +1,6 @@
 import { useRef, useSyncExternalStore } from "react";
 import LightSwitch from "./LightSwitch.jsx";
-import { footerItems, identity, navItems } from "../data/site.js";
+import { navGroups } from "../data/site.js";
 
 const THEME_EVENT = "portfolio-theme-change";
 
@@ -21,30 +21,37 @@ function toggleTheme() {
   window.dispatchEvent(new Event(THEME_EVENT));
 }
 
+const NavGroups = ({ activePath, label }) => (
+  <nav className="nav-groups" aria-label={label}>
+    {navGroups.map((group) => (
+      <div className="nav-group" key={group.items[0].path}>
+        {group.title && <p>{group.title}</p>}
+        <ul>
+          {group.items.map((item) => (
+            <li key={item.path}>
+              <a href={item.path} aria-current={activePath === item.path ? "page" : undefined}>{item.name}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </nav>
+);
+
 export default function SiteHeader({ activePath }) {
-  const dark = useSyncExternalStore(subscribeToTheme, isDark, () => false);
+  const dark = useSyncExternalStore(subscribeToTheme, isDark, () => true);
   const menu = useRef(null);
-  const current = (path) => (activePath === path ? "page" : undefined);
 
   return (
     <header className="site-header">
-      <a className="wordmark" href="/" aria-current={current("/")}>{identity.name}</a>
-      <nav className="site-nav" aria-label="Primary">
-        {navItems.map((item) => (
-          <a key={item.path} href={item.path} aria-current={current(item.path)}>{item.name}</a>
-        ))}
-      </nav>
-      <LightSwitch on={!dark} onToggle={toggleTheme} />
+      <NavGroups activePath={activePath} label="Main" />
       <button type="button" className="menu-button" aria-haspopup="dialog" onClick={() => menu.current?.showModal()}>
         Menu
       </button>
+      <LightSwitch on={!dark} onToggle={toggleTheme} />
       <dialog className="menu" ref={menu} aria-label="Menu">
         <button type="button" className="menu-button" onClick={() => menu.current?.close()}>Close</button>
-        <nav aria-label="All pages">
-          {[{ name: "Home", path: "/" }, ...navItems, ...footerItems].map((item) => (
-            <a key={item.path} href={item.path} aria-current={current(item.path)}>{item.name}</a>
-          ))}
-        </nav>
+        <NavGroups activePath={activePath} label="All pages" />
       </dialog>
     </header>
   );

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import HangingWord from "../components/HangingWord.jsx";
+import Crumbs from "../components/Crumbs.jsx";
 import { identity, socialChannels } from "../data/site.js";
 
 export default function Contact() {
@@ -36,18 +36,16 @@ export default function Contact() {
   };
 
   return (
-    <main id="main" className="greeting-page">
-      <HangingWord word="greeting" label="Namaste, written in Devanagari" />
-      <div className="greeting-copy">
-        <h1 className="display">Say what you want to build</h1>
+    <main id="main">
+      <header className="page-head">
+        <Crumbs name="Contact" />
+        <h1>Say what you want to build</h1>
         <p className="lead">I’m open to freelance projects, internships and collaborations, in Itahari or online. A simple hello is welcome too.</p>
-      </div>
+      </header>
 
-      <div className="contact-grid">
-
-      <section aria-labelledby="direct-title">
+      <section className="band" aria-labelledby="direct-title">
         <h2 id="direct-title">Directly</h2>
-        <dl className="pairs">
+        <dl className="pairs pairs--contact">
           <div>
             <dt>Email</dt>
             <dd className="links">
@@ -66,7 +64,7 @@ export default function Contact() {
         </dl>
       </section>
 
-      <section aria-labelledby="form-title">
+      <section className="band" aria-labelledby="form-title">
         <h2 id="form-title">Or send a message</h2>
         <form
           action="https://formspree.io/f/xwvnoegw"
@@ -104,7 +102,6 @@ export default function Contact() {
           )}
         </form>
       </section>
-      </div>
     </main>
   );
 }

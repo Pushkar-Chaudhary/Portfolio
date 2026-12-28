@@ -1,4 +1,5 @@
 import Avatar from "../components/Avatar.jsx";
+import Crumbs from "../components/Crumbs.jsx";
 import education from "../data/education.js";
 import { learning, timeline } from "../data/site.js";
 
@@ -7,17 +8,18 @@ export default function About() {
     <main id="main">
       <header className="page-head about-head">
         <div>
-          <h1 className="display">I build the whole thing</h1>
-          <p className="lead">
-            I’m Pushkar Chaudhary, a full-stack developer and BCA student in Itahari, a city in Sunsari district in the east of Nepal.
+          <Crumbs name="About" />
+          <h1 className="sr-only">About Pushkar Chaudhary</h1>
+          <p className="hand about-hand">
+            I’m Pushkar, a full-stack developer and BCA student in Itahari, a city in the east of Nepal.
           </p>
         </div>
-        <Avatar sizes="(max-width: 860px) 60vw, 20rem" eager />
+        <Avatar sizes="(max-width: 860px) 60vw, 8.5rem" eager />
       </header>
 
-      <section className="band about-story" aria-label="How I work">
-        <p className="statement">Every screen makes a promise that something underneath has to keep.</p>
+      <section className="band" aria-label="How I work">
         <div className="prose">
+          <p>Every screen makes a promise that something underneath has to keep.</p>
           <p>
             A button that says “Saved” is only honest if the server agreed, the record was written and the person was allowed to write it. I got interested in software through screens, and followed that promise down until I was working on all of it.
           </p>
@@ -30,12 +32,12 @@ export default function About() {
         </div>
       </section>
 
-      <section className="band split" aria-labelledby="journey">
+      <section className="band" aria-labelledby="journey">
         <h2 id="journey">The path so far</h2>
         <ol className="journey">
           {timeline.map((entry) => (
             <li key={entry.year}>
-              <span className="journey-year display">{entry.year}</span>
+              <span>{entry.year}</span>
               <div>
                 <h3>{entry.title}</h3>
                 <p>{entry.text}</p>
@@ -45,7 +47,7 @@ export default function About() {
         </ol>
       </section>
 
-      <section className="band split" aria-labelledby="learning">
+      <section className="band" aria-labelledby="learning">
         <h2 id="learning">Learning now</h2>
         <dl className="pairs">
           {learning.map((item) => (
@@ -54,7 +56,7 @@ export default function About() {
         </dl>
       </section>
 
-      <section className="band split" id="education" aria-labelledby="education-title">
+      <section className="band" id="education" aria-labelledby="education-title">
         <h2 id="education-title">Education</h2>
         <div>
           <p>I’m studying for a BCA, a bachelor’s in computer applications, in Itahari. Before that:</p>
@@ -69,7 +71,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="band split" aria-labelledby="music">
+      <section className="band" aria-labelledby="music">
         <h2 id="music">On repeat</h2>
         <div className="music-frame">
           <iframe

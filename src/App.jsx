@@ -9,7 +9,7 @@ export default function App({ route, View }) {
       <a className="skip-link" href="#main">Skip to content</a>
       <SiteHeader activePath={project ? "/projects" : path} />
       <View project={project} />
-      <SiteFooter quiet={path === "/contact"} />
+      <SiteFooter />
     </div>
   );
 }

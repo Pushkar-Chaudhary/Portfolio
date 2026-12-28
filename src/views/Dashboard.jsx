@@ -224,10 +224,10 @@ function Dashboard() {
   };
 
   return (
-    <div className="dashboard-page band--page">
+    <div className="dashboard-page page-shell">
       <main className="dashboard-flow" id="main">
         <header className="dash-hero">
-          <h1 className="display">Activity</h1>
+          <h1>Activity</h1>
           <p className="dash-date">{currentDate}</p>
         </header>
 

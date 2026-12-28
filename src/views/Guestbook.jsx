@@ -216,10 +216,10 @@ function Guestbook() {
   };
 
   return (
-    <div className="guestbook-page band--page">
+    <div className="guestbook-page page-shell">
       <main className="guestbook-flow" id="main">
         <header className="guestbook-header">
-          <h1 className="display">Leave a note</h1>
+          <h1>Leave a note</h1>
           <p className="lead">Thanks for stopping by. Leave a thought, a hello, or tell me what you’re building.</p>
         </header>
 

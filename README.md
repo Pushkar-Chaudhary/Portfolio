@@ -4,7 +4,7 @@ The site is built with React and Vite. After the build, `scripts/prerender.js` w
 
 ## Routes
 
-- `/`: the avatar, the work, the games console and a short introduction
+- `/`: the avatar, the 3D desk, a few cards, the work and the games console
 - `/projects` and `/projects/:slug`: all work, and a case study for each project
 - `/about`, `/services`, `/stack`, `/experiments`, `/contact`
 - `/dashboard`: WakaTime and GitHub activity (kept out of search)
@@ -25,15 +25,17 @@ npm run preview
 npm run lint
 ```
 
-## The avatar and the console
+## The avatar, the desk and the console
 
 `src/lib/liveAvatar.worker.js` bends one still picture so the avatar looks at the cursor and blinks. Without WebGL2, or with reduced motion on, the still picture stays. The eye and head positions in the shader match `src/assets/avatar-original.png`; a new avatar needs new numbers.
+
+`src/lib/desk.worker.js` builds the desk with three.js in a worker; it loads when the page is idle and is hidden if WebGL is missing. Sizes are in units of ten centimetres.
 
 The games live in `src/games`. Each one exports a function that returns `update`, `draw`, `score` and `over`; add it to `GAMES` in `player.js` to put it in the menu. Best scores stay in the visitor's browser.
 
 ## 3D lettering
 
-The hanging words (नमस्ते, ४०४) are real 3D letters drawn with three.js in `src/lib/hangingWord.js`. Their outlines come from Anek Devanagari and are stored in `src/data/letterforms.json`. To change a word, edit `WORDS` in `scripts/build-letterforms.js` and run:
+The hanging words (नमस्ते, on the experiments page) are real 3D letters drawn with three.js in `src/lib/hangingWord.js`. Their outlines come from Anek Devanagari and are stored in `src/data/letterforms.json`. To change a word, edit `WORDS` in `scripts/build-letterforms.js` and run:
 
 ```bash
 npm run letterforms

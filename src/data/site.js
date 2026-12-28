@@ -8,18 +8,30 @@ export const identity = {
   location: "Itahari, Sunsari, Nepal",
 };
 
-export const navItems = [
-  { name: "Work", path: "/projects" },
-  { name: "About", path: "/about" },
-  { name: "Services", path: "/services" },
-  { name: "Stack", path: "/stack" },
-  { name: "Experiments", path: "/experiments" },
-  { name: "Contact", path: "/contact" },
-];
-
-export const footerItems = [
-  { name: "Activity", path: "/dashboard" },
-  { name: "Guestbook", path: "/guestbook" },
+export const navGroups = [
+  {
+    items: [
+      { name: "Home", path: "/" },
+      { name: "Work", path: "/projects" },
+      { name: "About", path: "/about" },
+    ],
+  },
+  {
+    title: "Hire me",
+    items: [
+      { name: "Services", path: "/services" },
+      { name: "Stack", path: "/stack" },
+      { name: "Contact", path: "/contact" },
+    ],
+  },
+  {
+    title: "Elsewhere",
+    items: [
+      { name: "Experiments", path: "/experiments" },
+      { name: "Activity", path: "/dashboard" },
+      { name: "Guestbook", path: "/guestbook" },
+    ],
+  },
 ];
 
 export const socialChannels = [
@@ -42,7 +54,7 @@ export const storeys = [
       { name: "Next.js", detail: "GetMeChiya" },
       { name: "EJS", detail: "Server-rendered pages in Aafno Kura" },
       { name: "Tailwind CSS", detail: "Sajilo Blog, GetMeChiya and Aafno Kura" },
-      { name: "Three.js and WebGL2", detail: "The avatar and lettering here, and scenes in Career Sathi and Aafno Kura" },
+      { name: "Three.js and WebGL2", detail: "The avatar and desk here, and scenes in Career Sathi and Aafno Kura" },
     ],
   },
   {
