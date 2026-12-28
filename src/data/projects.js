@@ -17,6 +17,7 @@ function shot(name, alt) {
 const projects = [
   {
     id: "aafno-kura",
+    featured: true, // shown on the home page
     title: "Aafno Kura",
     kind: "Social platform",
     category: "SocialNetworkingApplication",
@@ -62,6 +63,7 @@ const projects = [
   },
   {
     id: "career-sathi",
+    featured: true, // shown on the home page
     title: "Career Sathi",
     kind: "AI career companion",
     category: "BusinessApplication",
@@ -186,6 +188,7 @@ const projects = [
   },
   {
     id: "getmechiya",
+    featured: true, // shown on the home page
     title: "GetMeChiya",
     kind: "Creator support",
     category: "FinanceApplication",
@@ -275,7 +278,7 @@ const projects = [
     ],
     storeys: {
       interface: "React and Vite, prerendered, with WebGL2 and canvas pieces loaded after the page",
-      server: "Five small Vercel functions for GitHub, WakaTime, Umami, Spotify and guestbook email",
+      server: "Five small Vercel functions for GitHub, WakaTime, visitor numbers, Spotify and guestbook email",
       identity: "Supabase Auth, with row-level security deciding who can post",
       data: "Supabase Postgres, limited to five guestbook posts an hour by a database trigger",
       ground: "Vercel",

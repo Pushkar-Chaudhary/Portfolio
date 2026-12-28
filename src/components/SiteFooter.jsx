@@ -1,18 +1,17 @@
 import NepalClock from "./NepalClock.jsx";
 import { VisitorsNow } from "./Visitors.jsx";
-import { footerItems, identity, navItems, socialChannels } from "../data/site.js";
+import { footerItems, identity, socialChannels } from "../data/site.js";
 
 export default function SiteFooter() {
   return (
     <footer className="site-footer">
       <p>
-        <a className="text-link" href={`mailto:${identity.email}`}>{identity.email}</a><br />
         {identity.location}<br />
         <NepalClock />
         <VisitorsNow />
       </p>
-      <nav aria-label="Footer">
-        {[...navItems, ...footerItems].map((item) => <a key={item.path} href={item.path}>{item.name}</a>)}
+      <nav aria-label="More pages">
+        {footerItems.map((item) => <a key={item.path} href={item.path}>{item.name}</a>)}
       </nav>
       <div className="footer-social">
         {socialChannels.map((channel) => (

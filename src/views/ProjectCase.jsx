@@ -4,7 +4,7 @@ import Shot from "../components/Shot.jsx";
 import { nextProject } from "../data/projects.js";
 import { demos } from "../demos/index.jsx";
 
-const SHOT_SIZES = "(max-width: 1240px) 92vw, 1160px";
+const SHOT_SIZES = "(max-width: 740px) 92vw, 700px";
 
 export default function ProjectCase({ project }) {
   const next = nextProject(project.id);

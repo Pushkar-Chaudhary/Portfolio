@@ -28,7 +28,7 @@
   --key-light: 2.8;
   --fill-light: 1.2;
 
-  --gutter: clamp(1.25rem, 3.4vw, 3.5rem);
+  --gutter: 1.25rem;
   --radius: 4px;
   --swift: cubic-bezier(0.2, 0.75, 0.2, 1);
 }
@@ -68,7 +68,7 @@ ul, ol { list-style: none; }
 a { color: inherit; }
 p { text-wrap: pretty; }
 h1, h2, h3, h4 { font-size: 1rem; font-weight: 600; line-height: 1.5; }
-h1 { font-size: clamp(1.875rem, 3.3vw, 2.875rem); font-weight: 500; line-height: 1.12; letter-spacing: -0.035em; text-wrap: balance; }
+h1 { font-size: clamp(1.75rem, 5vw, 2.25rem); font-weight: 500; line-height: 1.12; letter-spacing: -0.035em; text-wrap: balance; }
 ::selection { background: var(--ink); color: var(--paper); }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 3px; }
 
@@ -99,40 +99,35 @@ h1 { font-size: clamp(1.875rem, 3.3vw, 2.875rem); font-weight: 500; line-height:
 
 /* ---------- frame ---------- */
 
-.site { overflow-x: clip; }
-.site-header { display: flex; align-items: center; justify-content: space-between; gap: 2rem; height: 5rem; padding-inline: var(--gutter); }
-.site-nav { display: flex; gap: 1.75rem; }
+/* One 700px column for the whole site; the gutter only shows on small screens. */
+.site { max-width: calc(700px + 2 * var(--gutter)); margin-inline: auto; }
+.site-header { position: relative; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 2rem; height: 5rem; padding-inline: var(--gutter); }
+.site-links { display: flex; gap: 1.75rem; }
 .site-nav a { padding-block: 0.6rem; text-decoration: none; }
-.site-nav a:hover, .site-nav a[aria-current="page"], .menu nav a[aria-current="page"] { color: var(--wood); }
-.menu-button { display: none; min-height: 2.75rem; font-weight: 500; }
-.menu {
-  width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0 var(--gutter) 2rem;
-  border: 0; background: var(--paper); color: var(--ink); overflow-y: auto;
-}
-.menu::backdrop { background: none; }
-.menu > .menu-button { display: flex; align-items: center; height: 5rem; }
-.menu nav { display: grid; }
-.menu nav a { padding-block: 0.35rem; font-size: 1.625rem; font-weight: 500; letter-spacing: -0.02em; text-decoration: none; }
+.menu-button { display: none; }
+.site-nav a:hover { color: var(--wood); }
+.site-nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--wood); text-decoration-thickness: 2px; text-underline-offset: 0.5em; }
 
-.site-footer { display: grid; grid-template-columns: 1fr auto auto; gap: 2rem 5rem; padding: 7rem var(--gutter) 3rem; font-size: 0.9375rem; line-height: 1.75; }
-.site-footer nav, .footer-social { display: grid; grid-auto-flow: column; grid-template-rows: repeat(4, auto); gap: 0 2.5rem; align-content: start; }
+.site-footer { display: grid; grid-template-columns: 1fr auto auto; gap: 2rem 3.5rem; padding: 5rem var(--gutter) 3rem; font-size: 0.9375rem; line-height: 1.75; }
+.site-footer nav, .footer-social { display: grid; grid-auto-flow: column; grid-template-rows: repeat(5, auto); gap: 0 2.5rem; align-content: start; }
 .site-footer a { text-decoration: none; padding-block: 0.1rem; }
-.visitors-now { display: block; min-height: 1.75em; }
+.visitors-now { display: block; min-height: 3.5em; }
+.visitors-now > * { display: block; }
+.site-footer .visitors-now a { display: block; width: fit-content; }
 .live-dot { display: inline-block; width: 0.5rem; height: 0.5rem; margin-right: 0.5rem; border-radius: 50%; background: #2f9e5b; }
 .site-footer p a { display: inline-block; padding-block: 0.15rem; }
 .site-footer a:hover { color: var(--wood); }
 
 /* ---------- shared page layout ---------- */
 
-/* Inner pages: the subject on the left, what there is to say on the right. */
 main, .page-shell { display: block; padding-inline: var(--gutter); }
-.page-head { padding-block: clamp(2rem, 7vw, 6rem) clamp(3rem, 6vw, 5rem); }
+.page-head { padding-block: clamp(2rem, 7vw, 3.5rem) 2.5rem; }
 .page-head h1 { max-width: 19em; }
 .page-head .lead { margin-top: 1.25rem; font-size: 1.125rem; color: var(--muted); }
-.band { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 0 2rem; padding-block: 2.25rem; }
-.band > * { grid-column: 2; min-width: 0; max-width: 46rem; }
-.band > h2 { grid-column: 1; grid-row: 1 / span 12; }
-.page-shell { max-width: calc(52rem + 2 * var(--gutter)); padding-top: clamp(2rem, 5vw, 4rem); }
+.band { padding-block: 1.75rem; }
+.band > * { min-width: 0; }
+.band > h2 { margin-bottom: 0.75rem; }
+.page-shell { padding-top: clamp(2rem, 7vw, 3.5rem); }
 .page-shell main { padding-inline: 0; }
 .page-shell > header, .page-shell > :first-child { margin-bottom: 2.5rem; }
 .prose p + p { margin-top: 0.9rem; }
@@ -151,17 +146,20 @@ main, .page-shell { display: block; padding-inline: var(--gutter); }
 .field textarea { resize: vertical; min-height: 8rem; }
 .field input:focus, .field textarea:focus, .guestbook-form textarea:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
 
-@media (max-width: 900px) {
-  .site-nav { display: none; }
-  .menu-button { display: block; }
-  .site-header { height: 4.25rem; gap: 1.25rem; }
-  .menu > .menu-button { height: 4.25rem; }
-  .band { grid-template-columns: minmax(0, 1fr); }
-  .band > *, .band > h2 { grid-column: 1; grid-row: auto; }
-  .band > h2 { margin-bottom: 0.75rem; }
+@media (max-width: 700px) {
+  .site-header { height: 4.25rem; gap: 1rem; }
   .site-footer { grid-template-columns: 1fr 1fr; padding-top: 4rem; }
   .site-footer > p { grid-column: 1 / -1; }
   .site-footer nav { grid-auto-flow: row; grid-template-rows: none; }
+}
+@media (max-width: 700px) {
+  .menu-button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-left: -0.8rem; font-size: 1.25rem; }
+  .site-links {
+    position: absolute; top: calc(100% - 0.25rem); left: var(--gutter); display: none; gap: 0; min-width: 12rem; padding: 0.5rem 0;
+    border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: 0 1rem 2rem -1rem rgb(0 0 0 / 0.35);
+  }
+  .site-links[data-open="true"] { display: grid; }
+  .site-links a { padding: 0.65rem 1.1rem; }
 }
 @media (max-width: 560px) {
   .pairs > div { grid-template-columns: minmax(0, 1fr); padding-block: 0.5rem; }

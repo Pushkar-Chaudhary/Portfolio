@@ -10,7 +10,7 @@ const pages = {
   },
   "/projects": {
     title: "Projects by Pushkar Chaudhary | Full-stack web apps from Nepal",
-    name: "Work",
+    name: "Projects",
     description: "Case studies of web apps built in Nepal: Aafno Kura, Career Sathi, Sajilo Pasal, Sajilo Blog, GetMeChiya and more, with architecture and source code.",
     load: () => import("./views/Projects.jsx"),
   },
@@ -158,7 +158,7 @@ export function structuredData(route) {
 
   if (route.path !== "/") {
     const trail = [{ name: "Home", path: "/" }];
-    if (route.project) trail.push({ name: "Work", path: "/projects" });
+    if (route.project) trail.push({ name: "Projects", path: "/projects" });
     trail.push({ name: route.name, path: route.path });
     graph.push({
       "@type": "BreadcrumbList",

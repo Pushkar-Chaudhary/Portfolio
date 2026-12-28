@@ -14,10 +14,11 @@ export default function Projects() {
         {projects.map((project, index) => (
           <li key={project.id}>
             <a href={`/projects/${project.id}`}>
-              <Shot image={project.gallery[0]} sizes="(max-width: 700px) 92vw, 46vw" decorative eager={index < 2} />
+              <Shot image={project.gallery[0]} sizes="(max-width: 560px) 92vw, (max-width: 740px) 46vw, 334px" decorative eager={index < 2} />
               <span className="works-name">{project.title}</span>
               <span className="works-kind">{project.kind}, {project.year}</span>
               <span className="works-line">{project.line}</span>
+              <span className="works-tech">{project.tech.join(", ")}</span>
             </a>
           </li>
         ))}

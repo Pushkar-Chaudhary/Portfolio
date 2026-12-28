@@ -4,6 +4,7 @@
 .dashboard-flow > * { min-width: 0; }
 .dash-date { margin-top: 0.6rem; color: var(--muted); }
 
+.telemetry-block[hidden] { display: none; }
 .telemetry-block { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
 .telemetry-block-header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 1rem 2rem; }
 .telemetry-source-tag { display: none; }
@@ -21,6 +22,7 @@
 /* figures */
 .waka-metrics-row, .github-stats-ticker { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
 .waka-metric-card, .stat-ticker-item { display: grid; align-content: start; gap: 0.35rem; }
+.visitor-figures { grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); }
 .waka-metric-label svg, .ticker-label svg { display: none; }
 .waka-metric-label, .ticker-label { font-weight: 500; }
 .waka-metric-value, .ticker-number { font-size: 1.625rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
@@ -53,10 +55,7 @@
 
 /* calendar */
 .heatmap-hover-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1.5rem; min-height: 2.75rem; font-size: 0.9375rem; }
-.hover-idle-text, .snake-status-count { color: var(--muted); }
-.heatmap-snake-controls { display: flex; align-items: center; gap: 1rem; }
-.snake-ctrl-btn { min-height: 2.75rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
-.snake-ctrl-btn:hover { text-decoration-thickness: 4px; }
+.hover-idle-text { color: var(--muted); }
 .heatmap-scroll-wrapper { overflow-x: auto; padding: 4px 4px 10px; margin: -1rem -4px 0; }
 .heatmap-matrix { display: flex; gap: 0.6rem; min-width: 640px; }
 .heatmap-weekdays { display: flex; flex-direction: column; justify-content: space-between; padding-top: 26px; font-size: 0.8125rem; line-height: 1; color: var(--muted); }
@@ -77,10 +76,6 @@
 :root[data-theme="dark"] .heat-level-2 { background: #006d32; }
 :root[data-theme="dark"] .heat-level-3 { background: #26a641; }
 :root[data-theme="dark"] .heat-level-4 { background: #39d353; }
-.heatmap-columns .heat-square--eaten { background: var(--surface-alt); }
-.heatmap-columns .heat-square--snake-body,
-.heatmap-columns .heat-square--snake-head { background: var(--ink); }
-.heatmap-columns .heat-square--snake-head { scale: 1.25; }
 .heatmap-footer-legend { display: flex; align-items: center; justify-content: flex-end; gap: 4px; margin-top: -1rem; }
 .heatmap-footer-legend .heat-square { width: 13px; flex: none; }
 .legend-label { margin-inline: 0.35rem; font-size: 0.9375rem; color: var(--muted); }

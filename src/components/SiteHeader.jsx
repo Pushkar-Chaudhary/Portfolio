@@ -1,28 +1,54 @@
-import { useRef, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { FaBars, FaTimes } from "react-icons/fa";
 import LightSwitch from "./LightSwitch.jsx";
-import { footerItems, navItems } from "../data/site.js";
+import { navItems } from "../data/site.js";
 import { isDark, subscribeToTheme, toggleTheme } from "../lib/theme.js";
-
-const HOME = { name: "Home", path: "/" };
 
 export default function SiteHeader({ activePath }) {
   const dark = useSyncExternalStore(subscribeToTheme, isDark, () => false);
-  const menu = useRef(null);
-  const link = (item) => (
-    <a key={item.path} href={item.path} aria-current={activePath === item.path ? "page" : undefined}>{item.name}</a>
-  );
+  const [open, setOpen] = useState(false);
+  const nav = useRef(null);
+  const button = useRef(null);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (event) => {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      button.current.focus();
+    };
+    const onLeave = (event) => !nav.current.contains(event.target) && setOpen(false);
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onLeave);
+    document.addEventListener("focusin", onLeave);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onLeave);
+      document.removeEventListener("focusin", onLeave);
+    };
+  }, [open]);
 
   return (
     <header className="site-header">
-      <nav className="site-nav" aria-label="Main">{[HOME, ...navItems].map(link)}</nav>
-      <button type="button" className="menu-button" aria-haspopup="dialog" onClick={() => menu.current?.showModal()}>
-        Menu
-      </button>
+      <nav className="site-nav" aria-label="Main" ref={nav}>
+        <button
+          type="button"
+          className="menu-button"
+          ref={button}
+          aria-expanded={open}
+          aria-controls="site-links"
+          aria-label={open ? "Close menu" : "Open menu"}
+          onClick={() => setOpen(!open)}
+        >
+          {open ? <FaTimes aria-hidden="true" /> : <FaBars aria-hidden="true" />}
+        </button>
+        <div className="site-links" id="site-links" data-open={open}>
+          {navItems.map((item) => (
+            <a key={item.path} href={item.path} aria-current={activePath === item.path ? "page" : undefined}>{item.name}</a>
+          ))}
+        </div>
+      </nav>
       <LightSwitch on={!dark} onToggle={toggleTheme} />
-      <dialog className="menu" ref={menu} aria-label="Menu">
-        <button type="button" className="menu-button" onClick={() => menu.current?.close()}>Close</button>
-        <nav aria-label="All pages">{[HOME, ...navItems, ...footerItems].map(link)}</nav>
-      </dialog>
     </header>
   );
 }

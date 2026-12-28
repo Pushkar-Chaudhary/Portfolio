@@ -4,7 +4,7 @@ The site is built with React and Vite. After the build, `scripts/prerender.js` w
 
 ## Routes
 
-- `/`: the 3D desk with the projects beside it
+- `/`: the 3D desk with the projects marked `featured` beside it, a short introduction and the email address
 - `/projects` and `/projects/:slug`: all work, and a case study for each project
 - `/about`, `/services`, `/stack`, `/experiments`, `/contact`
 - `/dashboard`: WakaTime and GitHub activity (kept out of search)
@@ -54,8 +54,6 @@ Vite loads `.env` automatically during local development. Set secrets there and 
 - `WAKATIME_CLIENT_ID` and `WAKATIME_CLIENT_SECRET` — Local OAuth setup credentials; not needed in production after obtaining an access token.
 - `SPOTIFY_CLIENT_ID` and `SPOTIFY_REFRESH_TOKEN` — Used by the current-playback endpoint.
 - `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` — Public Supabase project settings used by Guestbook. The anon key is designed for browser use; never put a Supabase `service_role` key in a `VITE_` variable.
-- `UMAMI_API_KEY` — Umami Cloud API key, used by the server for the live visitor numbers. Without it the page views are still counted but no numbers are shown.
-- `UMAMI_WEBSITE_ID` and `UMAMI_API_ENDPOINT` — Optional, for a different Umami website or region.
 - `GMAIL_USER` — Gmail address used to send Guestbook thank-you emails.
 - `GMAIL_APP_PASSWORD` — Gmail app password for the account. Use spaces or no spaces; both work.
 - `GMAIL_FROM_NAME` — Optional display name for outgoing Guestbook emails. Defaults to `Pushkar Chaudhary`.
@@ -92,6 +90,8 @@ The Guestbook stores messages in Supabase Postgres and uses Supabase Auth for Go
 2. In Supabase Authentication, enable Google and GitHub providers and enter each provider's OAuth client ID and secret. Use `https://<project-ref>.supabase.co/auth/v1/callback` as the provider callback URL.
 3. Set the Supabase Site URL to your deployed site and add both `http://localhost:5173/guestbook` and `https://pushkarchaudhary.com.np/guestbook` to the allowed redirect URLs. Add any Vercel Preview URL patterns you use as well.
 4. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in `.env` from the Supabase project settings. Add the same two public settings to Vercel for the Production and Preview environments, then redeploy.
+
+5. Run [`supabase/migrations/20261228000000_visits.sql`](supabase/migrations/20261228000000_visits.sql) in the SQL Editor to turn on the visitor numbers in the footer and on Activity. It stores a random id, the country and a view count per day, for 60 days. Umami still collects its own analytics, but reading them back needs a paid plan.
 
 Row-level security makes messages publicly readable and only allows an authenticated user to post under their own account. A database trigger limits each account to five posts per hour. The browser only uses Supabase's public anon key; never expose a service-role key.
 

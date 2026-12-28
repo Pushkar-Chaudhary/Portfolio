@@ -23,12 +23,6 @@ export default function Experiments() {
         <p>Devanagari letters hang from a headline, so here they really do. Brush past them, or tap one. The outlines come from the Anek typeface and swing as separate pendulums.</p>
         <HangingWord word="greeting" label="Namaste, written in Devanagari" />
       </section>
-
-      <section className="band" aria-labelledby="snake">
-        <h2 id="snake">A snake that eats my commits</h2>
-        <p>It lives on the activity page and works its way through a year of GitHub contributions.</p>
-        <p><a className="text-link" href="/dashboard">Go and watch it</a></p>
-      </section>
     </main>
   );
 }

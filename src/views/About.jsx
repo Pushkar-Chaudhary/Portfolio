@@ -10,7 +10,7 @@ export default function About() {
           <h1>I build the whole thing, from the screen down to the server</h1>
           <p className="lead">I’m Pushkar, a full-stack developer and BCA student in Itahari, a city in the east of Nepal.</p>
         </div>
-        <Avatar sizes="(max-width: 860px) 60vw, 15rem" eager />
+        <Avatar sizes="11rem" eager />
       </header>
 
       <section className="band" aria-labelledby="how">

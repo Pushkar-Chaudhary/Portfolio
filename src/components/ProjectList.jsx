@@ -8,7 +8,7 @@ export default function ProjectList({ projects, shown, onShow }) {
   const list = useRef(null);
 
   useEffect(() => {
-    if (!window.matchMedia("(max-width: 900px)").matches) return undefined;
+    if (!window.matchMedia("(max-width: 700px)").matches) return undefined;
     const read = () => {
       const line = window.innerHeight * 0.68;
       const items = [...list.current.children].map((item) => item.getBoundingClientRect());
@@ -25,7 +25,8 @@ export default function ProjectList({ projects, shown, onShow }) {
       {projects.map((project, index) => (
         <li key={project.id} data-shown={shown === index}>
           <a href={`/projects/${project.id}`} onPointerEnter={mouse(index)} onFocus={() => onShow(index)} onBlur={() => onShow(null)}>
-            <span>{project.title}</span> <small>{project.kind}</small>
+            <span>{project.title}</span>
+            <small>{project.line}</small>
           </a>
         </li>
       ))}

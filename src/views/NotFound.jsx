@@ -8,7 +8,7 @@ export default function NotFound() {
         <p className="lead">The link may be old, or the address mistyped.</p>
         <p className="actions">
           <a className="button" href="/">Go home</a>
-          <a className="text-link" href="/projects">See the work</a>
+          <a className="text-link" href="/projects">See the projects</a>
         </p>
       </div>
       <Avatar sizes="152px" />

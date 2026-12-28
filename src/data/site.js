@@ -9,17 +9,18 @@ export const identity = {
 };
 
 export const navItems = [
-  { name: "Work", path: "/projects" },
+  { name: "Home", path: "/" },
+  { name: "Projects", path: "/projects" },
   { name: "About", path: "/about" },
-  { name: "Services", path: "/services" },
+  { name: "Activity", path: "/dashboard" },
+  { name: "Guestbook", path: "/guestbook" },
   { name: "Contact", path: "/contact" },
 ];
 
 export const footerItems = [
+  { name: "Services", path: "/services" },
   { name: "Stack", path: "/stack" },
   { name: "Experiments", path: "/experiments" },
-  { name: "Activity", path: "/dashboard" },
-  { name: "Guestbook", path: "/guestbook" },
 ];
 
 export const socialChannels = [

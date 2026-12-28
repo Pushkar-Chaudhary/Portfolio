@@ -38,7 +38,7 @@ export default function Contact() {
     <main id="main">
       <header className="page-head">
         <h1>Say what you want to build</h1>
-        <p className="lead">I’m open to freelance projects, internships and collaborations, in Itahari or online. A simple hello is welcome too.</p>
+        <p className="lead">I’m open to freelance projects, internships and collaborations, in Itahari or online. A simple hello is welcome too. Not sure what to ask for? <a className="text-link" href="/services">Here is what I can build</a>.</p>
       </header>
 
       <section className="band" aria-labelledby="direct-title">

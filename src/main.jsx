@@ -1,6 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App.jsx";
+import { countVisit } from "./lib/visit.js";
 import { resolveRoute } from "./routes.js";
 import "./styles/base.css";
 import "./styles/pages.css";
@@ -18,3 +19,5 @@ route.load().then(({ default: View }) => {
     createRoot(root).render(app);
   }
 });
+
+countVisit();
