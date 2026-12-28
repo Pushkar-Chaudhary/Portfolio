@@ -118,5 +118,5 @@ Vercel serves the prerendered pages from `dist/` and routes the API functions in
 
 - Email: pushkarchaudhary256@gmail.com
 - GitHub: https://github.com/Pushkar-Chaudhary
-- LinkedIn: https://www.linkedin.com/in/anik-chy/
+- LinkedIn: https://www.linkedin.com/in/pushkarchau/
 - X: https://x.com/pushkar_chau07

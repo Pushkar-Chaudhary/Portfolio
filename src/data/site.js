@@ -24,7 +24,7 @@ export const footerItems = [
 
 export const socialChannels = [
   { name: "GitHub", handle: "@Pushkar-Chaudhary", url: "https://github.com/Pushkar-Chaudhary" },
-  { name: "LinkedIn", handle: "@pushkar-chy", url: "https://www.linkedin.com/in/pushkar-chy/" },
+  { name: "LinkedIn", handle: "@pushkarchau", url: "https://www.linkedin.com/in/pushkarchau/" },
   { name: "X", handle: "@pushkar_chau07", url: "https://x.com/pushkar_chau07" },
   { name: "Instagram", handle: "@pushkar.chau", url: "https://www.instagram.com/pushkar.chau/" },
   { name: "daily.dev", handle: "Daily.dev profile", url: "https://dly.to/OBuZ1OoFnvu" },
