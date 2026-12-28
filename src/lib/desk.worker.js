@@ -4,11 +4,12 @@
  * It runs in a worker so that building it never holds up the page.
  */
 import {
-  AmbientLight, BufferGeometry, CanvasTexture, CapsuleGeometry, Color, CylinderGeometry, DirectionalLight, Group,
+  AmbientLight, BufferGeometry, DoubleSide, PointLight, CanvasTexture, CapsuleGeometry, Color, CylinderGeometry, DirectionalLight, Group,
   HemisphereLight, InstancedMesh, Matrix4, Mesh, MeshBasicMaterial, MeshLambertMaterial, MeshStandardMaterial,
   PCFShadowMap, PerspectiveCamera, PlaneGeometry, Raycaster, Scene, ShadowMaterial, SphereGeometry, SRGBColorSpace,
   Vector2, Vector3, WebGLRenderer,
 } from "three";
+import createRide from "./ride.js";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 
 const DESK = 7.4; // height of the table top
@@ -17,8 +18,9 @@ const wood = paint(0xb9793f, 0.65);
 const steel = paint(0x34363a, 0.5, 0.2);
 const black = paint(0x1d1f22, 0.55);
 const silver = paint(0xc3c7cb, 0.4, 0.25);
-const fabric = new MeshLambertMaterial({ color: 0x2f343b });
+const fabric = new MeshLambertMaterial({ color: 0x55677a });
 
+const wrap = (value, limit) => Math.min(limit, Math.max(-limit, value));
 const scene = new Scene();
 const camera = new PerspectiveCamera(26, 1, 1, 200);
 const chair = new Group();
@@ -75,7 +77,7 @@ function buildTable() {
 }
 
 function buildChair() {
-  chair.position.set(4.3, 0, 6.1);
+  chair.position.set(4.7, 0, 6.6);
   for (let i = 0; i < 5; i += 1) {
     const angle = (i / 5) * Math.PI * 2;
     const [x, z] = [Math.cos(angle), Math.sin(angle)];
@@ -99,14 +101,28 @@ function buildChair() {
 let typed = "";
 
 let on = true;
+let picture = null; // the project being shown, if any
+let doing = { id: "desk", screen: "type something" }; // from myDay.js
+let ride = null; // the game, while it is on the monitor
+let best = 0;
+let face = null; // the avatar
 const editor = drawn(960, 540, (context, width, height) => {
   context.fillStyle = on ? "#1b1f27" : "#0b0c0e";
   context.fillRect(0, 0, width, height);
+  if (ride) {
+    ride.draw(context, height, best);
+    return;
+  }
   if (!on) return;
+  if (picture) {
+    const scale = Math.max(width / picture.width, height / picture.height);
+    context.drawImage(picture, (width - picture.width * scale) / 2, 0, picture.width * scale, picture.height * scale);
+    return;
+  }
   context.font = "500 40px ui-monospace, Consolas, Menlo, monospace";
   context.textBaseline = "top";
   context.fillStyle = "#8b94a5";
-  context.fillText("// type something", 56, 52);
+  context.fillText(`// ${doing.screen}`, 56, 52);
   context.fillStyle = "#f0c14b";
   context.fillText("hello", 56, 118);
   context.fillStyle = "#e8ebf0";
@@ -258,21 +274,48 @@ let still = false;
 let visible = true;
 let frame = 0;
 let last = 0;
-let yaw = -0.5;
-let yawAim = -0.5;
-let spin = 0.85;
-let spinSpeed = 0;
-const target = new Vector3(0.7, 5.5, 1.6);
+const FACING = Math.PI - 0.5; // the chair is turned to the visitor
+let yaw = -0.36;
+let yawAim = -0.36;
+let spin = FACING;
+let spinAim = FACING;
+let lean = 0; // 0 is the whole room, 1 is close to the monitor
+let leanAim = 0;
+let dark = 0;
+let darkAim = 0;
+let sitter;
+let lights;
+const screenAt = new Vector3(-0.9, 10.1, -1.3);
+const centre = new Vector3();
+const target = new Vector3(0.7, 4.9, 1.6);
 let distance = 40;
+let closeUp = 18;
 
 function look() {
-  const lift = 0.44;
+  const lift = 0.4 - lean * 0.27;
+  const angle = yaw * (1 - lean) - 0.12 * lean;
+  const away = distance + (closeUp - distance) * lean;
+  centre.lerpVectors(target, screenAt, lean);
   camera.position.set(
-    target.x + Math.sin(yaw) * Math.cos(lift) * distance,
-    target.y + Math.sin(lift) * distance,
-    target.z + Math.cos(yaw) * Math.cos(lift) * distance,
+    centre.x + Math.sin(angle) * Math.cos(lift) * away,
+    centre.y + Math.sin(lift) * away,
+    centre.z + Math.cos(angle) * Math.cos(lift) * away,
   );
-  camera.lookAt(target);
+  camera.lookAt(centre);
+  if (sitter) {
+    sitter.rotation.y = angle;
+    sitter.scale.x = Math.cos(spin - FACING) || 0.001;
+  }
+}
+/** The light switch: by day a sunny room, by night the monitor's own glow. */
+function light() {
+  const mix = (day, night) => day + (night - day) * dark;
+  lights.sun.intensity = mix(2.6, 0.35);
+  lights.fill.intensity = mix(0.7, 0.45);
+  lights.sky.intensity = mix(1.3, 0.5);
+  lights.glow.intensity = mix(0, on ? 60 : 0);
+  lights.floor.opacity = mix(0.2, 0.42);
+  sitter?.material.color.setScalar(mix(1, 0.72));
 }
 function tick() {
   frame = 0;
@@ -281,7 +324,15 @@ function tick() {
   last = now;
   const ease = still ? 1 : 1 - Math.exp(-step * 7);
   yaw += (yawAim - yaw) * ease;
-  let moving = Math.abs(yawAim - yaw) > 0.0005;
+  lean += (leanAim - lean) * (still ? 1 : 1 - Math.exp(-step * 5));
+  dark += (darkAim - dark) * ease;
+  light();
+  if (ride && !ride.done) {
+    ride.step(step);
+    if (ride.done) finish();
+    editor.paintAgain();
+  }
+  let moving = Boolean(ride && !ride.done) || Math.abs(yawAim - yaw) + Math.abs(leanAim - lean) + Math.abs(darkAim - dark) > 0.0008;
 
   let keysMoved = false;
   for (const key of keys) {
@@ -294,9 +345,8 @@ function tick() {
   }
   if (keysMoved) placeKeys();
 
-  if (Math.abs(spinSpeed) > 0.02) {
-    spin += spinSpeed * step;
-    spinSpeed *= Math.exp(-step * 1.5);
+  if (Math.abs(spinAim - spin) > 0.002) {
+    spin += (spinAim - spin) * (still ? 1 : 1 - Math.exp(-step * 2));
     chair.rotation.y = spin;
     renderer.shadowMap.needsUpdate = true;
     moving = true;
@@ -309,6 +359,17 @@ function wake() {
   if (!visible || !renderer || frame) return;
   last = performance.now() - 16;
   frame = requestAnimationFrame(tick);
+}
+
+function finish() {
+  const result = ride.result();
+  best = best ? Math.min(best, result.seconds) : result.seconds;
+  self.postMessage({ type: "ride", ...result, best });
+}
+function hop() {
+  if (ride.done) ride = createRide(face);
+  else ride.hop();
+  wake();
 }
 
 function type(character) {
@@ -327,10 +388,66 @@ function press(code, value) {
   wake();
 }
 
+const pictures = new Map();
+let wanted = null;
+function fetchPicture(address) {
+  if (!pictures.has(address)) {
+    const load = fetch(address).then((response) => response.blob()).then((blob) => createImageBitmap(blob));
+    pictures.set(address, load.catch(() => {
+      pictures.delete(address);
+      return null;
+    }));
+  }
+  return pictures.get(address);
+}
+let dollAgain;
+let awake = 0; // a timer: he opens his eyes for a moment when the chair is spun
+/** Pushkar's avatar, cross-legged on the chair. He is flat, like a paper doll. */
+async function seat(address) {
+  const image = await fetchPicture(address);
+  if (!image) return;
+  face = image;
+  const doll = drawn(image.width, image.height, (context, width, tall) => {
+    context.clearRect(0, 0, width, tall);
+    context.drawImage(image, 0, 0);
+    if (doing.id !== "asleep" || awake) return;
+    // Asleep: skin over each eye, and a lash line.
+    for (const x of [0.4383, 0.5533]) {
+      const eye = [x * width, 0.2865 * tall];
+      const [r, g, b] = context.getImageData(eye[0], eye[1] - 0.0178 * tall, 1, 1).data;
+      context.fillStyle = `rgb(${r} ${g} ${b})`;
+      context.beginPath();
+      context.ellipse(eye[0], eye[1], 0.0185 * width, 0.0165 * tall, 0, 0, Math.PI * 2);
+      context.fill();
+      context.strokeStyle = "#3a2118";
+      context.lineWidth = 0.0045 * width;
+      context.lineCap = "round";
+      context.beginPath();
+      context.arc(eye[0], eye[1] - 0.004 * tall, 0.014 * width, 0.15 * Math.PI, 0.85 * Math.PI);
+      context.stroke();
+    }
+  });
+  dollAgain = doll.paintAgain;
+  const height = 7.9;
+  const geometry = new PlaneGeometry(height * (image.width / image.height), height);
+  geometry.translate(0, height * 0.43, 0);
+  sitter = new Mesh(geometry, new MeshBasicMaterial({ map: doll.texture, transparent: true, alphaTest: 0.02, side: DoubleSide }));
+  sitter.position.set(chair.position.x, 4.82, chair.position.z + 0.5);
+  sitter.visible = doing.id !== "college";
+  scene.add(sitter);
+  light();
+  look();
+  wake();
+}
+
 const ray = new Raycaster();
 const actions = {
-  start({ canvas, width, height, ratio, reduced }) {
+  start({ canvas, width, height, ratio, reduced, night, person, day, record }) {
     still = reduced;
+    doing = day;
+    best = record;
+    editor.paintAgain();
+    dark = darkAim = night ? 1 : 0;
     renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "low-power" });
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = PCFShadowMap;
@@ -347,7 +464,11 @@ const actions = {
     const floor = new Mesh(new PlaneGeometry(120, 120), new ShadowMaterial({ opacity: 0.22 }));
     floor.rotation.x = -Math.PI / 2;
     floor.receiveShadow = true;
-    scene.add(floor, new AmbientLight(0xffffff, 0.7), new HemisphereLight(0xffffff, 0xb7a892, 1.3));
+    const fill = new AmbientLight(0xffffff);
+    const sky = new HemisphereLight(0xffffff, 0xb7a892);
+    const glow = new PointLight(0xa8c8ff, 0, 30, 1.6);
+    glow.position.set(-1.2, DESK + 3.4, 0.6);
+    scene.add(floor, fill, sky, glow);
     const sun = new DirectionalLight(0xfff2df, 2.6);
     sun.position.set(-12, 24, 14);
     sun.castShadow = true;
@@ -356,8 +477,11 @@ const actions = {
     sun.shadow.normalBias = 0.03;
     sun.shadow.radius = 4;
     scene.add(sun);
+    lights = { sun, fill, sky, glow, floor: floor.material };
+    light();
+    seat(person);
     renderer.shadowMap.needsUpdate = true;
-    if (!still) yaw = -1;
+    if (!still) yaw = -0.8;
     actions.size({ width, height, ratio });
     self.postMessage({ type: "ready" });
     wake();
@@ -366,18 +490,23 @@ const actions = {
     renderer.setPixelRatio(ratio);
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
-    distance = Math.max(35, 47 / camera.aspect);
+    distance = Math.max(36, 43 / camera.aspect);
+    closeUp = Math.max(13.5, 16 / camera.aspect);
     camera.updateProjectionMatrix();
     look();
     renderer.render(scene, camera);
   },
   turn({ by }) {
-    yawAim += by;
+    yawAim = wrap(yawAim + by, 0.95);
     wake();
   },
   tap({ x, y }) {
     ray.setFromCamera(new Vector2(x, y), camera);
-    const [hit] = ray.intersectObjects([chair, monitor, laptop, keyboard], true);
+    const [hit] = ray.intersectObjects([chair, monitor, laptop, keyboard, ...(sitter?.visible ? [sitter] : [])], true);
+    if (ride) {
+      hop();
+      return;
+    }
     if (!hit) return;
     const inside = (group) => {
       for (let item = hit.object; item; item = item.parent) if (item === group) return true;
@@ -388,12 +517,17 @@ const actions = {
       press(code, 1);
       setTimeout(() => press(code, 0), 110);
       type(SIGNS[code] ?? code.match(/^(?:Key|Digit)(.)$/)?.[1].toLowerCase() ?? "");
-    } else if (inside(chair)) {
-      if (still) {
-        spin += Math.PI / 4;
-        chair.rotation.y = spin;
-        renderer.shadowMap.needsUpdate = true;
-      } else spinSpeed += 7;
+    } else if (inside(chair) || hit.object === sitter) {
+      spinAim += Math.PI * 2;
+      if (doing.id === "asleep" && dollAgain) {
+        clearTimeout(awake);
+        awake = setTimeout(() => {
+          awake = 0;
+          dollAgain();
+          wake();
+        }, 3500);
+        dollAgain();
+      }
     } else if (inside(monitor)) {
       on = !on;
       editor.paintAgain();
@@ -402,7 +536,38 @@ const actions = {
   },
   key({ code, value, down }) {
     press(code, down ? 1 : 0);
-    if (down) type(value);
+    if (ride) {
+      if (down && /^(Space|ArrowUp)$/.test(code)) hop();
+    } else if (down) type(value);
+    wake();
+  },
+  night({ value }) {
+    darkAim = value ? 1 : 0;
+    wake();
+  },
+  day({ value }) {
+    doing = value;
+    if (sitter) sitter.visible = doing.id !== "college";
+    dollAgain?.();
+    editor.paintAgain();
+    wake();
+  },
+  ride({ value }) {
+    ride = value ? createRide(face) : null;
+    on = true;
+    leanAim = ride || wanted ? 1 : 0;
+    editor.paintAgain();
+    wake();
+  },
+  async preview({ address }) {
+    wanted = address;
+    leanAim = ride || address ? 1 : 0;
+    wake();
+    const next = address ? await fetchPicture(address) : null;
+    if (wanted !== address) return;
+    picture = next;
+    on = true;
+    editor.paintAgain();
     wake();
   },
   visible({ value }) {

@@ -17,7 +17,6 @@ function shot(name, alt) {
 const projects = [
   {
     id: "aafno-kura",
-    mat: "#b9d3ef",
     title: "Aafno Kura",
     kind: "Social platform",
     category: "SocialNetworkingApplication",
@@ -63,7 +62,6 @@ const projects = [
   },
   {
     id: "career-sathi",
-    mat: "#d3c6f0",
     title: "Career Sathi",
     kind: "AI career companion",
     category: "BusinessApplication",
@@ -110,7 +108,6 @@ const projects = [
   },
   {
     id: "sajilo-pasal",
-    mat: "#f3d675",
     title: "Sajilo Pasal",
     kind: "Marketplace",
     category: "ShoppingApplication",
@@ -148,7 +145,6 @@ const projects = [
   },
   {
     id: "sajilo-blog",
-    mat: "#f2bfa9",
     title: "Sajilo Blog",
     kind: "Publishing platform",
     category: "MultimediaApplication",
@@ -190,7 +186,6 @@ const projects = [
   },
   {
     id: "getmechiya",
-    mat: "#e3a56d",
     title: "GetMeChiya",
     kind: "Creator support",
     category: "FinanceApplication",
@@ -230,7 +225,6 @@ const projects = [
   },
   {
     id: "wishly",
-    mat: "#f3bfd0",
     title: "Wishly",
     kind: "Birthday surprise",
     category: "EntertainmentApplication",
@@ -262,27 +256,26 @@ const projects = [
   },
   {
     id: "portfolio-website",
-    mat: "#a9cfb6",
     title: "This portfolio",
     kind: "Personal site",
     category: "DesignApplication",
     year: "2026",
     demo: "https://pushkarchaudhary.com.np/",
     github: "https://github.com/Pushkar-Chaudhary/Portfolio",
-    line: "A quiet page with a few things worth touching.",
-    description: "The site you are on: prerendered React, an avatar that looks back, a 3D model of my desk, three small games and a guestbook.",
+    line: "My real desk, turned into a website.",
+    description: "The site you are on: prerendered React, an avatar that looks back, a 3D model of my desk that follows my day, and a guestbook.",
     problem: "Lists of logos say little about how someone builds. This site keeps the words short and lets you try things, then opens up each project part by part.",
     built: [
       "An avatar that follows the cursor and blinks, bent from one still picture by a small shader",
-      "My desk in 3D, where typing presses the keys and fills the monitor",
-      "A retro console with three games, written without a game library",
+      "My desk in 3D: point at a project and it appears on the monitor, type and the keys go down",
+      "A one-button ride to college, played on the monitor and drawn without a game library",
       "Every page written out as HTML at build time, so it reads without JavaScript",
       "A dashboard of coding time and GitHub activity",
       "A guestbook with Google and GitHub sign-in",
     ],
     storeys: {
       interface: "React and Vite, prerendered, with WebGL2 and canvas pieces loaded after the page",
-      server: "Four small Vercel functions for GitHub, WakaTime, Spotify and guestbook email",
+      server: "Five small Vercel functions for GitHub, WakaTime, Umami, Spotify and guestbook email",
       identity: "Supabase Auth, with row-level security deciding who can post",
       data: "Supabase Postgres, limited to five guestbook posts an hour by a database trigger",
       ground: "Vercel",
@@ -290,7 +283,7 @@ const projects = [
     decisions: [
       {
         title: "Draw only when something moves",
-        text: "The avatar, the desk and the games stop their loops when nothing is happening or they scroll out of view, so an idle page costs next to nothing.",
+        text: "The avatar and the desk stop their loops when nothing is happening or they scroll out of view, so an idle page costs next to nothing.",
       },
       {
         title: "The page does not depend on the extras",
@@ -299,12 +292,11 @@ const projects = [
     ],
     tech: ["React", "Vite", "Three.js", "Supabase", "Vercel Functions"],
     gallery: [
-      shot("portfolio-website-fresh", "This portfolio’s home page: the name Pushkar Chaudhary in handwriting, his avatar and a 3D model of his desk"),
+      shot("portfolio-website-fresh", "This portfolio’s home page: a list of projects beside a 3D desk where his avatar sits on the chair"),
     ],
   },
   {
     id: "notes-app",
-    mat: "#cfcbbf",
     title: "Notes App",
     kind: "Early exercise",
     category: "UtilitiesApplication",

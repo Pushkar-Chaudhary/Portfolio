@@ -1,25 +1,26 @@
 import { useEffect, useState } from "react";
+import { MINUTE, nepalNow } from "../lib/myDay.js";
 
-const MINUTE = 60_000;
-const OFFSET = (5 * 60 + 45) * MINUTE; // Nepal keeps UTC+5:45 all year
-
-function nepalTime() {
-  const now = new Date(Date.now() + OFFSET);
-  const hours = now.getUTCHours();
-  return `${hours % 12 || 12}:${String(now.getUTCMinutes()).padStart(2, "0")} ${hours < 12 ? "AM" : "PM"}`;
-}
-
-/** The time in Nepal. Empty until the page is live, so the HTML never lies. */
+/**
+ * The time in Nepal and what Pushkar is likely doing. Null until the page is
+ * live, so the finished HTML never lies.
+ */
 export default function useNepalTime() {
-  const [time, setTime] = useState("");
+  const [now, setNow] = useState(null);
   useEffect(() => {
     let timer = 0;
     const tick = () => {
-      setTime(nepalTime());
+      window.clearTimeout(timer);
+      setNow(nepalNow());
       timer = window.setTimeout(tick, MINUTE - (Date.now() % MINUTE) + 50);
     };
+    const onShow = () => !document.hidden && tick(); // a sleeping laptop stops timers
     tick();
-    return () => window.clearTimeout(timer);
+    document.addEventListener("visibilitychange", onShow);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener("visibilitychange", onShow);
+    };
   }, []);
-  return time;
+  return now;
 }

@@ -1,4 +1,3 @@
-import Crumbs from "../components/Crumbs.jsx";
 import { languages, storeys, workbench } from "../data/site.js";
 
 const Pairs = ({ items }) => (
@@ -11,7 +10,6 @@ export default function Stack() {
   return (
     <main id="main">
       <header className="page-head">
-        <Crumbs name="Stack" />
         <h1>The stack, layer by layer</h1>
         <p className="lead">Only tools I have used in something real, with a note on where. The projects are the proof.</p>
       </header>

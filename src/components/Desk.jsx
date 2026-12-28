@@ -1,13 +1,46 @@
 import { useEffect, useRef, useState } from "react";
+import still from "../assets/desk-still.webp";
+import person from "../assets/web/avatar-896.webp";
+import useNepalTime from "../hooks/useNepalTime.js";
+import { nepalNow } from "../lib/myDay.js";
+import { isDark, subscribeToTheme } from "../lib/theme.js";
 
-const editable = (node) => node.closest?.("input, textarea, select, [contenteditable], .console, dialog");
+const RECORD = "portfolio-ride";
+const readRecord = () => {
+  try {
+    return Number(localStorage.getItem(RECORD)) || 0;
+  } catch {
+    return 0;
+  }
+};
+const editable = (node) => node.closest?.("input, textarea, select, [contenteditable], dialog");
 
-/** Pushkar's desk in 3D. Drag to look around, type to use the keyboard. */
-export default function Desk() {
+/** Pushkar's desk in 3D. `preview` is a picture to show on the monitor. */
+export default function Desk({ preview }) {
   const stage = useRef(null);
   const worker = useRef(null);
   const drag = useRef(null);
+  const riding = useRef(false);
   const [state, setState] = useState("waiting");
+  const [playing, setPlaying] = useState(false);
+  const [result, setResult] = useState("");
+  const day = useNepalTime()?.doing;
+
+  useEffect(() => {
+    if (state === "ready" && day) worker.current?.postMessage({ type: "day", value: day });
+  }, [day, state]);
+
+  const play = (value) => {
+    riding.current = value;
+    setPlaying(value);
+    setResult("");
+    worker.current?.postMessage({ type: "ride", value });
+    if (value) stage.current.focus({ preventScroll: true, focusVisible: false });
+  };
+
+  useEffect(() => {
+    if (state === "ready") worker.current?.postMessage({ type: "preview", address: preview });
+  }, [preview, state]);
 
   useEffect(() => {
     const box = stage.current;
@@ -36,9 +69,19 @@ export default function Desk() {
         setState("failed");
       };
       worker.current.onerror = fail;
-      worker.current.onmessage = ({ data }) => (data.type === "ready" ? setState("ready") : fail());
+      worker.current.onmessage = ({ data }) => {
+        if (data.type === "ready") setState("ready");
+        else if (data.type === "ride") {
+          setResult(`${data.late ? "Late" : "Made it"}, at ${data.clock}. ${data.seconds.toFixed(1)} seconds.`);
+          try {
+            localStorage.setItem(RECORD, String(data.best));
+          } catch {
+            // The best time lasts for this visit.
+          }
+        } else fail();
+      };
       const surface = canvas.transferControlToOffscreen();
-      send("start", { canvas: surface, ...size(), reduced: window.matchMedia("(prefers-reduced-motion: reduce)").matches }, [surface]);
+      send("start", { canvas: surface, ...size(), night: isDark(), person: new URL(person, window.location.href).href, day: nepalNow().doing, record: readRecord(), reduced: window.matchMedia("(prefers-reduced-motion: reduce)").matches }, [surface]);
       resize = new ResizeObserver(() => send("size", size()));
       resize.observe(box);
     };
@@ -63,16 +106,27 @@ export default function Desk() {
       const down = event.type === "keydown";
       if (down && (!visible || event.repeat || event.ctrlKey || event.metaKey || event.altKey || editable(event.target))) return;
       if (!down && !held.delete(event.code)) return;
+      const free = event.target === document.body || event.target === box;
+      if (down && riding.current && free) {
+        if (event.code === "Escape") {
+          play(false);
+          return;
+        }
+        if (event.code === "Space" || event.code === "ArrowUp") event.preventDefault();
+      }
       if (down) held.add(event.code);
       // Space and Enter belong to whatever is focused.
-      const busy = event.target !== document.body && event.target !== box && /^(Enter|Space)$/.test(event.code);
+      const busy = !free && /^(Enter|Space)$/.test(event.code);
+      if (riding.current && !free) return;
       send("key", { code: event.code, value: busy ? "" : event.key, down });
     };
+    const offTheme = subscribeToTheme(() => send("night", { value: isDark() }));
     window.addEventListener("keydown", onKey);
     window.addEventListener("keyup", onKey);
     return () => {
       near.disconnect();
       sight.disconnect();
+      offTheme();
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("keyup", onKey);
       begun = true;
@@ -82,6 +136,10 @@ export default function Desk() {
 
   const turn = (by) => worker.current?.postMessage({ type: "turn", by });
   const onPointerDown = (event) => {
+    if (riding.current) {
+      worker.current?.postMessage({ type: "tap", x: 0, y: 0 });
+      return;
+    }
     drag.current = { x: event.clientX, moved: 0 };
     event.currentTarget.setPointerCapture(event.pointerId);
   };
@@ -111,7 +169,7 @@ export default function Desk() {
         ref={stage}
         tabIndex={0}
         role="img"
-        aria-label="3D model of Pushkar’s desk: a wooden table and a black office chair, with a Dell monitor, an HP laptop on a stand, a mechanical keyboard and a wireless mouse. The left and right arrow keys turn it."
+        aria-label="3D model of Pushkar’s desk. His avatar sits cross-legged on an office chair beside a wooden table with a Dell monitor, an HP laptop on a stand, a mechanical keyboard and a wireless mouse. The left and right arrow keys turn it."
         onKeyDown={(event) => {
           if (event.key === "ArrowLeft") turn(-0.35);
           if (event.key === "ArrowRight") turn(0.35);
@@ -121,9 +179,15 @@ export default function Desk() {
         onPointerUp={onPointerUp}
         onPointerCancel={() => { drag.current = null; }}
       />
+      {state === "failed" && <img className="desk-still" src={still} alt="" />}
       <figcaption className="note">
-        My desk. Drag to look around, tap the chair, <span className="desk-type">or just start typing.</span><span className="desk-tap">or tap the keys.</span>
+        {playing ? (
+          <>Tap or press Space to hop. <button type="button" onClick={() => play(false)}>Stop</button></>
+        ) : (
+          <>Drag to look around, or <button type="button" onClick={() => play(true)}>race me to college</button></>
+        )}
       </figcaption>
+      <p className="sr-only" role="status">{result}</p>
     </figure>
   );
 }

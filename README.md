@@ -4,7 +4,7 @@ The site is built with React and Vite. After the build, `scripts/prerender.js` w
 
 ## Routes
 
-- `/`: the avatar, the 3D desk, a few cards, the work and the games console
+- `/`: the 3D desk with the projects beside it
 - `/projects` and `/projects/:slug`: all work, and a case study for each project
 - `/about`, `/services`, `/stack`, `/experiments`, `/contact`
 - `/dashboard`: WakaTime and GitHub activity (kept out of search)
@@ -25,13 +25,13 @@ npm run preview
 npm run lint
 ```
 
-## The avatar, the desk and the console
+## The avatar, the desk and the game
 
 `src/lib/liveAvatar.worker.js` bends one still picture so the avatar looks at the cursor and blinks. Without WebGL2, or with reduced motion on, the still picture stays. The eye and head positions in the shader match `src/assets/avatar-original.png`; a new avatar needs new numbers.
 
-`src/lib/desk.worker.js` builds the desk with three.js in a worker; it loads when the page is idle and is hidden if WebGL is missing. Sizes are in units of ten centimetres.
+`src/lib/desk.worker.js` builds the desk with three.js in a worker; it loads when the page is idle and is replaced by a still picture (`src/assets/desk-still.webp`) if WebGL is missing. Point at a project and its screenshot is shown on the monitor; the light switch also lights the room. Sizes are in units of ten centimetres.
 
-The games live in `src/games`. Each one exports a function that returns `update`, `draw`, `score` and `over`; add it to `GAMES` in `player.js` to put it in the menu. Best scores stay in the visitor's browser.
+`src/lib/myDay.js` holds the hours of an ordinary day in Nepal. They set the line under the headline, what the monitor says, and whether the chair is empty, taken or slept in. `src/lib/ride.js` is the game on the monitor; the best time stays in the visitor's browser.
 
 ## 3D lettering
 
@@ -54,6 +54,8 @@ Vite loads `.env` automatically during local development. Set secrets there and 
 - `WAKATIME_CLIENT_ID` and `WAKATIME_CLIENT_SECRET` — Local OAuth setup credentials; not needed in production after obtaining an access token.
 - `SPOTIFY_CLIENT_ID` and `SPOTIFY_REFRESH_TOKEN` — Used by the current-playback endpoint.
 - `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` — Public Supabase project settings used by Guestbook. The anon key is designed for browser use; never put a Supabase `service_role` key in a `VITE_` variable.
+- `UMAMI_API_KEY` — Umami Cloud API key, used by the server for the live visitor numbers. Without it the page views are still counted but no numbers are shown.
+- `UMAMI_WEBSITE_ID` and `UMAMI_API_ENDPOINT` — Optional, for a different Umami website or region.
 - `GMAIL_USER` — Gmail address used to send Guestbook thank-you emails.
 - `GMAIL_APP_PASSWORD` — Gmail app password for the account. Use spaces or no spaces; both work.
 - `GMAIL_FROM_NAME` — Optional display name for outgoing Guestbook emails. Defaults to `Pushkar Chaudhary`.

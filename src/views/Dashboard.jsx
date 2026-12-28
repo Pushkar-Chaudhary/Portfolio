@@ -15,6 +15,7 @@ import {
   createInitialSnakeState,
   stepGitHubSnake,
 } from "../lib/githubSnake.js";
+import Visitors from "../components/Visitors.jsx";
 import "./Dashboard.css";
 
 const monthNames = [
@@ -230,6 +231,8 @@ function Dashboard() {
           <h1>Activity</h1>
           <p className="dash-date">{currentDate}</p>
         </header>
+
+        <Visitors />
 
         <section className="telemetry-block" aria-labelledby="wakatime-heading">
           <div className="telemetry-block-header">

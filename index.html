@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -7,14 +7,15 @@
     <meta name="author" content="Pushkar Chaudhary" />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#171716" />
+    <meta name="theme-color" content="#dfe7de" />
     <meta name="google-site-verification" content="vWyYRwLvNg8_HrTs9IUBQi8AZevqSKSLbxOhPCmQLgE" />
     <meta name="google-site-verification" content="SPUZ18zyy7uHmjGrFs7BoPRu9OMc_5Pryl7xEEhWBrQ" />
     <script>
       (() => {
         let theme = null;
+        const nepalHour = new Date(Date.now() + 20700000).getUTCHours(); // it is night in the room too
         try { theme = localStorage.getItem("portfolio-theme"); } catch {}
-        if (theme !== "light") theme = "dark";
+        if (theme !== "light" && theme !== "dark") theme = matchMedia("(prefers-color-scheme: dark)").matches || nepalHour >= 22 || nepalHour < 5 ? "dark" : "light";
         document.documentElement.dataset.theme = theme;
       })();
     </script>

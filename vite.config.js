@@ -3,12 +3,14 @@ import react from "@vitejs/plugin-react";
 import githubHandler from "./src/lib/server/github.js";
 import spotifyHandler from "./src/lib/server/spotify.js";
 import wakatimeHandler from "./src/lib/server/wakatime.js";
+import umamiHandler from "./src/lib/server/umami.js";
 import guestbookEmailHandler from "./src/lib/server/guestbook-email.js";
 
 const apiHandlers = {
   "/api/github": githubHandler,
   "/api/spotify": spotifyHandler,
   "/api/wakatime": wakatimeHandler,
+  "/api/umami": umamiHandler,
   "/api/guestbook-email": guestbookEmailHandler,
 };
 

@@ -1,5 +1,4 @@
 import Avatar from "../components/Avatar.jsx";
-import Crumbs from "../components/Crumbs.jsx";
 import education from "../data/education.js";
 import { learning, timeline } from "../data/site.js";
 
@@ -8,16 +7,14 @@ export default function About() {
     <main id="main">
       <header className="page-head about-head">
         <div>
-          <Crumbs name="About" />
-          <h1 className="sr-only">About Pushkar Chaudhary</h1>
-          <p className="hand about-hand">
-            I’m Pushkar, a full-stack developer and BCA student in Itahari, a city in the east of Nepal.
-          </p>
+          <h1>I build the whole thing, from the screen down to the server</h1>
+          <p className="lead">I’m Pushkar, a full-stack developer and BCA student in Itahari, a city in the east of Nepal.</p>
         </div>
-        <Avatar sizes="(max-width: 860px) 60vw, 8.5rem" eager />
+        <Avatar sizes="(max-width: 860px) 60vw, 15rem" eager />
       </header>
 
-      <section className="band" aria-label="How I work">
+      <section className="band" aria-labelledby="how">
+        <h2 id="how">How I work</h2>
         <div className="prose">
           <p>Every screen makes a promise that something underneath has to keep.</p>
           <p>

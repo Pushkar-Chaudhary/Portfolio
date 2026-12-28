@@ -8,30 +8,18 @@ export const identity = {
   location: "Itahari, Sunsari, Nepal",
 };
 
-export const navGroups = [
-  {
-    items: [
-      { name: "Home", path: "/" },
-      { name: "Work", path: "/projects" },
-      { name: "About", path: "/about" },
-    ],
-  },
-  {
-    title: "Hire me",
-    items: [
-      { name: "Services", path: "/services" },
-      { name: "Stack", path: "/stack" },
-      { name: "Contact", path: "/contact" },
-    ],
-  },
-  {
-    title: "Elsewhere",
-    items: [
-      { name: "Experiments", path: "/experiments" },
-      { name: "Activity", path: "/dashboard" },
-      { name: "Guestbook", path: "/guestbook" },
-    ],
-  },
+export const navItems = [
+  { name: "Work", path: "/projects" },
+  { name: "About", path: "/about" },
+  { name: "Services", path: "/services" },
+  { name: "Contact", path: "/contact" },
+];
+
+export const footerItems = [
+  { name: "Stack", path: "/stack" },
+  { name: "Experiments", path: "/experiments" },
+  { name: "Activity", path: "/dashboard" },
+  { name: "Guestbook", path: "/guestbook" },
 ];
 
 export const socialChannels = [

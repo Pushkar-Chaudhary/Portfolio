@@ -1,11 +1,10 @@
-import Crumbs from "../components/Crumbs.jsx";
 import ProjectLinks from "../components/ProjectLinks.jsx";
 import { StoreyTable } from "../components/SectionDrawing.jsx";
 import Shot from "../components/Shot.jsx";
 import { nextProject } from "../data/projects.js";
 import { demos } from "../demos/index.jsx";
 
-const SHOT_SIZES = "(max-width: 900px) 90vw, 650px";
+const SHOT_SIZES = "(max-width: 1240px) 92vw, 1160px";
 
 export default function ProjectCase({ project }) {
   const next = nextProject(project.id);
@@ -13,16 +12,15 @@ export default function ProjectCase({ project }) {
   const demo = demos[project.demoKey];
 
   return (
-    <main id="main" className="case" style={{ "--mat": project.mat }}>
+    <main id="main" className="case">
       <header className="page-head">
-        <Crumbs name={project.title} parent={{ name: "Work", path: "/projects" }} />
         <h1>{project.title}</h1>
         <p className="case-line">{project.line}</p>
         <p className="lead">{project.description}</p>
         <ProjectLinks project={project} />
         {!project.github && <p className="note">The source code is private.</p>}
-        {lead && <div className="mat"><Shot image={lead} sizes={SHOT_SIZES} eager /></div>}
       </header>
+      {lead && <Shot className="case-shot" image={lead} sizes={SHOT_SIZES} eager />}
 
       <section className="band" aria-labelledby="why">
         <h2 id="why">Why it exists</h2>
@@ -61,8 +59,8 @@ export default function ProjectCase({ project }) {
       )}
 
       {rest.length > 0 && (
-        <section className="band" aria-label="More screenshots">
-          {rest.map((image) => <div className="mat" key={image.src}><Shot image={image} sizes={SHOT_SIZES} /></div>)}
+        <section className="case-more" aria-label="More screenshots">
+          {rest.map((image) => <Shot key={image.src} className="case-shot" image={image} sizes={SHOT_SIZES} />)}
         </section>
       )}
 

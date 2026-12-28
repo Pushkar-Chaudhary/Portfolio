@@ -1,11 +1,9 @@
-import Crumbs from "../components/Crumbs.jsx";
 import { process, questions, services } from "../data/site.js";
 
 export default function Services() {
   return (
     <main id="main">
       <header className="page-head">
-        <Crumbs name="Services" />
         <h1>Web and software development in Itahari</h1>
         <p className="lead">
           I’m a full-stack developer based in Itahari, Sunsari. I build websites and web applications for local businesses, schools and people with an idea, and I work online with clients anywhere.
