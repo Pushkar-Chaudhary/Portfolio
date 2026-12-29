@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { FaGithub, FaGoogle, FaPaperPlane, FaSignOutAlt, FaTrash } from "react-icons/fa";
+import PixelIcon from "../components/PixelIcon.jsx";
 import { isSupabaseConfigured, supabase } from "../lib/supabase.js";
 import "./Guestbook.css";
 
@@ -250,7 +250,7 @@ function Guestbook() {
                       <p>Signed in as <strong>{getDisplayName(session.user)}</strong></p>
                     </div>
                     <button type="button" className="guestbook-signout" onClick={signOut}>
-                      <FaSignOutAlt aria-hidden="true" /> Sign out
+                      <PixelIcon name="door" /> Sign out
                     </button>
                   </div>
                   <form className="guestbook-form" onSubmit={postMessage}>
@@ -267,7 +267,7 @@ function Guestbook() {
                     <div className="guestbook-form-footer">
                       <span>{draft.length}/{MESSAGE_LIMIT}</span>
                       <button type="submit" className="guestbook-submit" disabled={posting || !draft.trim()}>
-                        <FaPaperPlane aria-hidden="true" /> {posting ? "Sending…" : "Send"}
+                        <PixelIcon name="send" /> {posting ? "Sending…" : "Send"}
                       </button>
                     </div>
                   </form>
@@ -277,10 +277,10 @@ function Guestbook() {
                   <p>Sign in with your Google or GitHub account to leave a message.</p>
                   <div className="guestbook-auth-actions">
                     <button type="button" onClick={() => signIn("google")} disabled={authBusy}>
-                      <FaGoogle aria-hidden="true" /> Continue with Google
+                      <PixelIcon name="Google" /> Continue with Google
                     </button>
                     <button type="button" onClick={() => signIn("github")} disabled={authBusy}>
-                      <FaGithub aria-hidden="true" /> Continue with GitHub
+                      <PixelIcon name="GitHub" /> Continue with GitHub
                     </button>
                   </div>
                 </div>
@@ -335,7 +335,7 @@ function Guestbook() {
                             aria-label={`Delete message from ${entry.display_name}`}
                             title="Delete message"
                           >
-                            <FaTrash aria-hidden="true" />
+                            <PixelIcon name="trash" />
                             <span>{deletingId === entry.id ? "Deleting…" : "Delete"}</span>
                           </button>
                         )}

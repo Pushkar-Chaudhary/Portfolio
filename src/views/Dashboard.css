@@ -23,8 +23,8 @@
 .waka-metrics-row, .github-stats-ticker { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
 .waka-metric-card, .stat-ticker-item { display: grid; align-content: start; gap: 0.35rem; }
 .visitor-figures { grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); }
-.waka-metric-label svg, .ticker-label svg { display: none; }
-.waka-metric-label, .ticker-label { font-weight: 500; }
+.waka-metric-label svg, .ticker-label svg { flex: none; }
+.waka-metric-label, .ticker-label { display: flex; align-items: center; gap: 0.5rem; font-weight: 500; }
 .waka-metric-value, .ticker-number { font-size: 1.625rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .waka-metric-sub, .ticker-sub { color: var(--muted); font-size: 0.9375rem; line-height: 1.3; }
 .stat-ticker-divider { display: none; }

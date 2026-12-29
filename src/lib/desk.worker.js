@@ -9,6 +9,7 @@ import {
   PCFShadowMap, PerspectiveCamera, PlaneGeometry, Raycaster, Scene, ShadowMaterial, SphereGeometry, SRGBColorSpace,
   Vector2, Vector3, WebGLRenderer,
 } from "three";
+import createPerson from "./person.js";
 import createRide from "./ride.js";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 
@@ -28,7 +29,8 @@ const monitor = new Group();
 const laptop = new Group();
 const mouse = new Group();
 const keyboard = new Group();
-scene.add(chair, monitor, laptop, mouse, keyboard);
+const bed = new Group();
+scene.add(chair, monitor, laptop, mouse, keyboard, bed);
 
 function add(parent, geometry, material, [x, y, z], [rx, ry, rz] = [0, 0, 0]) {
   const mesh = new Mesh(geometry, material);
@@ -84,18 +86,65 @@ function buildChair() {
     add(chair, box(2.9, 0.26, 0.4, 0.12), black, [x * 1.45, 0.75, z * 1.45], [0, -angle, -0.07]);
     add(chair, new SphereGeometry(0.3, 16, 12), black, [x * 2.75, 0.3, z * 2.75]);
   }
-  add(chair, rod(0.24, 3), silver, [0, 2.3, 0]);
+  add(chair, rod(0.24, 3.6), silver, [0, 2.6, 0]);
   add(chair, rod(0.42, 1.4), black, [0, 1.5, 0]);
-  add(chair, box(2.4, 0.3, 2.4), black, [0, 3.95, 0]);
-  add(chair, box(4.9, 0.75, 4.7, 0.36), fabric, [0, 4.4, 0]);
+  add(chair, box(2.4, 0.3, 2.4), black, [0, 4.45, 0]);
+  add(chair, box(4.9, 0.75, 4.7, 0.36), fabric, [0, 4.9, 0]);
   // The back leans away from the desk.
-  add(chair, box(0.7, 3.4, 0.3, 0.12), black, [0, 5.4, 2.45], [0.12, 0, 0]);
-  add(chair, box(4.4, 4.2, 0.5, 0.25), fabric, [0, 7.6, 2.7], [0.12, 0, 0]);
-  add(chair, box(4, 0.12, 0.54, 0.05), black, [0, 6.6, 2.57], [0.12, 0, 0]);
+  add(chair, box(0.7, 3.4, 0.3, 0.12), black, [0, 5.9, 2.45], [0.12, 0, 0]);
+  add(chair, box(4.4, 4.2, 0.5, 0.25), fabric, [0, 8.1, 2.7], [0.12, 0, 0]);
+  add(chair, box(4, 0.12, 0.54, 0.05), black, [0, 7.1, 2.57], [0.12, 0, 0]);
   for (const x of [-2.65, 2.65]) {
-    add(chair, box(0.28, 2.2, 0.5, 0.1), black, [x, 5.3, 0.3]);
-    add(chair, box(0.6, 0.26, 2.7, 0.12), black, [x, 6.45, 0]);
+    add(chair, box(0.28, 2.2, 0.5, 0.1), black, [x, 5.5, 0.3]);
+    add(chair, box(0.6, 0.26, 2.7, 0.12), black, [x, 6.6, 0]);
   }
+}
+
+/** Under the table, for his feet. */
+const footrest = new Group();
+function buildFootrest() {
+  footrest.position.set(-0.1, 0, 0.35);
+  add(footrest, box(3.4, 0.22, 1.7, 0.1), wood, [0, 1.35, 0], [0.12, 0, 0]);
+  for (const x of [-1.4, 1.4]) add(footrest, box(0.25, 1.3, 1.2, 0.08), steel, [x, 0.65, 0]);
+  settle(footrest);
+  scene.add(footrest);
+}
+
+/** His bed, which is only in the room while he sleeps. */
+const BED = { long: 13.6, wide: 7, top: 3.5 };
+function buildBed() {
+  const { long, wide, top } = BED;
+  const sheet = paint(0xe7e3d8, 0.95);
+  const quilt = paint(0x47707a, 0.95);
+  bed.position.set(0.4, 0, 12.6);
+  add(bed, box(long + 0.3, 0.9, wide + 0.3, 0.15), wood, [0, 1.75, 0]);
+  add(bed, box(0.45, 5.6, wide + 0.5, 0.18), wood, [-long / 2 - 0.3, 2.8, 0]);
+  add(bed, box(0.4, 3.1, wide + 0.5, 0.18), wood, [long / 2 + 0.3, 1.55, 0]);
+  add(bed, box(long, 1.5, wide, 0.4), sheet, [0, top - 0.75, 0]);
+  add(bed, box(2.5, 0.8, 4.9, 0.38), paint(0xf6f4ee, 0.95), [-long / 2 + 1.55, top + 0.32, 0], [0, 0, -0.08]);
+  // The quilt follows the body under it and falls over both sides.
+  const [columns, rows] = [44, 40];
+  const [left, right] = [-long / 2 + 3.55, long / 2 - 0.1];
+  const surface = new PlaneGeometry(1, 1, columns, rows);
+  const points = surface.attributes.position;
+  const smooth = (value) => { const t = Math.min(1, Math.max(0, value)); return t * t * (3 - 2 * t); };
+  for (let i = 0; i < points.count; i += 1) {
+    const along = points.getX(i) + 0.5;
+    const across = (0.5 - points.getY(i)) * 2; // -1 far side, 1 near side
+    const x = left + (right - left) * along;
+    const spread = across * (wide / 2 + 1.5);
+    const over = Math.max(0, Math.abs(spread) - (wide / 2 + 0.02));
+    const z = Math.sign(spread) * Math.min(Math.abs(spread), wide / 2 + 0.12);
+    const knees = 0.75 * Math.exp(-(((x - 0.6) / 1.5) ** 2));
+    const tall = (1.62 - 1.0 * smooth(along * 1.15)) * (1 - smooth((x - 3) / 1.6));
+    const body = Math.max(0.1, tall) * Math.exp(-(((z - knees) / (1.25 + knees * 0.5)) ** 2) * 1.1);
+    const folds = 0.05 * Math.sin(x * 2.3 + z * 1.4) + 0.035 * Math.sin(x * 4.1 - z * 2.2);
+    points.setXYZ(i, x, top + 0.14 + body + folds - over + (over ? 0.05 * Math.sin(x * 3.1) : 0), z + Math.sign(spread) * over * 0.08);
+  }
+  surface.computeVertexNormals();
+  quilt.side = DoubleSide;
+  add(bed, surface, quilt, [0, 0, 0]);
+  settle(bed);
 }
 
 let typed = "";
@@ -135,6 +184,7 @@ const editor = drawn(960, 540, (context, width, height) => {
 
 function buildMonitor() {
   monitor.position.set(-1.2, DESK, -1.5);
+  monitor.rotation.y = -0.3;
   add(monitor, box(2.6, 0.12, 1.9, 0.05), black, [0, 0.06, 0]);
   add(monitor, box(0.75, 3, 0.25, 0.08), black, [0, 1.5, -0.45]);
   add(monitor, box(1.6, 1.6, 0.35, 0.1), black, [0, 3, -0.28]);
@@ -275,26 +325,40 @@ let visible = true;
 let frame = 0;
 let last = 0;
 const FACING = Math.PI - 0.5; // the chair is turned to the visitor
-let yaw = -0.36;
-let yawAim = -0.36;
+let front = -0.36; // the side the room is seen from: from his left while he works
+let yaw = front;
+let yawAim = front;
 let spin = FACING;
 let spinAim = FACING;
 let lean = 0; // 0 is the whole room, 1 is close to the monitor
 let leanAim = 0;
 let dark = 0;
 let darkAim = 0;
-let sitter;
+let person;
+let gaze = [0, 0]; // where he is looking, and where he wants to
+let gazeAim = [0, 0];
+let blink = 0;
+let working = 0; // timers for what he does by himself
+let glance = 0;
+let beat = 0;
+let busyUntil = 0;
+const SCREEN = [0.2, 0.08];
+const VISITOR = [0.98, 0.04];
 let lights;
 const screenAt = new Vector3(-0.9, 10.1, -1.3);
 const centre = new Vector3();
-const target = new Vector3(0.7, 4.9, 1.6);
+const DAY_VIEW = new Vector3(0.7, 4.9, 1.6);
+const WORK_VIEW = new Vector3(-0.4, 5.35, 1.25);
+const NIGHT_VIEW = new Vector3(0.9, 4.45, 6);
+const target = DAY_VIEW.clone();
 let distance = 40;
 let closeUp = 18;
 
 function look() {
   const lift = 0.4 - lean * 0.27;
-  const angle = yaw * (1 - lean) - 0.12 * lean;
-  const away = distance + (closeUp - distance) * lean;
+  const angle = yaw * (1 - lean) - 0.3 * lean;
+  const room = distance * (bed.visible ? 1.22 : footrest.visible ? 1.06 : 1);
+  const away = room + (closeUp - room) * lean;
   centre.lerpVectors(target, screenAt, lean);
   camera.position.set(
     centre.x + Math.sin(angle) * Math.cos(lift) * away,
@@ -302,10 +366,6 @@ function look() {
     centre.z + Math.cos(angle) * Math.cos(lift) * away,
   );
   camera.lookAt(centre);
-  if (sitter) {
-    sitter.rotation.y = angle;
-    sitter.scale.x = Math.cos(spin - FACING) || 0.001;
-  }
 }
 /** The light switch: by day a sunny room, by night the monitor's own glow. */
 function light() {
@@ -315,7 +375,6 @@ function light() {
   lights.sky.intensity = mix(1.3, 0.5);
   lights.glow.intensity = mix(0, on ? 60 : 0);
   lights.floor.opacity = mix(0.2, 0.42);
-  sitter?.material.color.setScalar(mix(1, 0.72));
 }
 function tick() {
   frame = 0;
@@ -334,6 +393,18 @@ function tick() {
   }
   let moving = Boolean(ride && !ride.done) || Math.abs(yawAim - yaw) + Math.abs(leanAim - lean) + Math.abs(darkAim - dark) > 0.0008;
 
+  if (now < busyUntil) {
+    beat += step * 17;
+    person.typing(beat);
+    moving = true;
+  }
+  // Up close you see the monitor the way he does.
+  const near = doing.id !== "college" && lean > 0.3;
+  if (chair.visible === near) {
+    chair.visible = !near;
+    renderer.shadowMap.needsUpdate = true;
+  }
+
   let keysMoved = false;
   for (const key of keys) {
     const change = (key.target - key.down) * (1 - Math.exp(-step * 38));
@@ -344,6 +415,13 @@ function tick() {
     keysMoved = true;
   }
   if (keysMoved) placeKeys();
+
+  const turn = [0, 1].map((i) => (gazeAim[i] - gaze[i]) * (still ? 1 : 1 - Math.exp(-step * 6)));
+  if (person && Math.abs(turn[0]) + Math.abs(turn[1]) > 0.0004) {
+    gaze = gaze.map((value, i) => value + turn[i]);
+    person.turn(...gaze);
+    moving = true;
+  }
 
   if (Math.abs(spinAim - spin) > 0.002) {
     spin += (spinAim - spin) * (still ? 1 : 1 - Math.exp(-step * 2));
@@ -400,49 +478,96 @@ function fetchPicture(address) {
   }
   return pictures.get(address);
 }
-let dollAgain;
-let awake = 0; // a timer: he opens his eyes for a moment when the chair is spun
-/** Pushkar's avatar, cross-legged on the chair. He is flat, like a paper doll. */
-async function seat(address) {
-  const image = await fetchPicture(address);
-  if (!image) return;
-  face = image;
-  const doll = drawn(image.width, image.height, (context, width, tall) => {
-    context.clearRect(0, 0, width, tall);
-    context.drawImage(image, 0, 0);
-    if (doing.id !== "asleep" || awake) return;
-    // Asleep: skin over each eye, and a lash line.
-    for (const x of [0.4383, 0.5533]) {
-      const eye = [x * width, 0.2865 * tall];
-      const [r, g, b] = context.getImageData(eye[0], eye[1] - 0.0178 * tall, 1, 1).data;
-      context.fillStyle = `rgb(${r} ${g} ${b})`;
-      context.beginPath();
-      context.ellipse(eye[0], eye[1], 0.0185 * width, 0.0165 * tall, 0, 0, Math.PI * 2);
-      context.fill();
-      context.strokeStyle = "#3a2118";
-      context.lineWidth = 0.0045 * width;
-      context.lineCap = "round";
-      context.beginPath();
-      context.arc(eye[0], eye[1] - 0.004 * tall, 0.014 * width, 0.15 * Math.PI, 0.85 * Math.PI);
-      context.stroke();
+/** Who is where at this hour: on the chair, at college, or in bed. */
+function arrange() {
+  const asleep = doing.id === "asleep";
+  bed.visible = asleep;
+  const away = doing.id === "college";
+  chair.position.set(asleep || away ? 4.7 : -0.1, 0, away ? 6.6 : asleep ? 4.4 : 3.9);
+  spin = spinAim = away ? FACING : asleep ? 0.12 : 0;
+  chair.rotation.y = spin;
+  footrest.visible = !asleep && !away;
+  target.copy(asleep ? NIGHT_VIEW : away ? DAY_VIEW : WORK_VIEW);
+  front = asleep || away ? -0.36 : -1.36;
+  yaw = yawAim = front;
+  person.whole.visible = !away;
+  person.pose(asleep);
+  if (asleep) {
+    bed.add(person.whole);
+    person.whole.scale.setScalar(1);
+    person.whole.position.set(-2.75, BED.top + 0.05, 0);
+    person.whole.rotation.y = 0;
+  } else {
+    chair.add(person.whole);
+    person.whole.scale.setScalar(1.25);
+    person.whole.position.set(0, 5.22, 1);
+    person.whole.rotation.y = Math.PI;
+  }
+  gaze = asleep ? [0, 0] : [...SCREEN];
+  gazeAim = [...gaze];
+  if (still && !asleep) gaze = gazeAim = [0.7, 0.05];
+  person.turn(...gaze);
+  renderer.shadowMap.needsUpdate = true;
+  clearTimeout(blink);
+  clearTimeout(working);
+  clearTimeout(glance);
+  if (asleep || away || still) return;
+  blinkSoon();
+  workSoon(600);
+}
+/** He types for a while, then sometimes looks round at whoever is there. */
+function workSoon(wait) {
+  working = setTimeout(() => {
+    if (visible && !ride && lean < 0.3) {
+      typeALittle(9 + Math.floor(Math.random() * 9));
+      if (Math.random() < 0.55) glance = setTimeout(() => lookRound(1700), 2300);
     }
-  });
-  dollAgain = doll.paintAgain;
-  const height = 7.9;
-  const geometry = new PlaneGeometry(height * (image.width / image.height), height);
-  geometry.translate(0, height * 0.43, 0);
-  sitter = new Mesh(geometry, new MeshBasicMaterial({ map: doll.texture, transparent: true, alphaTest: 0.02, side: DoubleSide }));
-  sitter.position.set(chair.position.x, 4.82, chair.position.z + 0.5);
-  sitter.visible = doing.id !== "college";
-  scene.add(sitter);
-  light();
-  look();
+    workSoon(3800 + Math.random() * 3200);
+  }, wait);
+}
+function typeALittle(count) {
+  busyUntil = performance.now() + count * 125;
+  const letters = keys.filter((key) => /^(Key[A-Z]|Space)/.test(key.code));
+  for (let i = 0; i < count; i += 1) {
+    const { code } = letters[Math.floor(Math.random() * letters.length)];
+    setTimeout(() => press(code, 1), i * 125);
+    setTimeout(() => press(code, 0), i * 125 + 80);
+  }
   wake();
+}
+function lookRound(time, by = [0, 0]) {
+  clearTimeout(glance);
+  gazeAim = VISITOR.map((value, i) => value + by[i]);
+  glance = setTimeout(() => {
+    gazeAim = [...SCREEN];
+    wake();
+  }, time);
+  wake();
+}
+function blinkSoon() {
+  blink = setTimeout(() => {
+    person.eyes(false);
+    wake();
+    blink = setTimeout(() => {
+      person.eyes(true);
+      wake();
+      blinkSoon();
+    }, 130);
+  }, 2400 + Math.random() * 4200);
+}
+/** Someone is poking him: he opens his eyes for a moment. */
+function disturb() {
+  clearTimeout(blink);
+  person.eyes(true);
+  blink = setTimeout(() => {
+    person.eyes(false);
+    wake();
+  }, 3000);
 }
 
 const ray = new Raycaster();
 const actions = {
-  start({ canvas, width, height, ratio, reduced, night, person, day, record }) {
+  start({ canvas, width, height, ratio, reduced, night, face: address, day, record }) {
     still = reduced;
     doing = day;
     best = record;
@@ -458,8 +583,11 @@ const actions = {
     buildLaptop();
     buildMouse();
     buildKeyboard();
+    buildBed();
+    buildFootrest();
     [chair, monitor, laptop].forEach(settle);
-    chair.rotation.y = spin;
+    person = createPerson({ add, settle, box });
+    arrange();
 
     const floor = new Mesh(new PlaneGeometry(120, 120), new ShadowMaterial({ opacity: 0.22 }));
     floor.rotation.x = -Math.PI / 2;
@@ -473,15 +601,16 @@ const actions = {
     sun.position.set(-12, 24, 14);
     sun.castShadow = true;
     sun.shadow.mapSize.set(2048, 2048);
-    Object.assign(sun.shadow.camera, { left: -15, right: 15, top: 15, bottom: -15, near: 1, far: 60 });
+    Object.assign(sun.shadow.camera, { left: -19, right: 19, top: 19, bottom: -19, near: 1, far: 60 });
     sun.shadow.normalBias = 0.03;
     sun.shadow.radius = 4;
     scene.add(sun);
     lights = { sun, fill, sky, glow, floor: floor.material };
     light();
-    seat(person);
+    // The game still uses his picture.
+    fetchPicture(address).then((image) => { face = image; });
     renderer.shadowMap.needsUpdate = true;
-    if (!still) yaw = -0.8;
+    if (!still) yaw = front - 0.4;
     actions.size({ width, height, ratio });
     self.postMessage({ type: "ready" });
     wake();
@@ -497,12 +626,12 @@ const actions = {
     renderer.render(scene, camera);
   },
   turn({ by }) {
-    yawAim = wrap(yawAim + by, 0.95);
+    yawAim = front + wrap(yawAim + by - front, 0.95);
     wake();
   },
   tap({ x, y }) {
     ray.setFromCamera(new Vector2(x, y), camera);
-    const [hit] = ray.intersectObjects([chair, monitor, laptop, keyboard, ...(sitter?.visible ? [sitter] : [])], true);
+    const [hit] = ray.intersectObjects([chair, monitor, laptop, keyboard, ...(bed.visible ? [bed] : [])], true);
     if (ride) {
       hop();
       return;
@@ -517,18 +646,17 @@ const actions = {
       press(code, 1);
       setTimeout(() => press(code, 0), 110);
       type(SIGNS[code] ?? code.match(/^(?:Key|Digit)(.)$/)?.[1].toLowerCase() ?? "");
-    } else if (inside(chair) || hit.object === sitter) {
-      spinAim += Math.PI * 2;
-      if (doing.id === "asleep" && dollAgain) {
-        clearTimeout(awake);
-        awake = setTimeout(() => {
-          awake = 0;
-          dollAgain();
-          wake();
-        }, 3500);
-        dollAgain();
-      }
-    } else if (inside(monitor)) {
+    } else if (inside(bed)) disturb();
+    else if (inside(chair) && doing.id !== "college") {
+      if (still) return;
+      person.eyes(false);
+      setTimeout(() => {
+        person.eyes(true);
+        wake();
+      }, 140);
+      lookRound(2600);
+    } else if (inside(chair)) spinAim += Math.PI * 2;
+    else if (inside(monitor)) {
       on = !on;
       editor.paintAgain();
     }
@@ -536,6 +664,7 @@ const actions = {
   },
   key({ code, value, down }) {
     press(code, down ? 1 : 0);
+    if (down && !still) busyUntil = performance.now() + 260;
     if (ride) {
       if (down && /^(Space|ArrowUp)$/.test(code)) hop();
     } else if (down) type(value);
@@ -546,11 +675,16 @@ const actions = {
     wake();
   },
   day({ value }) {
+    const same = doing.id === value.id;
     doing = value;
-    if (sitter) sitter.visible = doing.id !== "college";
-    dollAgain?.();
+    if (!same) arrange();
     editor.paintAgain();
     wake();
+  },
+  /** The pointer, from the middle of the scene: he looks at it. */
+  gaze({ x, y }) {
+    if (doing.id === "asleep" || doing.id === "college" || still || Math.abs(x) > 0.8 || Math.abs(y) > 0.7) return;
+    lookRound(2200, [wrap(x * 0.3, 0.2), wrap(y * 0.35, 0.2)]);
   },
   ride({ value }) {
     ride = value ? createRide(face) : null;

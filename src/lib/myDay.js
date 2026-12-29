@@ -14,6 +14,7 @@ export function nepalNow() {
   const now = new Date(Date.now() + NEPAL_OFFSET);
   const hours = now.getUTCHours();
   return {
+    year: now.getUTCFullYear(),
     time: `${hours % 12 || 12}:${String(now.getUTCMinutes()).padStart(2, "0")} ${hours < 12 ? "AM" : "PM"}`,
     doing: DAY.findLast((part) => hours >= part.from),
   };

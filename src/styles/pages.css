@@ -18,7 +18,7 @@
 .home-intro p { min-height: 3.2em; margin-top: 0.75rem; color: var(--muted); }
 /* The desk stands on the page itself: no frame, no card. */
 .desk { position: relative; }
-.desk-stage { position: relative; height: clamp(17rem, calc(100svh - 27.5rem), 27rem); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, #000 90%, transparent); mask-composite: intersect; }
+.desk-stage { position: relative; height: clamp(17rem, calc(100svh - 29.5rem), 27rem); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, #000 90%, transparent); mask-composite: intersect; }
 .desk-stage:active { cursor: grabbing; }
 .desk-stage:focus-visible { outline-offset: -4px; }
 .desk-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 600ms; }
@@ -33,7 +33,7 @@
 .home-projects > .text-link { display: inline-block; margin-top: 1rem; }
 .project-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 1.5rem; }
 .project-list a { display: block; padding-block: 0.65rem; text-decoration: none; transition: color 150ms; }
-.project-list span { display: block; font-size: 1.25rem; font-weight: 500; letter-spacing: -0.015em; }
+.project-list span { display: flex; align-items: center; gap: 0.5rem; font-size: 1.25rem; font-weight: 500; letter-spacing: -0.015em; }
 .project-list small { display: block; font-size: 0.9375rem; line-height: 1.45; color: var(--muted); }
 .project-list [data-shown="true"] a { color: var(--wood); }
 .home-email { font-size: clamp(1.125rem, 5.2vw, 1.625rem); letter-spacing: -0.02em; }
@@ -55,7 +55,7 @@
 
 .works { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.75rem 2rem; }
 .works a { display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; text-decoration: none; }
-.works img { grid-column: 1 / -1; width: 100%; aspect-ratio: 1.5; object-fit: cover; object-position: top; margin-bottom: 0.9rem; border-radius: var(--radius); }
+.works img { grid-column: 1 / -1; width: 100%; aspect-ratio: 1.5; object-fit: cover; object-position: top; margin-bottom: 0.9rem; border-radius: var(--radius); outline: 1px solid rgb(0 0 0 / 0.1); outline-offset: -1px; }
 .works-name { font-size: 1.25rem; font-weight: 500; letter-spacing: -0.015em; }
 .works-kind { align-self: baseline; padding-top: 0.25rem; font-size: 0.9375rem; color: var(--muted); }
 .works-line { grid-column: 1 / -1; color: var(--muted); }
@@ -136,11 +136,32 @@
 .copy-email-btn { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
 .pairs dd a { display: inline-block; padding-block: 0.1rem; color: var(--ink); }
 .pairs--contact a, .copy-email-btn { min-height: 1.75rem; }
+.pairs--contact > div { grid-template-columns: 9rem minmax(0, 1fr); padding: 0; }
+.pairs--contact dt { display: flex; align-items: center; gap: 0.6rem; }
+.pairs--contact dd a { padding: 0; }
+@media (max-width: 560px) {
+  /* The pictures are enough here; screen readers still get the names. */
+  .pairs--contact > div { grid-template-columns: 1.25rem minmax(0, 1fr); gap: 0 0.75rem; }
+  .pairs--contact dt { align-self: start; height: 2rem; }
+  .pairs--contact dt span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .home-email { font-size: 4.4vw; }
+}
 
 /* ---------- about ---------- */
 
 .about-head { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
-.about-head .avatar { flex: none; width: 11rem; }
+.about-head { align-items: flex-start; }
+.badge { flex: none; width: 12rem; margin: calc(-1 * clamp(2rem, 7vw, 3.5rem)) 0.5rem 0 0; transform-origin: 50% 0; animation: swing 2.6s ease-out; }
+.badge:hover { animation: sway 1.6s ease-in-out infinite; }
+@keyframes swing { 0% { transform: rotate(7deg); } 22% { transform: rotate(-4.5deg); } 45% { transform: rotate(2.6deg); } 68% { transform: rotate(-1.2deg); } 100% { transform: none; } }
+@keyframes sway { 25% { transform: rotate(2.2deg); } 75% { transform: rotate(-2.2deg); } }
+.badge-strap { display: block; width: 1.1rem; height: 4.25rem; margin: 0 auto -0.9rem; position: relative; z-index: 1; background: linear-gradient(90deg, rgb(0 0 0 / 0.25), transparent 30% 70%, rgb(0 0 0 / 0.25)), #b4472a; }
+.badge-strap::after { content: ""; position: absolute; left: 50%; bottom: -0.55rem; width: 1.6rem; height: 0.9rem; translate: -50%; border-radius: 3px; background: linear-gradient(#eceff0, #959da1); box-shadow: 0 1px 2px rgb(0 0 0 / 0.4); }
+.badge-card { padding: 1.5rem 0.75rem 0.9rem; border-radius: 0.6rem; background: linear-gradient(160deg, #ffffff, #eceee9); color: #17211c; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08), 0 10px 20px -8px rgb(0 0 0 / 0.45); }
+.badge-photo { overflow: hidden; height: 9.75rem; border-radius: 3px; background: #6db4e8; }
+.badge-photo .avatar { width: 100%; margin-top: -0.5rem; }
+.badge-card p { margin-top: 0.7rem; font-size: 0.875rem; line-height: 1.35; text-align: center; }
+.badge-card strong { display: block; font-size: 1.0625rem; letter-spacing: -0.015em; }
 .journey { display: grid; gap: 1.1rem; }
 .journey li { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: 1rem; }
 .journey > li > span { color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -150,7 +171,7 @@
 .schools li { display: flex; align-items: center; gap: 0.9rem; }
 .schools img { flex: none; width: 2.5rem; height: 2.5rem; border-radius: 50%; object-fit: contain; background: #fff; }
 .music-frame iframe { display: block; width: 100%; height: 152px; border: 0; }
-@media (max-width: 560px) { .about-head { align-items: start; gap: 0.75rem; } .about-head { flex-direction: column; } .about-head .avatar { width: 11rem; } }
+@media (max-width: 560px) { .about-head { align-items: start; gap: 0.75rem; } .about-head { flex-direction: column; } .badge { align-self: center; margin: 1rem 0 0; } .badge-strap { height: 2.5rem; } }
 
 /* ---------- services and stack ---------- */
 

@@ -81,7 +81,7 @@ export default function Desk({ preview }) {
         } else fail();
       };
       const surface = canvas.transferControlToOffscreen();
-      send("start", { canvas: surface, ...size(), night: isDark(), person: new URL(person, window.location.href).href, day: nepalNow().doing, record: readRecord(), reduced: window.matchMedia("(prefers-reduced-motion: reduce)").matches }, [surface]);
+      send("start", { canvas: surface, ...size(), night: isDark(), face: new URL(person, window.location.href).href, day: nepalNow().doing, record: readRecord(), reduced: window.matchMedia("(prefers-reduced-motion: reduce)").matches }, [surface]);
       resize = new ResizeObserver(() => send("size", size()));
       resize.observe(box);
     };
@@ -120,15 +120,27 @@ export default function Desk({ preview }) {
       if (riding.current && !free) return;
       send("key", { code: event.code, value: busy ? "" : event.key, down });
     };
+    let looked = 0;
+    const onLook = (event) => {
+      if (!visible || event.pointerType !== "mouse" || event.timeStamp - looked < 40) return;
+      looked = event.timeStamp;
+      const middle = box.getBoundingClientRect();
+      send("gaze", {
+        x: (event.clientX - middle.left - middle.width * 0.62) / (window.innerWidth / 2),
+        y: (event.clientY - middle.top - middle.height * 0.4) / (window.innerHeight / 2),
+      });
+    };
     const offTheme = subscribeToTheme(() => send("night", { value: isDark() }));
     window.addEventListener("keydown", onKey);
     window.addEventListener("keyup", onKey);
+    window.addEventListener("pointermove", onLook, { passive: true });
     return () => {
       near.disconnect();
       sight.disconnect();
       offTheme();
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("keyup", onKey);
+      window.removeEventListener("pointermove", onLook);
       begun = true;
       stop();
     };
@@ -169,7 +181,7 @@ export default function Desk({ preview }) {
         ref={stage}
         tabIndex={0}
         role="img"
-        aria-label="3D model of Pushkar’s desk. His avatar sits cross-legged on an office chair beside a wooden table with a Dell monitor, an HP laptop on a stand, a mechanical keyboard and a wireless mouse. The left and right arrow keys turn it."
+        aria-label="3D model of Pushkar’s desk. While he works he sits typing at a wooden table, and at night he sleeps in a bed. On the table are a Dell monitor, an HP laptop on a stand, a mechanical keyboard and a wireless mouse. The left and right arrow keys turn it."
         onKeyDown={(event) => {
           if (event.key === "ArrowLeft") turn(-0.35);
           if (event.key === "ArrowRight") turn(0.35);

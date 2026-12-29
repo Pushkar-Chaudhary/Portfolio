@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { FaBars, FaTimes } from "react-icons/fa";
 import LightSwitch from "./LightSwitch.jsx";
+import PixelIcon from "./PixelIcon.jsx";
 import { navItems } from "../data/site.js";
 import { isDark, subscribeToTheme, toggleTheme } from "../lib/theme.js";
 
@@ -44,11 +44,14 @@ export default function SiteHeader({ activePath }) {
           aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpen(!open)}
         >
-          {open ? <FaTimes aria-hidden="true" /> : <FaBars aria-hidden="true" />}
+          <PixelIcon name={open ? "close" : "menu"} size={30} />
         </button>
         <div className="site-links" id="site-links" data-open={open}>
           {navItems.map((item) => (
-            <a key={item.path} href={item.path} aria-current={activePath === item.path ? "page" : undefined}>{item.name}</a>
+            <a key={item.path} href={item.path} aria-current={activePath === item.path ? "page" : undefined}>
+              <PixelIcon name={item.icon} size={40} />
+              <span>{item.name}</span>
+            </a>
           ))}
         </div>
         <div className="menu-shade" onClick={() => setOpen(false)} />

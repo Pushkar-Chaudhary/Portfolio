@@ -1,15 +1,5 @@
 import { useEffect, useState, useMemo } from "react";
-import {
-  FaGithub,
-  FaExternalLinkAlt,
-  FaClock,
-  FaFire,
-  FaCalendarAlt,
-  FaLaptopCode,
-  FaSyncAlt,
-  FaExclamationCircle,
-  FaInfoCircle,
-} from "react-icons/fa";
+import PixelIcon from "../components/PixelIcon.jsx";
 import Visitors from "../components/Visitors.jsx";
 import "./Dashboard.css";
 
@@ -200,7 +190,7 @@ function Dashboard() {
                 title="Refresh WakaTime data"
                 aria-label="Refresh WakaTime stats"
               >
-                <FaSyncAlt className={wakatimeLoading ? "is-spinning" : ""} />
+                <PixelIcon name="refresh" className={wakatimeLoading ? "is-spinning" : ""} />
               </button>
             </div>
           </div>
@@ -215,7 +205,7 @@ function Dashboard() {
 
           {!wakatimeLoading && wakatimeError && !wakatimeData && (
             <div className="telemetry-alert-box alert-error" role="alert">
-              <FaExclamationCircle className="alert-icon" aria-hidden="true" />
+              <PixelIcon name="alert" className="alert-icon" />
               <div className="alert-body">
                 <strong>WakaTime stats didn’t load</strong>
                 <p>Please try again in a moment.</p>
@@ -230,7 +220,7 @@ function Dashboard() {
             <>
               {!wakatimeLoading && wakatimeError && (
                 <div className="telemetry-info-banner" role="status">
-                  <FaInfoCircle className="info-icon" aria-hidden="true" />
+                  <PixelIcon name="info" className="info-icon" />
                   <div className="info-body">
                     <p>I couldn’t refresh the stats, so these are the last ones I saved.</p>
                   </div>
@@ -240,7 +230,7 @@ function Dashboard() {
               <div className="waka-metrics-row">
                 <div className="waka-metric-card" tabIndex={0}>
                   <span className="waka-metric-label">
-                    <FaClock aria-hidden="true" /> Total Time Coded
+                    <PixelIcon name="clock" /> Total Time Coded
                   </span>
                   <span className="waka-metric-value">
                     {wakatimeData?.totalCodingTime || "--"}
@@ -252,7 +242,7 @@ function Dashboard() {
 
                 <div className="waka-metric-card" tabIndex={0}>
                   <span className="waka-metric-label">
-                    <FaLaptopCode aria-hidden="true" /> Daily Average
+                    <PixelIcon name="laptop" /> Daily Average
                   </span>
                   <span className="waka-metric-value">
                     {wakatimeData?.dailyAverage || "--"}
@@ -262,7 +252,7 @@ function Dashboard() {
 
                 <div className="waka-metric-card" tabIndex={0}>
                   <span className="waka-metric-label">
-                    <FaFire aria-hidden="true" /> Best Day
+                    <PixelIcon name="fire" /> Best Day
                   </span>
                   <span className="waka-metric-value">
                     {wakatimeData?.bestDay?.text || "--"}
@@ -390,7 +380,7 @@ function Dashboard() {
 
               {!wakatimeData?.authenticated && (
                 <div className="telemetry-info-banner">
-                  <FaInfoCircle className="info-icon" aria-hidden="true" />
+                  <PixelIcon name="info" className="info-icon" />
                   <div className="info-body">
                     <strong>More WakaTime stats</strong>
                     <p>
@@ -415,7 +405,7 @@ function Dashboard() {
           <div className="telemetry-block-header">
             <div>
               <div className="telemetry-source-tag">
-                <FaGithub aria-hidden="true" />
+                <PixelIcon name="GitHub" />
                 <span>GitHub</span>
               </div>
               <h2 id="github-heading" className="telemetry-block-title">
@@ -435,9 +425,9 @@ function Dashboard() {
                 rel="noreferrer"
                 className="external-profile-link"
               >
-                <FaGithub aria-hidden="true" />
+                <PixelIcon name="GitHub" />
                 <span>@{githubData?.username || "Pushkar-Chaudhary"}</span>
-                <FaExternalLinkAlt aria-hidden="true" />
+                <PixelIcon name="window" />
               </a>
             </div>
           </div>
@@ -446,7 +436,7 @@ function Dashboard() {
             <div className="github-stats-ticker">
               <div className="stat-ticker-item">
                 <span className="ticker-label">
-                  <FaCalendarAlt aria-hidden="true" /> Past 12 Months
+                  <PixelIcon name="calendar" /> Past 12 Months
                 </span>
                 <span className="ticker-number">{githubData?.totalContributions ?? "--"}</span>
                 <span className="ticker-sub">Total contributions</span>
@@ -456,7 +446,7 @@ function Dashboard() {
 
               <div className="stat-ticker-item">
                 <span className="ticker-label">
-                  <FaFire aria-hidden="true" /> Longest Streak
+                  <PixelIcon name="fire" /> Longest Streak
                 </span>
                 <span className="ticker-number">
                   {githubData?.longestStreak ? `${githubData.longestStreak} days` : "--"}
@@ -500,13 +490,13 @@ function Dashboard() {
           <div className="heatmap-scroll-wrapper" role="region" aria-label="Contribution calendar">
             {githubLoading && !githubData && (
               <div className="heatmap-loading-state" role="status">
-                <FaSyncAlt className="is-spinning" /> Loading my GitHub activity...
+                <PixelIcon name="refresh" className="is-spinning" /> Loading my GitHub activity...
               </div>
             )}
 
             {!githubLoading && githubError && !githubData && (
               <div className="telemetry-alert-box alert-error">
-                <FaExclamationCircle className="alert-icon" />
+                <PixelIcon name="alert" className="alert-icon" />
                 <div className="alert-body">
                   <strong>GitHub contributions didn’t load</strong>
                   <p>{githubError}</p>
@@ -521,7 +511,7 @@ function Dashboard() {
               <>
               {!githubLoading && githubError && (
                 <div className="telemetry-info-banner" role="status">
-                  <FaInfoCircle className="info-icon" aria-hidden="true" />
+                  <PixelIcon name="info" className="info-icon" />
                   <div className="info-body">
                     <p>I couldn’t refresh the calendar, so this is the last one I saved.</p>
                   </div>

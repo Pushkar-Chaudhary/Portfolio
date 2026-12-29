@@ -1,4 +1,5 @@
 import { useState } from "react";
+import PixelIcon from "../components/PixelIcon.jsx";
 import { identity, socialChannels } from "../data/site.js";
 
 export default function Contact() {
@@ -41,11 +42,11 @@ export default function Contact() {
         <p className="lead">I’m open to freelance projects, internships and collaborations, in Itahari or online. A simple hello is welcome too. Not sure what to ask for? <a className="text-link" href="/services">Here is what I can build</a>.</p>
       </header>
 
-      <section className="band" aria-labelledby="direct-title">
+      <section className="ruled" aria-labelledby="direct-title">
         <h2 id="direct-title">Directly</h2>
         <dl className="pairs pairs--contact">
           <div>
-            <dt>Email</dt>
+            <dt><PixelIcon name="mail" /><span>Email</span></dt>
             <dd className="links">
               <a className="text-link" href={`mailto:${identity.email}`}>{identity.email}</a>
               <button type="button" className="copy-email-btn" onClick={handleCopyEmail}>
@@ -55,7 +56,7 @@ export default function Contact() {
           </div>
           {socialChannels.map((channel) => (
             <div key={channel.name}>
-              <dt>{channel.name}</dt>
+              <dt><PixelIcon name={channel.name} /><span>{channel.name}</span></dt>
               <dd><a className="text-link" href={channel.url} target="_blank" rel="me noreferrer">{channel.handle}</a></dd>
             </div>
           ))}

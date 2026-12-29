@@ -295,7 +295,7 @@ const projects = [
     ],
     tech: ["React", "Vite", "Three.js", "Supabase", "Vercel Functions"],
     gallery: [
-      shot("portfolio-website-fresh", "This portfolio’s home page: a list of projects beside a 3D desk where his avatar sits on the chair"),
+      shot("portfolio-website-fresh", "This portfolio’s home page: pixel icons for a menu, and a sheet of paper where his 3D avatar types at his desk"),
     ],
   },
   {

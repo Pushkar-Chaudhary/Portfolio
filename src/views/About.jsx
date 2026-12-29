@@ -1,4 +1,4 @@
-import Avatar from "../components/Avatar.jsx";
+import IdBadge from "../components/IdBadge.jsx";
 import education from "../data/education.js";
 import { learning, timeline } from "../data/site.js";
 
@@ -10,7 +10,7 @@ export default function About() {
           <h1>I build the whole thing, from the screen down to the server</h1>
           <p className="lead">I’m Pushkar, a full-stack developer and BCA student in Itahari, a city in the east of Nepal.</p>
         </div>
-        <Avatar sizes="11rem" eager />
+        <IdBadge />
       </header>
 
       <section className="band" aria-labelledby="how">

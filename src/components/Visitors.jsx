@@ -19,10 +19,10 @@ export function VisitorsNow() {
   const line = useRef(null);
   const { status, data } = useVisitors(line);
   return (
-    <span ref={line} className="visitors-now">
+    <p ref={line} className="visitors-now">
       {status === "live" && data.active > 0 && <a href="/dashboard#visitors"><i className="live-dot" aria-hidden="true" />{people(data.active)} here now</a>}
       {data?.last && <span>Last visitor from {countries.of(data.last.country)}</span>}
-    </span>
+    </p>
   );
 }
 

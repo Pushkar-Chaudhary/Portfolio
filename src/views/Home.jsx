@@ -34,7 +34,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="band" aria-labelledby="contact-title">
+      <section className="ruled" aria-labelledby="contact-title">
         <h2 id="contact-title">Contact</h2>
         <div className="prose">
           <p>I’m open to <a href="/services">freelance projects</a>, internships and collaborations, in Itahari or online.</p>

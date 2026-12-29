@@ -12,6 +12,7 @@
     "lint": "eslint .",
     "spotify:authorize": "node scripts/spotify-authorize.js",
     "wakatime:authorize": "node scripts/wakatime-authorize.js",
+    "icons": "node scripts/build-icons.js",
     "letterforms": "node scripts/build-letterforms.js",
     "preview": "vite preview",
     "images": "node scripts/build-images.js"
@@ -24,7 +25,6 @@
     "nodemailer": "^11.1.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
-    "react-icons": "^5.7.0",
     "three": "^0.188.0",
     "vite": "^8.3.5"
   },

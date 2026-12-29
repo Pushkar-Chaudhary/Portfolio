@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import PixelIcon from "./PixelIcon.jsx";
 
 /**
  * The projects as plain links. The one you point at, focus, or scroll to on a
@@ -25,7 +26,7 @@ export default function ProjectList({ projects, shown, onShow }) {
       {projects.map((project, index) => (
         <li key={project.id} data-shown={shown === index}>
           <a href={`/projects/${project.id}`} onPointerEnter={mouse(index)} onFocus={() => onShow(index)} onBlur={() => onShow(null)}>
-            <span>{project.title}</span>
+            <span><PixelIcon name="folder" />{project.title}</span>
             <small>{project.line}</small>
           </a>
         </li>
