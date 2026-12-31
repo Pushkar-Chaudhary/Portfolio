@@ -113,10 +113,13 @@ const wake = () => {
 };
 
 const on = {
-  async start({ canvas, address, width, height }) {
+  async start({ canvas, picture, address, width, height }) {
     try {
-      const response = await fetch(address); // already in the browser's cache
-      start(canvas, await createImageBitmap(await response.blob(), { premultiplyAlpha: "premultiply" }));
+      if (!picture) {
+        const response = await fetch(address);
+        picture = await createImageBitmap(await response.blob(), { premultiplyAlpha: "premultiply" });
+      }
+      start(canvas, picture);
       on.size({ width, height });
       self.postMessage("ready");
     } catch (error) {

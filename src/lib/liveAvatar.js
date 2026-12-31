@@ -11,13 +11,24 @@ export default async function liveAvatar({ canvas, image }) {
     };
   };
   try {
+    let picture = null;
+    let transfer = [];
+    if ("createImageBitmap" in window) {
+      try {
+        picture = await createImageBitmap(image, { premultiplyAlpha: "premultiply" });
+        transfer = [picture];
+      } catch {
+        picture = null;
+        transfer = [];
+      }
+    }
     await new Promise((resolve, reject) => {
       worker.onmessage = ({ data }) => (data === "ready" ? resolve() : reject(new Error(data)));
       worker.onerror = (event) => {
         event.preventDefault();
         reject(new Error(event.message || "The avatar worker failed"));
       };
-      send("start", { canvas: surface, address: image.currentSrc, ...size() }, [surface]);
+      send("start", { canvas: surface, picture, address: image.currentSrc, ...size() }, [surface, ...transfer]);
     });
   } catch (error) {
     worker.terminate();

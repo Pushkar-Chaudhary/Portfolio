@@ -32,12 +32,6 @@ const pages = {
     description: "The tools Pushkar Chaudhary uses for frontend, backend, security, AI, databases and deployment, each linked to the project where it was used.",
     load: () => import("./views/Stack.jsx"),
   },
-  "/experiments": {
-    title: "Experiments | Pushkar Chaudhary",
-    name: "Experiments",
-    description: "Working pieces taken from real projects: encrypt a message in your browser, break an AI fallback chain, and swing Devanagari letters in 3D.",
-    load: () => import("./views/Experiments.jsx"),
-  },
   "/contact": {
     title: "Contact Pushkar Chaudhary | Developer in Itahari, Nepal",
     name: "Contact",

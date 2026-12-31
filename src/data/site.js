@@ -20,7 +20,6 @@ export const navItems = [
 export const footerItems = [
   { name: "Services", path: "/services", icon: "toolbox" },
   { name: "Stack", path: "/stack", icon: "floppy" },
-  { name: "Experiments", path: "/experiments", icon: "flask" },
 ];
 
 export const socialChannels = [
@@ -112,7 +111,7 @@ export const languages = [
   { name: "JavaScript", detail: "The language of most of my projects" },
   { name: "TypeScript", detail: "Used in GetMeChiya, and still being studied" },
   { name: "HTML and CSS", detail: "Written by hand for this site" },
-  { name: "Python", detail: "Learning the fundamentals" },
+  { name: "C", detail: "Building a stronger understanding of programming fundamentals" },
 ];
 
 export const workbench = [
@@ -140,9 +139,8 @@ export const timeline = [
 ];
 
 export const learning = [
-  { name: "TypeScript", detail: "Stronger types, so larger codebases are safer to change." },
-  { name: "Python", detail: "Fundamentals, scripting and backend work." },
-  { name: "AI applications", detail: "Reliable, structured use of language models inside ordinary software." },
+  { name: "C", detail: "Learning low-level programming fundamentals and memory management." },
+  { name: "Data Structures and Algorithms", detail: "Practising problem-solving, time complexity and core data structures." },
 ];
 
 export const services = [

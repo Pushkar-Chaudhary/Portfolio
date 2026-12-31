@@ -1,7 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import small from "../assets/web/avatar-448.webp";
-import large from "../assets/web/avatar-896.webp";
-
 /** Pushkar's avatar. He watches the cursor, blinks, and hops when poked. */
 export default function Avatar({ sizes, eager = false }) {
   const picture = useRef(null);
@@ -16,7 +13,7 @@ export default function Avatar({ sizes, eager = false }) {
     const canvas = document.createElement("canvas");
     const image = picture.current;
     // The still picture comes first; he wakes when the page has nothing better to do.
-    const idle = new Promise((resolve) => {
+    const idle = eager ? Promise.resolve() : new Promise((resolve) => {
       if (window.requestIdleCallback) window.requestIdleCallback(resolve, { timeout: 2500 });
       else window.setTimeout(resolve, 600);
     });
@@ -41,7 +38,7 @@ export default function Avatar({ sizes, eager = false }) {
       canvas.remove();
       setAwake(false);
     };
-  }, []);
+  }, [eager]);
 
   const hop = () => {
     live.current?.blink();
@@ -60,8 +57,8 @@ export default function Avatar({ sizes, eager = false }) {
       <div className="avatar-body" ref={body}>
         <img
           ref={picture}
-          src={large}
-          srcSet={`${small} 448w, ${large} 896w`}
+          src="/avatar-448.webp"
+          srcSet="/avatar-224.webp 224w, /avatar-448.webp 448w"
           sizes={sizes}
           width="896"
           height="1200"

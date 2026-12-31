@@ -54,6 +54,7 @@ function headTags(head, route) {
   const meta = (attribute, name, content) => `<meta ${attribute}="${name}" content="${escape(String(content))}" />`;
   return [
     `<title>${escape(title)}</title>`,
+    ...(route === "/" || route === "/about" || route === "/404" ? [`<link rel="preload" as="image" href="/avatar-224.webp" imagesrcset="/avatar-224.webp 224w, /avatar-448.webp 448w" imagesizes="11rem">`] : []),
     meta("name", "description", description),
     meta("name", "robots", robots),
     ...(robots.startsWith("noindex") ? [] : [`<link rel="canonical" href="${url}" />`]),

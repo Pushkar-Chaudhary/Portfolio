@@ -6,7 +6,7 @@ The site is built with React and Vite. After the build, `scripts/prerender.js` w
 
 - `/`: the 3D desk with the projects marked `featured` beside it, a short introduction and the email address
 - `/projects` and `/projects/:slug`: all work, and a case study for each project
-- `/about`, `/services`, `/stack`, `/experiments`, `/contact`
+- `/about`, `/services`, `/stack`, `/contact`
 - `/dashboard`: WakaTime and GitHub activity (kept out of search)
 - `/guestbook`: public messages from visitors signed in with Google or GitHub
 - `/home` redirects to `/`; unknown addresses return a real 404
@@ -35,7 +35,7 @@ npm run lint
 
 ## 3D lettering
 
-The hanging words (नमस्ते, on the experiments page) are real 3D letters drawn with three.js in `src/lib/hangingWord.js`. Their outlines come from Anek Devanagari and are stored in `src/data/letterforms.json`. To change a word, edit `WORDS` in `scripts/build-letterforms.js` and run:
+The hanging words are real 3D letters drawn with three.js in `src/lib/hangingWord.js`. Their outlines come from Anek Devanagari and are stored in `src/data/letterforms.json`. To change a word, edit `WORDS` in `scripts/build-letterforms.js` and run:
 
 ```bash
 npm run letterforms

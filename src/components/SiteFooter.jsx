@@ -1,6 +1,6 @@
-import CatWalk from "./CatWalk.jsx";
 import PixelIcon from "./PixelIcon.jsx";
 import { VisitorsNow } from "./Visitors.jsx";
+import garden from "../assets/footer/garden.webp";
 import useNepalTime from "../hooks/useNepalTime.js";
 import { footerItems, identity, socialChannels } from "../data/site.js";
 
@@ -12,7 +12,21 @@ export default function SiteFooter() {
     <footer className="site-footer">
       <div className="footer-links">
         <nav aria-label="More pages">
-          {footerItems.map((item) => <a key={item.path} href={item.path}><PixelIcon name={item.icon} />{item.name}</a>)}
+          {footerItems.map((item) => (
+            <span className="footer-stack-item" key={item.path}>
+              <a href={item.path}><PixelIcon name={item.icon} />{item.name}</a>
+              {item.name === "Stack" && (
+                <span className="pixel-word-loop" aria-label="Not vibe coded. Every line hand-written.">
+                  <span>NOT</span>
+                  <span>VIBE</span>
+                  <span>CODED</span>
+                  <span>EVERY</span>
+                  <span>LINE</span>
+                  <span>HAND-WRITTEN</span>
+                </span>
+              )}
+            </span>
+          ))}
         </nav>
         <div className="footer-social">
           {socialChannels.map((channel) => (
@@ -29,7 +43,9 @@ export default function SiteFooter() {
         </p>
         <VisitorsNow />
       </div>
-      <CatWalk />
+      <div className="footer-garden" aria-hidden="true">
+        <img src={garden} width="742" height="159" alt="" loading="lazy" decoding="async" />
+      </div>
     </footer>
   );
 }

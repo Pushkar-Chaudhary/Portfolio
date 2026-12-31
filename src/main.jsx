@@ -3,8 +3,11 @@ import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App.jsx";
 import { countVisit } from "./lib/visit.js";
 import { resolveRoute } from "./routes.js";
+import { initClickSound } from "./lib/clickSound.js";
 import "./styles/base.css";
 import "./styles/pages.css";
+
+initClickSound();
 
 const root = document.getElementById("root");
 const route = resolveRoute(window.location.pathname);

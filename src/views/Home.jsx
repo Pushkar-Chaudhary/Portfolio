@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Desk from "../components/Desk.jsx";
+import IdBadge from "../components/IdBadge.jsx";
 import ProjectList from "../components/ProjectList.jsx";
 import projects from "../data/projects.js";
 import { identity } from "../data/site.js";
@@ -13,9 +14,14 @@ export default function Home() {
   return (
     <main id="main">
       <section className="home" aria-labelledby="home-title">
-        <div className="home-intro">
-          <h1 id="home-title">Pushkar Chaudhary builds whole products at this desk in Itahari.</h1>
-          <p>Full-stack developer in Sunsari, Nepal. {now && <>It’s {now.time} here and I’m {now.doing.line}.</>}</p>
+        <div className="home-hero">
+          <div className="home-intro">
+            <h1 id="home-title">Pushkar Chaudhary builds whole products at this desk in Itahari.</h1>
+            <p>Full-stack developer in Sunsari, Nepal. {now && <>It’s {now.time} here and I’m {now.doing.line}.</>}</p>
+          </div>
+          <div className="home-badge">
+            <IdBadge href="/about" />
+          </div>
         </div>
         <Desk preview={shown === null ? null : featured[shown].gallery[0].small} />
         <div className="home-projects">

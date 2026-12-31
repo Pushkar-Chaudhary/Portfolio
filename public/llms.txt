@@ -33,7 +33,6 @@
 - [About](https://pushkarchaudhary.com.np/about)
 - [Services in Itahari](https://pushkarchaudhary.com.np/services)
 - [Stack](https://pushkarchaudhary.com.np/stack)
-- [Experiments](https://pushkarchaudhary.com.np/experiments)
 - [Contact](https://pushkarchaudhary.com.np/contact)
 
 ## Profiles

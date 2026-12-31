@@ -7,15 +7,21 @@
 /* His shadow stays on the ground when he hops. */
 .avatar::before { content: ""; position: absolute; left: 14%; right: 14%; bottom: 3%; height: 9%; background: radial-gradient(closest-side, rgb(0 0 0 / 0.26), transparent); }
 .avatar-body { position: relative; transform-origin: 50% 93%; }
-.avatar img { width: 100%; user-select: none; }
-.avatar canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.avatar[data-awake="true"] img { opacity: 0; }
+.avatar img { position: relative; z-index: 0; width: 100%; user-select: none; }
+.avatar canvas { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; }
 
 
 /* ---------- home: the desk ---------- */
 
 .home { padding-block: 1.5rem 2.5rem; }
+.home-hero { display: flex; align-items: flex-start; justify-content: space-between; gap: 2rem; }
+.home-intro { max-width: 31rem; }
 .home-intro p { min-height: 3.2em; margin-top: 0.75rem; color: var(--muted); }
+.home-badge { flex: none; width: 10.5rem; margin-right: 0.25rem; }
+.home-badge .badge { width: 10.5rem; margin: -1.5rem 0 0; }
+.home-badge .badge-card { display: block; padding: 1.1rem 0.65rem 0.75rem; color: inherit; text-decoration: none; }
+.home-badge .badge-photo { height: 7.75rem; }
+.home-badge .badge-strap { height: 3.25rem; }
 /* The desk stands on the page itself: no frame, no card. */
 .desk { position: relative; }
 .desk-stage { position: relative; height: clamp(17rem, calc(100svh - 29.5rem), 27rem); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, #000 90%, transparent); mask-composite: intersect; }
@@ -40,6 +46,12 @@
 
 @media (max-width: 700px) {
   .home { padding-block: 1rem 2rem; }
+  .home-hero { gap: 1rem; }
+  .home-badge { width: 8.25rem; }
+  .home-badge .badge { width: 8.25rem; margin-top: -0.75rem; }
+  .home-badge .badge-photo { height: 6.25rem; }
+  .home-badge .badge-card strong { font-size: 0.875rem; }
+  .home-badge .badge-card { font-size: 0.75rem; }
   .home-intro p { min-height: 4.8em; }
   /* On a phone the desk stays put while the projects scroll past below it. */
   .desk { position: sticky; top: 0; z-index: 2; margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter) 0.75rem; background: var(--paper); }
