@@ -1,4 +1,4 @@
-import { process, questions, services } from "../data/site.js";
+import { identity, process, questions, services } from "../data/site.js";
 
 export default function Services() {
   return (
@@ -8,7 +8,10 @@ export default function Services() {
         <p className="lead">
           I’m a full-stack developer based in Itahari, Sunsari. I build websites and web applications for local businesses, schools and people with an idea, and I work online with clients anywhere.
         </p>
-        <p className="actions"><a className="button" href="/contact">Tell me what you need</a></p>
+        <p className="actions">
+          <a className="button" href={identity.bookingUrl} target="_blank" rel="noopener noreferrer">Book a project call</a>
+          <a className="text-link" href="/contact#message">Send a message</a>
+        </p>
       </header>
 
       <section className="band" aria-labelledby="build">

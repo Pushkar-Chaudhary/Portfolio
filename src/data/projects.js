@@ -111,6 +111,7 @@ const projects = [
   {
     id: "sajilo-pasal",
     title: "Sajilo Pasal",
+    featured: true,
     kind: "Marketplace",
     category: "ShoppingApplication",
     year: "2026",
@@ -148,6 +149,7 @@ const projects = [
   {
     id: "sajilo-blog",
     title: "Sajilo Blog",
+    featured: true,
     kind: "Publishing platform",
     category: "MultimediaApplication",
     year: "2025",
@@ -188,7 +190,6 @@ const projects = [
   },
   {
     id: "getmechiya",
-    featured: true, // shown on the home page
     title: "GetMeChiya",
     kind: "Creator support",
     category: "FinanceApplication",

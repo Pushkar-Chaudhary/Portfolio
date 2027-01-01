@@ -8,8 +8,10 @@ export default function App({ route, View }) {
     <div className="site">
       <a className="skip-link" href="#main">Skip to content</a>
       <SiteHeader activePath={project ? "/projects" : path} />
-      <View project={project} />
-      <SiteFooter />
+      <div className="page-flow">
+        <View project={project} />
+        <SiteFooter />
+      </div>
     </div>
   );
 }

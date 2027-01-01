@@ -42,6 +42,24 @@ export default function Contact() {
         <p className="lead">I’m open to freelance projects, internships and collaborations, in Itahari or online. A simple hello is welcome too. Not sure what to ask for? <a className="text-link" href="/services">Here is what I can build</a>.</p>
       </header>
 
+      <section className="schedule-call" aria-labelledby="schedule-title">
+        <div className="schedule-copy">
+          <p className="schedule-label">Book a meeting</p>
+          <h2 id="schedule-title">Talk to Pushkar</h2>
+          <dl className="schedule-details">
+            <div><dt>Duration</dt><dd>30 minutes</dd></div>
+            <div><dt>Platform</dt><dd>Google Meet</dd></div>
+            <div><dt>Timezone</dt><dd>Asia/Kathmandu</dd></div>
+          </dl>
+        </div>
+        <div className="schedule-action">
+          <p>The quickest way to start is a free 30-minute project conversation.</p>
+          <a className="button" href={identity.bookingUrl} target="_blank" rel="noopener noreferrer">
+            Choose a time <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+
       <section className="ruled" aria-labelledby="direct-title">
         <h2 id="direct-title">Directly</h2>
         <dl className="pairs pairs--contact">
@@ -63,7 +81,7 @@ export default function Contact() {
         </dl>
       </section>
 
-      <section className="band" aria-labelledby="form-title">
+      <section className="band" id="message" aria-labelledby="form-title">
         <h2 id="form-title">Or send a message</h2>
         <form
           action="https://formspree.io/f/xwvnoegw"

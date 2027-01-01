@@ -6,6 +6,7 @@ export const identity = {
   email: "pushkarchaudhary256@gmail.com",
   role: "Full-Stack Developer",
   location: "Itahari, Sunsari, Nepal",
+  bookingUrl: "https://calendar.app.google/nVcyrRq9bNFyy15p6",
 };
 
 export const navItems = [

@@ -16,13 +16,9 @@ export default function SiteFooter() {
             <span className="footer-stack-item" key={item.path}>
               <a href={item.path}><PixelIcon name={item.icon} />{item.name}</a>
               {item.name === "Stack" && (
-                <span className="pixel-word-loop" aria-label="Not vibe coded. Every line hand-written.">
-                  <span>NOT</span>
-                  <span>VIBE</span>
-                  <span>CODED</span>
-                  <span>EVERY</span>
-                  <span>LINE</span>
-                  <span>HAND-WRITTEN</span>
+                <span className="pixel-vibe-loop" aria-label="Not vibe coded">
+                  <span className="pixel-vibe-line pixel-vibe-line--hot" aria-hidden="true">NOT VIBE</span>
+                  <span className="pixel-vibe-line pixel-vibe-line--cool" aria-hidden="true"><span className="pixel-vibe-typed">CODED</span><span className="pixel-vibe-cursor">_</span></span>
                 </span>
               )}
             </span>
